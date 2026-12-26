@@ -1,0 +1,37 @@
+# 旬味 · Fly.io 部署配置
+# 首次部署前：fly volumes create xunwei_data --size 1 --region sin
+# 若 xunwei-recipe 名称已被占用，改成自己的唯一名称（同时更新本文件 app 与 volume 名）
+
+app = "xunwei-recipe"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "3000"
+  XUNWEI_DATA_DIR = "/app/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "10s"
+  method = "GET"
+  path = "/healthz"
+
+[[mounts]]
+  source = "xunwei_data"
+  destination = "/app/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

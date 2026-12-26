@@ -1,0 +1,4 @@
+# 把 recipe.example.com 换成你的域名（已解析到 VPS），Caddy 会自动申请 HTTPS 证书
+recipe.example.com {
+  reverse_proxy 127.0.0.1:3000
+}

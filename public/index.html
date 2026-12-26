@@ -1,0 +1,3465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="#F2EFE8" name="theme-color">
+<meta content="yes" name="apple-mobile-web-app-capable">
+<meta content="旬味" name="apple-mobile-web-app-title">
+<meta content="default" name="apple-mobile-web-app-status-bar-style">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<title>旬味</title>
+<style>
+/* ============================================================
+   旬味 · 日系手账风样式（v3 · 和纸手账）
+   Token → Base → Components → Sheets → Responsive
+   ============================================================ */
+
+/* ---------- 1. 设计变量 ---------- */
+:root {
+  /* 字体 */
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", sans-serif;
+
+  /* 字号阶梯 */
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 14px;
+  --fs-lg: 15px;
+  --fs-xl: 17px;
+  --fs-2xl: 20px;
+  --fs-3xl: 25px;
+  --fs-display: 38px;
+
+  /* 间距（4px 基准） */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-7: 28px; --sp-8: 32px;
+  --gutter: 26px;
+
+  /* 圆角（小圆角 · 克制） */
+  --r-xs: 2px; --r-sm: 4px; --r-md: 6px; --r-lg: 10px; --r-xl: 18px;
+
+  /* 阴影（暖调纸张层次） */
+  --shadow-1: 0 1px 2px rgba(72, 60, 44, .06);
+  --shadow-2: 0 1px 2px rgba(72, 60, 44, .05), 0 12px 26px -18px rgba(72, 60, 44, .38);
+  --shadow-3: 0 2px 4px rgba(72, 60, 44, .06), 0 18px 34px -16px rgba(72, 60, 44, .32);
+
+  /* 动效 */
+  --ease: cubic-bezier(.22, .8, .28, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur-1: .16s; --dur-2: .26s; --dur-3: .34s;
+
+  --maxw: 520px;
+
+  /* 默认（月白）配色，避免首帧闪烁 */
+  --paper: #F4F2EC; --card: #FCFBF7;
+  --main: #B0AB9B; --main-strong: #7C7767;
+  --soft: #E0DCD0; --ink: #4B4A40; --muted: #6C6A5E;
+  --line: #E5E1D6; --line-2: #D3CEC0;
+  --tape: rgba(176, 171, 155, .42);
+  --shu: #A34E36; --shu-2: #C3664A;
+  --gold: #AD8446; --danger: #A8483A;
+  --ring: rgba(124, 119, 103, .26);
+  --grid: rgba(104, 98, 82, .06);
+}
+
+/* ---------- 2. 六套大众色系 · 低饱和温柔 · 高区分度（蓝/杏/绿/粉/紫/米白） ---------- */
+body[data-theme="mist"] {
+  --paper: #EAF0F4; --card: #FBFCFD;
+  --main: #8FAEC2; --main-strong: #5B8098;
+  --soft: #D2E0E9; --ink: #2F4655; --muted: #516B7C;
+  --line: #D5E2EA; --line-2: #BFD1DD;
+  --tape: rgba(143, 174, 194, .46);
+  --shu: #A24E3A; --shu-2: #C2664C;
+  --ring: rgba(91, 128, 152, .26);
+  --grid: rgba(66, 100, 124, .07);
+}
+body[data-theme="apricot"] {
+  --paper: #F9F0E7; --card: #FFFCF8;
+  --main: #DDA982; --main-strong: #AA754E;
+  --soft: #F2DCC8; --ink: #5A3E29; --muted: #7A5C44;
+  --line: #EBD9C7; --line-2: #DBC4AE;
+  --tape: rgba(221, 169, 130, .46);
+  --shu: #A3482E; --shu-2: #C46246;
+  --ring: rgba(170, 117, 78, .25);
+  --grid: rgba(136, 102, 70, .065);
+}
+body[data-theme="moss"] {
+  --paper: #EAF1E9; --card: #FAFCF9;
+  --main: #93B39B; --main-strong: #5E866C;
+  --soft: #CFE0D3; --ink: #314B3B; --muted: #52705C;
+  --line: #D5E4D8; --line-2: #BFD3C5;
+  --tape: rgba(147, 179, 155, .46);
+  --shu: #A04E38; --shu-2: #BF6A4E;
+  --ring: rgba(94, 134, 108, .25);
+  --grid: rgba(70, 104, 82, .07);
+}
+body[data-theme="lotus"] {
+  --paper: #F7ECF0; --card: #FEF9FB;
+  --main: #C89FAD; --main-strong: #96697D;
+  --soft: #EBD3DB; --ink: #5A3C49; --muted: #7A5967;
+  --line: #EAD8E0; --line-2: #DAC1CC;
+  --tape: rgba(200, 159, 173, .46);
+  --shu: #A0483C; --shu-2: #BF6453;
+  --ring: rgba(150, 105, 125, .25);
+  --grid: rgba(122, 86, 98, .06);
+}
+body[data-theme="lilac"] {
+  --paper: #F0EDF6; --card: #FBF9FE;
+  --main: #A9A0C4; --main-strong: #746A9B;
+  --soft: #DBD5EA; --ink: #443F5B; --muted: #625D7A;
+  --line: #E0DAEC; --line-2: #CCC4DF;
+  --tape: rgba(169, 160, 196, .46);
+  --shu: #A04C48; --shu-2: #BF6860;
+  --ring: rgba(116, 106, 155, .25);
+  --grid: rgba(92, 84, 126, .06);
+}
+body[data-theme="moon"] {
+  --paper: #F4F2EC; --card: #FCFBF7;
+  --main: #B0AB9B; --main-strong: #7C7767;
+  --soft: #E0DCD0; --ink: #4B4A40; --muted: #6C6A5E;
+  --line: #E5E1D6; --line-2: #D3CEC0;
+  --tape: rgba(176, 171, 155, .42);
+  --shu: #A34E36; --shu-2: #C3664A;
+  --ring: rgba(124, 119, 103, .26);
+  --grid: rgba(104, 98, 82, .06);
+}
+body[data-theme="chestnut"] {
+  --paper: #F9F0E7; --card: #FFFCF8;
+  --main: #DDA982; --main-strong: #AA754E;
+  --soft: #F2DCC8; --ink: #5A3E29; --muted: #7A5C44;
+  --line: #EBD9C7; --line-2: #DBC4AE;
+  --tape: rgba(221, 169, 130, .46);
+  --shu: #A3482E; --shu-2: #C46246;
+  --ring: rgba(170, 117, 78, .25);
+  --grid: rgba(136, 102, 70, .065);
+}
+
+/* ---------- 3. 基础重置 ---------- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* 方眼纸 + 和纸柔光 */
+  background-image:
+    radial-gradient(120% 70% at 16% 0%, rgba(255, 255, 255, .55), transparent 58%),
+    radial-gradient(90% 55% at 100% 100%, rgba(60, 48, 32, .035), transparent 60%),
+    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 26px);
+  background-attachment: fixed;
+  transition: background-color .4s var(--ease), color .4s var(--ease);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body.sheet-open, body.drawer-open { overflow: hidden; }
+button, input, textarea, select { font-family: inherit; color: inherit; font-size: inherit; }
+button { cursor: pointer; border: none; background: none; padding: 0; }
+input, textarea, select { outline: none; }
+::selection { background: var(--soft); color: var(--ink); }
+button:focus-visible { outline: 2px solid var(--main-strong); outline-offset: 2px; }
+
+@media (min-width: 560px) {
+  body::before {
+    content: ''; position: fixed; top: 0; bottom: 0; left: calc(50% - 262px); width: 1px;
+    background: linear-gradient(180deg, transparent, var(--line-2) 8%, var(--line-2) 92%, transparent);
+    opacity: .85; pointer-events: none; z-index: 0;
+  }
+}
+
+#app { max-width: var(--maxw); margin: 0 auto; min-height: 100vh; padding-bottom: 52px; position: relative; }
+
+/* 装订孔 */
+.bind-holes {
+  position: fixed; left: max(6px, calc(50% - 258px)); top: 0; bottom: 0; width: 9px;
+  display: flex; flex-direction: column; justify-content: space-around;
+  z-index: 1; pointer-events: none;
+}
+.bind-holes i {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--card), var(--paper) 72%);
+  border: 1px solid var(--line-2);
+  box-shadow: inset 0 1px 2px rgba(66, 54, 38, .2), 0 1px 0 rgba(255, 255, 255, .55);
+}
+
+/* ---------- 4. 顶部报头 ---------- */
+.topbar { padding: calc(env(safe-area-inset-top) + 20px) var(--gutter) 0; }
+.h-top { display: grid; grid-template-columns: 40px 1fr 36px; align-items: center; gap: 8px; }
+.menu-btn {
+  width: 40px; height: 40px; margin-left: -8px; font-size: 18px; color: var(--ink);
+  display: flex; align-items: center; justify-content: center; position: relative;
+  border-radius: var(--r-sm); transition: background-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+.menu-btn:hover { background: var(--soft); }
+.menu-btn:active { transform: scale(.92); }
+.h-kicker {
+  font-size: var(--fs-2xs); letter-spacing: .3em; color: var(--muted);
+  text-align: center; white-space: nowrap; font-weight: 500; padding-left: .3em;
+}
+.stamp {
+  width: 34px; height: 34px; justify-self: end; border: 2px solid var(--shu); color: var(--shu);
+  border-radius: var(--r-sm); font-family: var(--serif); font-size: 19px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; transform: rotate(-6deg);
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 2.5px var(--shu);
+  transition: transform var(--dur-2) var(--ease); user-select: none;
+}
+.stamp:hover { transform: rotate(0deg) scale(1.04); }
+.h-head { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0 0; }
+.h-title {
+  font-family: var(--serif); font-size: clamp(34px, 9.5vw, var(--fs-display)); font-weight: 600;
+  letter-spacing: .2em; line-height: 1; margin-left: -2px; color: var(--ink);
+}
+.h-vert {
+  writing-mode: vertical-rl; font-size: 10.5px; color: var(--muted);
+  letter-spacing: .26em; line-height: 1.9; font-family: var(--serif);
+  margin-top: 3px; padding-left: 10px; border-left: 1px solid var(--line); white-space: nowrap;
+}
+.date-stamp {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 10.5px; color: var(--shu); letter-spacing: .12em; font-variant-numeric: tabular-nums;
+  padding: 12px 0 12px; border-bottom: 1px solid var(--line); font-weight: 500;
+}
+.date-stamp::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+/* 二十四节气小签：像贴在日历边的一枚方角纸签 */
+.solar-tag {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 7px; border: 1px solid var(--line-2); border-radius: 2px;
+  font-family: var(--serif); font-size: 10px; letter-spacing: .1em;
+  color: var(--shu); background: var(--card);
+}
+.solar-tag::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--shu-2); opacity: .78; }
+
+/* 小红点 */
+.dot {
+  position: absolute; top: 6px; right: 5px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--shu-2); border: 1.5px solid var(--card); box-shadow: 0 0 0 1px rgba(163, 78, 54, .14);
+}
+
+/* ---------- 5. 分区标题 ---------- */
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: var(--sp-5) var(--gutter) var(--sp-3); }
+.sec-title { font-family: var(--serif); font-size: var(--fs-lg); font-weight: 600; letter-spacing: .08em; color: var(--ink); }
+.sec-title .en {
+  font-family: var(--sans); font-size: 9px; color: var(--muted); letter-spacing: .2em;
+  margin-left: 8px; text-transform: uppercase; font-weight: 500;
+}
+.sec-link {
+  font-size: var(--fs-sm); color: var(--shu); letter-spacing: .04em; cursor: pointer; font-weight: 500;
+  padding: 4px 2px; border-radius: var(--r-xs); transition: opacity var(--dur-1), background-color var(--dur-1);
+}
+.sec-link:hover { opacity: .78; }
+
+/* ---------- 5.5 首页检索（细窄，不打断手账节奏） ---------- */
+.hide { display: none !important; }
+.search-bar { display: flex; align-items: center; padding: 12px var(--gutter) 0; }
+.search-field { position: relative; flex: 1; min-width: 0; }
+.search-field .s-ico {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; color: var(--muted); pointer-events: none; opacity: .75;
+}
+.search-field input {
+  height: 38px; padding: 0 58px 0 34px; font-size: var(--fs-sm);
+  border-radius: var(--r-sm); -webkit-appearance: none; appearance: none;
+}
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  padding: 5px 8px; font-size: 11px; color: var(--shu); background: transparent;
+  border: none; cursor: pointer; letter-spacing: .04em;
+}
+.search-hint { padding: 8px var(--gutter) 0; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+
+/* ---------- 6. 分类筛选（方角标签） ---------- */
+.chips {
+  display: flex; gap: 8px; padding: 16px var(--gutter) 6px; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; position: relative;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; min-height: 32px; padding: 0 14px; border-radius: var(--r-xs);
+  font-size: var(--fs-sm); letter-spacing: .05em; color: var(--muted);
+  border: 1px solid var(--line-2); background: var(--card); display: inline-flex; align-items: center;
+  transition: color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease),
+              border-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+.chip:hover { border-color: var(--main-strong); color: var(--ink); }
+.chip:active { transform: scale(.96); }
+.chip.active {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+  box-shadow: 0 4px 10px -6px rgba(50, 42, 30, .5); font-weight: 500;
+}
+
+/* ---------- 7. 卡片墙 ---------- */
+.wall { padding: 14px var(--gutter) 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; align-items: start; }
+.dish {
+  background: var(--card); border-radius: var(--r-sm); overflow: hidden; position: relative;
+  border: 1px solid var(--line); box-shadow: var(--shadow-2); cursor: pointer;
+  transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+  will-change: transform; animation: card-in .42s var(--ease-out) backwards;
+}
+.wall .dish:nth-child(1) { animation-delay: .02s; }
+.wall .dish:nth-child(2) { animation-delay: .06s; }
+.wall .dish:nth-child(3) { animation-delay: .1s; }
+.wall .dish:nth-child(4) { animation-delay: .13s; }
+.wall .dish:nth-child(5) { animation-delay: .16s; }
+.wall .dish:nth-child(6) { animation-delay: .19s; }
+.wall .dish:nth-child(n+7) { animation-delay: .21s; }
+.dish:nth-child(odd) { transform: rotate(-.8deg); }
+.dish:nth-child(even) { transform: rotate(.7deg); }
+@media (hover: hover) {
+  .dish:hover { transform: rotate(0deg) translateY(-4px); box-shadow: var(--shadow-3); z-index: 2; }
+  .dish:hover .emoji-big { transform: translateY(-2px) scale(1.08) rotate(-3deg); }
+}
+.dish:active { transform: rotate(0deg) scale(.975); box-shadow: var(--shadow-1); }
+.dish-cover {
+  height: 122px; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 11px, var(--grid) 11px 12px),
+    repeating-linear-gradient(90deg, transparent 0 11px, var(--grid) 11px 12px);
+}
+.dish-cover::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .24), transparent 42%, rgba(56, 44, 28, .07));
+}
+.dish-cover.photo, .detail-cover.photo { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.emoji-big {
+  position: relative; z-index: 1; font-size: 52px; line-height: 1; user-select: none;
+  filter: drop-shadow(0 6px 9px rgba(60, 45, 25, .18));
+  transition: transform var(--dur-2) var(--ease);
+}
+.dish-cover.solid::before, .detail-cover.solid::before, .cover-preview.solid::before {
+  content: ''; position: absolute; inset: 11px; border: 1px solid rgba(255, 255, 255, .58);
+  border-radius: var(--r-xs); z-index: 1; pointer-events: none;
+}
+/* 和纸胶带 */
+.dish-tape {
+  position: absolute; top: -7px; left: 50%; width: 58px; height: 16px;
+  background: var(--tape); z-index: 3; pointer-events: none;
+  transform: translateX(-50%) rotate(-4deg);
+  clip-path: polygon(0 0, 96% 4%, 100% 18%, 98% 86%, 100% 100%, 4% 96%, 0 82%, 2% 12%);
+  box-shadow: 0 1px 2px rgba(70, 60, 45, .1);
+}
+.dish-tape::after {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .34) 0 3px, transparent 3px 8px);
+}
+.dish-info { padding: 11px 13px 13px; }
+.dish-name {
+  font-family: var(--serif); font-size: var(--fs-lg); font-weight: 600; letter-spacing: .03em;
+  line-height: 1.35; margin-bottom: 8px; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.dish-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+.dish-meta > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 标签 / 评分星 */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: var(--r-xs);
+  background: var(--soft); color: var(--ink); font-size: var(--fs-xs); letter-spacing: .04em; line-height: 1.4;
+}
+.tag.season { background: transparent; border: 1px solid var(--line-2); color: var(--muted); }
+.stars-mini { color: var(--gold); font-size: var(--fs-xs); letter-spacing: 1px; white-space: nowrap; }
+
+/* ---------- 8. 悬浮加号（手账印章钮） ---------- */
+.fab {
+  position: fixed; right: max(22px, calc(50% - 238px)); bottom: calc(env(safe-area-inset-bottom) + 24px);
+  width: 54px; height: 54px; border-radius: var(--r-lg); background: var(--ink); color: var(--paper);
+  font-size: 28px; font-weight: 300; line-height: 1; padding-bottom: 3px;
+  display: flex; align-items: center; justify-content: center; z-index: 30;
+  box-shadow: 0 12px 26px -10px rgba(46, 38, 26, .55), 0 2px 6px rgba(46, 38, 26, .18);
+  transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+}
+.fab::after {
+  content: ''; position: absolute; inset: 4px; border: 1px solid rgba(255, 255, 255, .26);
+  border-radius: 7px; pointer-events: none;
+}
+.fab:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 30px -10px rgba(46, 38, 26, .58), 0 2px 6px rgba(46, 38, 26, .18); }
+.fab:active { transform: scale(.92); }
+
+/* ---------- 9. 空状态 ---------- */
+.empty { text-align: center; padding: 54px 30px 60px; color: var(--muted); }
+.empty .e-emoji {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 84px; height: 84px; border-radius: 50%; font-size: 40px; line-height: 1;
+  background: var(--card); border: 1px dashed var(--line-2); box-shadow: var(--shadow-1);
+}
+.empty .e-title { font-family: var(--serif); font-size: var(--fs-xl); font-weight: 600; letter-spacing: .08em; margin: 16px 0 8px; color: var(--ink); }
+.empty .e-sub { font-size: var(--fs-sm); line-height: 1.9; }
+
+/* 购物清单导出 */
+.export-row { display: flex; gap: 10px; }
+.export-row .btn { flex: 1; padding: 0 10px; }
+.memo-img-wrap { padding: 10px 0 2px; text-align: center; }
+.memo-img { max-width: 100%; display: block; margin: 0 auto; border-radius: var(--r-xs); border: 1px solid var(--line); }
+
+/* ---------- 10. 页面通用 ---------- */
+.page { animation: page-in .34s var(--ease-out) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes card-in { from { opacity: 0; transform: translateY(12px) rotate(0deg); } to { opacity: 1; } }
+.pad { padding: 0 var(--gutter); }
+.divider { height: 1px; background: var(--line); margin: 20px 0; }
+
+/* ---------- 11. 按钮 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 20px; border-radius: var(--r-sm);
+  font-size: var(--fs-base); font-weight: 500; letter-spacing: .04em; white-space: nowrap;
+  transition: transform var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease),
+              border-color var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease), opacity var(--dur-2);
+  user-select: none;
+}
+.btn:active { transform: scale(.97); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.btn-main { background: var(--ink); color: var(--paper); box-shadow: 0 8px 16px -10px rgba(46, 38, 26, .6); }
+@media (hover: hover) {
+  .btn-main:hover { transform: translateY(-1px); box-shadow: 0 12px 20px -10px rgba(46, 38, 26, .62); }
+  .btn-ghost:hover { border-color: var(--main-strong); background: rgba(255, 255, 255, .35); }
+}
+.btn-ghost { border: 1px solid var(--line-2); color: var(--ink); background: var(--card); box-shadow: var(--shadow-1); }
+.btn-block { width: 100%; }
+.btn-sm { min-height: 34px; padding: 0 14px; font-size: var(--fs-sm); border-radius: var(--r-xs); }
+
+/* ---------- 12. 今天吃什么 ---------- */
+.lucky-hero {
+  margin: 18px var(--gutter) 0; padding: 30px 22px 26px; border-radius: var(--r-md);
+  background: var(--card); border: 1px solid var(--line); text-align: center;
+  position: relative; box-shadow: var(--shadow-2);
+}
+.lucky-hero::before {
+  content: ''; position: absolute; inset: 7px; border: 1px solid var(--line-2);
+  border-radius: var(--r-xs); pointer-events: none; opacity: .85;
+}
+.lucky-hero::after { content: none; }
+.lucky-hero .lh-emoji { font-size: 44px; display: inline-block; line-height: 1; filter: drop-shadow(0 6px 8px rgba(60, 45, 25, .18)); animation: float 4.5s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-5px) rotate(4deg); } }
+.lucky-hero .lh-title { font-family: var(--serif); font-size: var(--fs-2xl); font-weight: 600; margin: 14px 0 6px; letter-spacing: .14em; color: var(--ink); }
+.lucky-hero .lh-sub { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 20px; line-height: 1.8; }
+.lucky-hero .btn { min-width: 164px; }
+
+/* ---------- 13. 列表卡片 ---------- */
+.list-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: var(--shadow-2); margin-bottom: 16px; overflow: hidden;
+}
+.row { display: flex; align-items: center; gap: 13px; padding: 14px 16px; transition: background-color var(--dur-1) var(--ease); }
+.row + .row { border-top: 1px dashed var(--line); }
+.row[data-visit] { cursor: pointer; }
+@media (hover: hover) {
+  .row[data-visit]:hover { background: rgba(120, 104, 82, .05); }
+  .row[data-visit]:hover .chev { transform: translateX(3px); color: var(--shu); }
+}
+.avatar {
+  width: 44px; height: 44px; border-radius: var(--r-sm); background: var(--soft);
+  display: flex; align-items: center; justify-content: center; font-size: 22px; flex: none;
+  border: 1px solid var(--line-2); box-shadow: inset 0 0 0 3px var(--card); user-select: none;
+}
+.row-main { flex: 1; min-width: 0; }
+.row-title { font-size: var(--fs-base); font-family: var(--serif); font-weight: 600; letter-spacing: .03em; margin-bottom: 3px; line-height: 1.4; }
+.row-sub { font-size: var(--fs-xs); color: var(--muted); line-height: 1.6; }
+.chev { color: var(--muted); font-size: 20px; line-height: 1; transition: transform var(--dur-2) var(--ease), color var(--dur-2); flex: none; }
+
+/* 邀请码卡片 */
+.code-box { text-align: center; padding: 28px 18px 24px; position: relative; }
+.code-box::before { content: ''; position: absolute; inset: 8px; border: 1px dashed var(--line-2); border-radius: var(--r-sm); pointer-events: none; }
+.code-box .lbl { font-size: var(--fs-xs); color: var(--muted); letter-spacing: .24em; padding-left: .24em; }
+.code-box .code {
+  font-family: var(--serif); font-size: 36px; font-weight: 600; letter-spacing: .26em;
+  padding-left: .26em; color: var(--shu); margin: 12px 0 8px; line-height: 1.2; font-variant-numeric: tabular-nums;
+}
+.code-box .hint { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+.code-box .btn { margin-top: 14px; }
+
+/* 消息列表 */
+.notice { display: flex; gap: 12px; padding: 14px 16px; align-items: flex-start; position: relative; cursor: pointer; transition: background-color var(--dur-1); }
+.notice + .notice { border-top: 1px dashed var(--line); }
+.notice .n-ico {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--soft); flex: none;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 17px; margin-top: 1px;
+}
+.notice.unread { background: linear-gradient(90deg, rgba(163, 78, 54, .08), transparent 70%); }
+.notice.unread::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; background: var(--shu); border-radius: 0 2px 2px 0; }
+.notice .n-text { flex: 1; font-size: var(--fs-md); line-height: 1.7; color: var(--ink); }
+.notice .n-time { font-size: var(--fs-2xs); color: var(--muted); white-space: nowrap; padding-top: 3px; font-variant-numeric: tabular-nums; }
+
+/* 设置行 */
+.set-row { display: flex; align-items: center; gap: 12px; padding: 13px 16px; }
+.set-row + .set-row { border-top: 1px solid var(--line); }
+.set-row .s-ico { width: 30px; font-size: 17px; text-align: center; }
+.set-row .s-label { flex: 1; font-size: var(--fs-base); }
+.set-row .s-val { font-size: var(--fs-sm); color: var(--muted); }
+
+/* ============================================================
+   14. 侧边栏（抽屉）
+   ============================================================ */
+.drawer-mask {
+  position: fixed; inset: 0; background: rgba(36, 30, 22, .4); z-index: 90;
+  opacity: 0; pointer-events: none; transition: opacity var(--dur-3) var(--ease);
+  backdrop-filter: blur(3px) saturate(.92); -webkit-backdrop-filter: blur(3px) saturate(.92);
+}
+.drawer-mask.show { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; bottom: 0; left: max(0px, calc(50% - 260px));
+  width: min(86%, 352px); z-index: 91; border-right: 1px solid var(--line-2);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(110% 60% at 15% 0%, rgba(255, 255, 255, .55), transparent 55%),
+    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 30px);
+  box-shadow: 14px 0 40px rgba(38, 30, 20, .22);
+  transform: translateX(-102%); transition: transform var(--dur-3) var(--ease-out);
+  padding: calc(env(safe-area-inset-top) + 28px) 24px calc(env(safe-area-inset-bottom) + 20px);
+  display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
+}
+.drawer.show { transform: translateX(0); }
+.d-head { display: flex; align-items: center; gap: 13px; padding: 6px 4px; }
+.d-stamp {
+  width: 52px; height: 52px; flex: none; padding: 0; cursor: pointer; background: var(--card);
+  border: 2px solid var(--shu); color: var(--shu);
+  border-radius: 8px; font-family: var(--serif); font-size: 26px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; transform: rotate(-5deg);
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 2.5px var(--shu);
+  overflow: hidden; position: relative;
+  transition: transform var(--dur-2) var(--ease), border-color var(--dur-2);
+}
+.d-stamp:hover { border-color: var(--shu-2); }
+.d-stamp:active { transform: scale(.96); }
+.d-stamp.has-img { transform: none; border: 1px solid var(--line-2); box-shadow: 0 2px 8px rgba(50, 42, 30, .14); }
+.d-stamp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.d-stamp .avatar-edit {
+  position: absolute; inset: auto 0 0 0; background: rgba(30, 26, 20, .48);
+  color: #fff; font-size: 9px; line-height: 16px; text-align: center;
+  opacity: 0; transition: opacity var(--dur-1); pointer-events: none;
+}
+.d-stamp:hover .avatar-edit { opacity: 1; }
+.avatar-preview { text-align: center; padding: 6px 0 2px; }
+.avatar-preview .d-stamp { margin: 0 auto 14px; }
+.avatar-preview .look-note { text-align: center; }
+.d-name { font-family: var(--serif); font-size: var(--fs-xl); font-weight: 600; letter-spacing: .05em; line-height: 1.4; }
+.d-code { font-size: var(--fs-2xs); color: var(--muted); margin-top: 5px; letter-spacing: .06em; line-height: 1.5; }
+.d-rule { height: 1px; background: var(--ink); opacity: .45; margin: 18px 4px 10px; }
+.d-rule.thin { opacity: .16; margin: 12px 4px; }
+.d-menu { flex: 1; }
+.d-item {
+  display: flex; align-items: center; gap: 11px; padding: 12px 4px;
+  font-size: var(--fs-base); letter-spacing: .04em; border-bottom: 1px dashed var(--line-2);
+  cursor: pointer; position: relative; border-radius: var(--r-xs);
+  transition: color var(--dur-1) var(--ease), padding-left var(--dur-2) var(--ease), background-color var(--dur-1);
+}
+.d-item:hover { padding-left: 9px; background: rgba(120, 104, 82, .045); }
+.d-item .d-no { font-family: var(--serif); font-size: var(--fs-sm); color: var(--shu); width: 15px; flex: none; text-align: center; font-weight: 600; }
+.d-item .d-en { font-family: var(--sans); font-size: 8.5px; color: var(--muted); letter-spacing: .16em; margin-left: auto; font-weight: 500; }
+.d-item.on { color: var(--shu); font-weight: 600; }
+.d-item.on::after {
+  content: ''; position: absolute; right: -12px; top: 50%; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--shu); transform: translateY(-50%);
+}
+.d-item .dot { position: absolute; top: 14px; right: 2px; }
+.d-label {
+  display: flex; align-items: center; gap: 10px;
+  font-size: var(--fs-2xs); color: var(--muted); letter-spacing: .22em;
+  padding: 16px 4px 10px; font-weight: 500;
+}
+.d-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.d-colors { display: flex; gap: 10px; padding: 2px 4px 8px; }
+.d-swatch {
+  flex: 1; height: 28px; border-radius: var(--r-sm); border: 1px solid rgba(60, 48, 32, .1);
+  cursor: pointer; position: relative;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 0 1px 2px rgba(70, 60, 45, .08);
+  transition: transform var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease);
+}
+.d-swatch:hover { transform: translateY(-2px); }
+.d-swatch.active { outline: 1.5px solid var(--ink); outline-offset: 2px; transform: translateY(-1px); }
+.d-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px 4px 0; }
+.d-mini button {
+  border: 1px solid var(--line); border-radius: var(--r-sm); padding: 11px 2px 9px;
+  font-size: var(--fs-xs); color: var(--muted); background: var(--card); position: relative; text-align: center;
+  box-shadow: var(--shadow-1); transition: transform var(--dur-1) var(--ease), border-color var(--dur-1), color var(--dur-1), box-shadow var(--dur-1);
+}
+.d-mini button:hover { transform: translateY(-2px); border-color: var(--main-strong); color: var(--ink); box-shadow: var(--shadow-2); }
+.d-mini button:active { transform: scale(.95); }
+.d-mini button .d-mico { display: block; font-size: 17px; line-height: 1; margin-bottom: 5px; }
+.d-foot {
+  margin-top: auto; padding-top: 22px; font-family: var(--serif); font-size: var(--fs-sm);
+  color: var(--ink); line-height: 1.9; letter-spacing: .06em;
+}
+.d-foot span { font-size: 10px; color: var(--muted); letter-spacing: .1em; }
+
+/* ============================================================
+   15. 弹层 Sheet
+   ============================================================ */
+.sheet-mask {
+  position: fixed; inset: 0; background: rgba(28, 24, 18, .44); z-index: 100;
+  opacity: 0; transition: opacity var(--dur-3) var(--ease);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.sheet-mask.show { opacity: 1; }
+.sheet {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%) translateY(102%);
+  width: 100%; max-width: var(--maxw); max-height: 92vh; max-height: 92dvh; z-index: 101;
+  background-color: var(--paper); border-radius: var(--r-xl) var(--r-xl) 0 0;
+  overflow: hidden; box-shadow: 0 -14px 44px rgba(38, 30, 20, .24);
+  transition: transform var(--dur-3) var(--ease-out);
+  display: flex; flex-direction: column;
+  background-image:
+    radial-gradient(120% 60% at 20% 0%, rgba(255, 255, 255, .5), transparent 55%),
+    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 30px);
+}
+.sheet::before { content: none; }
+.sheet.show { transform: translateX(-50%) translateY(0); }
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 22px 22px 12px; border-bottom: 1px solid var(--line); flex: none; min-height: 58px;
+}
+.sheet-head h2 {
+  font-family: var(--serif); font-size: var(--fs-xl); font-weight: 600;
+  margin: 0; letter-spacing: .1em; color: var(--ink); line-height: 1.4;
+}
+.sheet-close {
+  width: 34px; height: 34px; flex: none; border-radius: var(--r-sm);
+  background: var(--card); border: 1px solid var(--line-2); color: var(--ink);
+  font-size: 13px; display: flex; align-items: center; justify-content: center;
+  transition: transform var(--dur-2) var(--ease), color var(--dur-1), border-color var(--dur-1), background-color var(--dur-1);
+}
+.sheet-close:hover { color: var(--shu); border-color: var(--shu); transform: rotate(90deg); }
+.sheet-close:active { transform: scale(.9); }
+.sheet-body {
+  flex: 1 1 auto; min-height: 0;
+  padding: 20px 22px calc(env(safe-area-inset-bottom) + 30px);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+}
+.sheet-body::-webkit-scrollbar { width: 4px; }
+.sheet-body::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 2px; }
+
+/* ---------- 16. 表单 ---------- */
+.field { margin-bottom: 20px; }
+.field label {
+  display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted);
+  margin-bottom: 9px; letter-spacing: .1em; font-weight: 500; line-height: 1.5;
+}
+.input, .textarea, .select {
+  width: 100%; height: 44px; padding: 0 13px; border: 1px solid var(--line-2); border-radius: var(--r-sm);
+  background: var(--card); font-size: var(--fs-base); color: var(--ink);
+  box-shadow: inset 0 1px 2px rgba(70, 60, 45, .04);
+  transition: border-color var(--dur-2), box-shadow var(--dur-2), background-color var(--dur-2);
+}
+.input::placeholder, .textarea::placeholder { color: var(--muted); opacity: .62; }
+.input:focus, .textarea:focus, .select:focus { border-color: var(--main-strong); box-shadow: 0 0 0 3px var(--ring); background: var(--card); }
+.textarea { height: auto; resize: vertical; min-height: 96px; padding: 12px 13px; line-height: 1.8; }
+.select {
+  -webkit-appearance: none; appearance: none; padding-right: 34px; cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+}
+input[type="date"] { -webkit-appearance: none; appearance: none; line-height: 42px; min-height: 44px; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+.field-row { display: flex; gap: 10px; align-items: flex-end; }
+.field-row > * { flex: 1; min-width: 0; }
+.field-row > .btn { flex: none; }
+
+/* 封面选择 */
+.cover-preview {
+  height: 140px; border-radius: var(--r-sm); border: 1px solid var(--line); margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 13px, var(--grid) 13px 14px),
+    repeating-linear-gradient(90deg, transparent 0 13px, var(--grid) 13px 14px);
+  transition: background-color var(--dur-2);
+}
+.cover-preview.photo { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.cover-preview .emoji-big { font-size: 66px; }
+.cover-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cover-opt {
+  border: 1px solid var(--line-2); border-radius: var(--r-sm); padding: 13px 6px 11px; text-align: center;
+  background: var(--card); font-size: var(--fs-sm); color: var(--muted); cursor: pointer;
+  box-shadow: var(--shadow-1); transition: transform var(--dur-1) var(--ease), border-color var(--dur-1), color var(--dur-1), box-shadow var(--dur-1);
+}
+.cover-opt:hover { transform: translateY(-1px); border-color: var(--main-strong); color: var(--ink); }
+.cover-opt:active { transform: scale(.97); }
+.cover-opt.active {
+  border-color: var(--shu); color: var(--shu); font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--shu), 0 6px 12px -10px rgba(163, 78, 54, .55);
+}
+.cover-opt .co-ico { font-size: 24px; display: block; margin-bottom: 6px; line-height: 1; }
+.photo-preview {
+  width: 100%; height: 132px; border-radius: var(--r-sm); background-size: cover; background-position: center;
+  margin-top: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  border: 1px dashed var(--line-2); cursor: pointer; position: relative;
+  background-color: var(--card); color: var(--muted); font-size: var(--fs-sm); letter-spacing: .04em;
+  transition: border-color var(--dur-2), box-shadow var(--dur-2);
+}
+.photo-preview:hover { border-color: var(--main-strong); }
+.photo-preview .pp-change {
+  position: absolute; right: 8px; bottom: 8px; padding: 4px 9px; border-radius: var(--r-xs);
+  background: rgba(30, 26, 20, .62); color: #fff; font-size: 10.5px; letter-spacing: .04em;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+/* 纯色封面：紧凑色域（柔和色域上限）+ HEX 输入 */
+.solid-picker { margin-top: 10px; padding: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.color-field {
+  position: relative; height: 82px; border-radius: var(--r-xs); overflow: hidden; cursor: crosshair;
+  border: 1px solid rgba(60, 48, 32, .12); touch-action: none;
+}
+.cf-sat, .cf-val { position: absolute; inset: 0; pointer-events: none; }
+.cf-sat { background: linear-gradient(90deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .35)); }
+.cf-val { background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(84, 74, 62, .34)); }
+.cf-cursor {
+  position: absolute; width: 14px; height: 14px; border-radius: 50%; margin: -7px 0 0 -7px;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(40, 32, 22, .45), 0 1px 3px rgba(0, 0, 0, .25);
+  pointer-events: none;
+}
+.hue-strip {
+  position: relative; height: 12px; margin-top: 9px; border-radius: 8px; cursor: pointer; touch-action: none;
+  background: linear-gradient(90deg, hsl(0,72%,72%), hsl(60,72%,72%), hsl(120,72%,72%), hsl(180,72%,72%), hsl(240,72%,72%), hsl(300,72%,72%), hsl(360,72%,72%));
+  border: 1px solid rgba(60, 48, 32, .12);
+}
+.hue-cursor {
+  position: absolute; top: -3px; width: 5px; height: 16px; border-radius: 3px; margin-left: -2.5px;
+  background: var(--card); border: 1px solid var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); pointer-events: none;
+}
+.sp-foot { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+.sp-preview {
+  width: 28px; height: 28px; flex: none; border-radius: var(--r-xs);
+  border: 1px solid rgba(60, 48, 32, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35);
+}
+.hex-input { flex: 1; min-width: 0; height: 34px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.sp-hint { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.emoji-swatches { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
+.emoji-swatch {
+  font-size: 22px; width: 40px; height: 40px; border-radius: var(--r-sm); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; border: 1px solid transparent;
+  transition: transform var(--dur-1) var(--ease), background-color var(--dur-1), border-color var(--dur-1), box-shadow var(--dur-1);
+  user-select: none;
+}
+.emoji-swatch:hover { background: var(--card); transform: scale(1.06); }
+.emoji-swatch.active { border-color: var(--main-strong); background: var(--card); box-shadow: var(--shadow-2); transform: scale(1.04); }
+
+/* 星级 / 标签选择 */
+.star-picker { display: flex; gap: 4px; padding: 2px 0; }
+.star-picker .st {
+  font-size: 28px; line-height: 1; color: var(--line-2); cursor: pointer; padding: 2px;
+  transition: transform var(--dur-1) var(--ease), color var(--dur-1); user-select: none;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, .55);
+}
+.star-picker .st:hover { transform: scale(1.12); }
+.star-picker .st.on { color: var(--gold); }
+.star-picker .st:active { transform: scale(1.22); }
+.opt-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px;
+  border-radius: var(--r-xs); border: 1px solid var(--line-2); font-size: var(--fs-md);
+  background: var(--card); color: var(--muted); cursor: pointer;
+  transition: transform var(--dur-1) var(--ease), border-color var(--dur-1), color var(--dur-1), background-color var(--dur-1), box-shadow var(--dur-1);
+}
+.pill:hover { border-color: var(--main-strong); color: var(--ink); }
+.pill:active { transform: scale(.96); }
+.pill.active { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: 0 5px 10px -6px rgba(46, 38, 26, .5); }
+
+/* 食材行 */
+.ing-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.ing-row .input { padding: 0 11px; height: 42px; }
+.ing-suggest { flex: 2; min-width: 0; position: relative; }
+.ing-row .ing-name { width: 100%; }
+.ing-row .ing-amt { flex: 1; min-width: 0; -moz-appearance: textfield; }
+.ing-row .ing-amt::-webkit-outer-spin-button, .ing-row .ing-amt::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.ing-del {
+  color: var(--muted); font-size: 15px; width: 32px; height: 32px; flex: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  transition: background-color var(--dur-1), color var(--dur-1); user-select: none;
+}
+.ing-del:hover { background: var(--soft); color: var(--danger); }
+.ing-suggest-list {
+  position: absolute; top: 100%; left: 0; right: 0; background: var(--card); border: 1px solid var(--line-2);
+  border-radius: var(--r-sm); z-index: 5; max-height: 150px; overflow-y: auto; box-shadow: var(--shadow-3); margin-top: 4px;
+}
+.ing-suggest-list div { padding: 8px 11px; font-size: var(--fs-md); cursor: pointer; }
+.ing-suggest-list div:hover, .ing-suggest-list div:active { background: var(--soft); }
+.kcal-summary {
+  background: var(--soft); border-radius: var(--r-sm); padding: 14px 16px; margin-top: 10px;
+  border-left: 3px solid var(--main-strong);
+}
+.kcal-summary .k-big { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kcal-summary .k-unit { font-size: var(--fs-sm); color: var(--muted); }
+.kcal-summary .k-advice { font-size: var(--fs-sm); line-height: 1.75; margin-top: 6px; color: var(--ink); opacity: .9; }
+
+/* ---------- 17. 菜品详情 ---------- */
+.detail-cover {
+  height: 210px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; margin-bottom: 18px; border: 1px solid var(--line);
+  box-shadow: 0 12px 26px -18px rgba(60, 50, 35, .45);
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 15px, var(--grid) 15px 16px),
+    repeating-linear-gradient(90deg, transparent 0 15px, var(--grid) 15px 16px);
+}
+.detail-cover::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .22), transparent 40%, rgba(56, 44, 28, .08));
+}
+.detail-cover .emoji-big { font-size: 92px; }
+.detail-title { font-family: var(--serif); font-size: var(--fs-3xl); font-weight: 600; margin: 0 0 8px; letter-spacing: .06em; line-height: 1.3; color: var(--ink); }
+.detail-date { font-size: var(--fs-sm); color: var(--muted); margin-bottom: 14px; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.detail-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.detail-block { margin-bottom: 22px; }
+.detail-block h3 {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--serif); font-size: var(--fs-md); font-weight: 600;
+  margin: 0 0 11px; color: var(--shu); letter-spacing: .14em;
+}
+.detail-block h3::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.detail-block p { font-size: var(--fs-base); line-height: 1.9; margin: 0; white-space: pre-wrap; color: var(--ink); }
+.ing-table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
+.ing-table td { padding: 9px 0; border-bottom: 1px dashed var(--line-2); vertical-align: middle; }
+.ing-table td:first-child { color: var(--ink); }
+.ing-table td:last-child { text-align: right; color: var(--muted); white-space: nowrap; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.stars-display { color: var(--gold); font-size: 18px; letter-spacing: 2px; }
+.source-note {
+  font-size: 11.5px; color: var(--shu); background: var(--card); border: 1px dashed var(--shu);
+  padding: 7px 12px; border-radius: var(--r-xs); margin-bottom: 14px; display: inline-block; letter-spacing: .04em;
+}
+
+/* 串门小院 */
+.visit-head { text-align: center; padding: 6px 0 20px; }
+.visit-head .v-avatar {
+  width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: var(--soft);
+  border: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center;
+  font-size: 38px; box-shadow: 0 8px 18px -12px rgba(60, 50, 35, .4), inset 0 0 0 4px var(--card);
+}
+.visit-head .v-name { font-family: var(--serif); font-size: var(--fs-2xl); font-weight: 600; margin-top: 12px; letter-spacing: .06em; color: var(--ink); }
+.visit-head .v-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.7; }
+.like-bar { display: flex; gap: 10px; margin-top: 18px; align-items: stretch; }
+.like-bar > .btn { flex: 1; padding: 0 12px; }
+.like-btn {
+  flex: 1; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--r-sm);
+  font-size: var(--fs-md); display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--card); color: var(--ink); white-space: nowrap; box-shadow: var(--shadow-1);
+  transition: transform var(--dur-1) var(--ease), border-color var(--dur-2), color var(--dur-2), box-shadow var(--dur-2);
+}
+.like-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-2); }
+.like-btn:active { transform: scale(.97); }
+.like-btn.liked { color: var(--shu); border-color: var(--shu); font-weight: 600; }
+.like-btn.steal { color: var(--shu); border-color: var(--shu); font-weight: 500; }
+
+/* ---------- 18. Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 96px);
+  transform: translate(-50%, 10px) scale(.98); background: var(--ink); color: var(--paper);
+  padding: 11px 18px; border-radius: var(--r-sm); font-size: var(--fs-md); letter-spacing: .03em;
+  z-index: 200; opacity: 0; pointer-events: none; transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease);
+  max-width: 80%; text-align: center; line-height: 1.6;
+  box-shadow: 0 12px 26px -12px rgba(36, 30, 20, .55);
+}
+.toast.show { opacity: .97; transform: translate(-50%, 0) scale(1); }
+
+/* ---------- 19. 小工具 ---------- */
+.muted { color: var(--muted); }
+.center { text-align: center; }
+.mt8 { margin-top: 8px; }
+.mt16 { margin-top: 16px; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+/* ---------- 20. 响应式 & 动效偏好 ---------- */
+@media (max-width: 380px) {
+  :root { --gutter: 20px; }
+  .wall { gap: 15px 13px; }
+  .dish-cover { height: 110px; }
+  .emoji-big { font-size: 46px; }
+  .h-title { letter-spacing: .16em; }
+  .code-box .code { font-size: 32px; }
+  .sheet-body { padding-left: 18px; padding-right: 18px; }
+  .sheet-head { padding-left: 18px; padding-right: 18px; }
+  .bind-holes { left: 4px; width: 8px; opacity: .85; }
+  .bind-holes i { width: 8px; height: 8px; }
+}
+@media (max-width: 340px) {
+  .d-mini { grid-template-columns: repeat(2, 1fr); }
+  .field-row { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   21. v4 增补 · 胶带/小物/双页详情/界面页/单位
+   ============================================================ */
+/* 卡片包：胶带跨过卡片顶边贴住背景，不再被裁切 */
+.card-wrap { position: relative; }
+.pin-tape {
+  position: absolute; top: -9px; width: 74px; height: 17px; z-index: 8; pointer-events: none;
+  clip-path: polygon(0 8%, 3% 0, 97% 3%, 100% 14%, 98% 86%, 100% 100%, 3% 96%, 0 82%, 2% 22%);
+  box-shadow: 0 2px 4px rgba(70, 60, 45, .14);
+}
+.pin-tape::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(115deg,rgba(255,255,255,.38) 0 3px,transparent 3px 8px); }
+.tape-mist{background:rgba(143,174,194,.66)}
+.tape-apricot{background:rgba(221,169,130,.64)}
+.tape-moss{background:rgba(147,179,155,.64)}
+.tape-lotus{background:rgba(200,159,173,.64)}
+.tape-lilac{background:rgba(169,160,196,.64)}
+.tape-moon{background:rgba(176,171,155,.62)}
+/* 卡片拼贴小物：全部严格落在卡片内部，不会裁切 */
+.card-corner { position:absolute; inset:0; z-index:4; pointer-events:none; }
+.card-corner::before,.card-corner::after { content:''; position:absolute; width:14px; height:14px; border:1.5px solid rgba(255,255,255,.94); filter:drop-shadow(0 0 1px rgba(90,80,60,.3)); }
+.card-corner::before{top:5px;right:5px;border-width:1.5px 1.5px 0 0}
+.card-corner::after{bottom:5px;left:5px;border-width:0 0 1.5px 1.5px}
+.card-ticket {
+  position:absolute; left:8px; top:8px; z-index:4; pointer-events:none;
+  padding:2px 6px; border:1px dashed rgba(120,108,88,.55); border-radius:2px;
+  background:rgba(255,255,255,.78); font-family:var(--serif); font-size:8.5px;
+  letter-spacing:.08em; color:var(--muted); transform:rotate(-2deg); max-width:calc(100% - 32px);
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+}
+.card-stamp {
+  position:absolute; right:8px; bottom:8px; z-index:4; pointer-events:none;
+  width:24px; height:24px; border-radius:50%; border:1.5px solid var(--shu); color:var(--shu);
+  background:rgba(255,255,255,.62); font-family:var(--serif); font-size:12px; font-weight:600;
+  display:flex; align-items:center; justify-content:center; transform:rotate(-8deg); opacity:.82;
+}
+.card-note {
+  position:absolute; left:26px; bottom:10px; z-index:4; pointer-events:none;
+  padding:1px 4px; border-radius:2px; background:rgba(255,255,255,.6);
+  font-family:var(--serif); font-size:9px; line-height:1.4; color:var(--muted);
+  opacity:.9; transform:rotate(-3deg); white-space:nowrap; max-width:calc(100% - 62px);
+  overflow:hidden; text-overflow:ellipsis;
+}
+
+/* 详情双页 */
+.detail-pages { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.detail-pages::-webkit-scrollbar { display:none; }
+.detail-page { flex:0 0 100%; scroll-snap-align:center; }
+.pagebar { display:flex; align-items:center; gap:10px; padding:14px 2px 2px; }
+.pagebar .pg { flex:1; text-align:center; font-size:11px; color:var(--muted); font-family:var(--serif); letter-spacing:.06em; }
+.pagebar .pg.on { color:var(--shu); font-weight:600; }
+.pagebar .pg i.line { display:block; height:2px; margin:6px auto 0; width:28px; border-radius:2px; background:transparent; transition:background var(--dur-2); }
+.pagebar .pg.on i.line { background:var(--shu); }
+/* 制作步骤 */
+.step { display:flex; gap:10px; margin-bottom:10px; }
+.step .no { width:24px; height:24px; flex:none; border:1px solid var(--shu); color:var(--shu); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:11px; margin-top:2px; }
+.step .txt { font-size:var(--fs-md); line-height:1.75; }
+/* 星级条 */
+.stars2 { display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:var(--fs-md); }
+.stars2 .lbl { width:44px; color:var(--muted); }
+.stars2 .v { color:var(--gold); font-size:17px; letter-spacing:2px; }
+.stars2 .bar { height:5px; flex:1; border-radius:3px; background:var(--line); overflow:hidden; max-width:110px; }
+.stars2 .bar i { display:block; height:100%; background:var(--gold); border-radius:3px; }
+/* 备忘录手账拼贴 */
+.memo { position:relative; background:rgba(255,255,255,.56); border:1px solid var(--line); border-radius:2px; padding:12px 14px 22px; margin:0 6px 18px; box-shadow:0 3px 8px -6px rgba(60,48,32,.4); font-size:var(--fs-md); line-height:1.7; }
+.memo::before { content:''; position:absolute; top:-6px; left:50%; width:48px; height:14px; transform:translateX(-50%) rotate(-3deg); clip-path:polygon(0 0,96% 4%,100% 18%,98% 86%,100% 100%,4% 96%,0 82%,2% 12%); }
+.memo.c0::before{background:rgba(143,168,182,.6)}
+.memo.c1::before{background:rgba(211,165,131,.6)}
+.memo.c2::before{background:rgba(148,173,138,.6)}
+.memo.c3::before{background:rgba(194,159,172,.6)}
+.memo.c4::before{background:rgba(169,167,146,.58)}
+.memo.c5::before{background:rgba(181,150,123,.6)}
+.memo .acts { position:absolute; right:8px; bottom:5px; font-size:10px; color:var(--muted); }
+.memo .acts span { cursor:pointer; padding:2px 4px; border-radius:var(--r-xs); }
+.memo .acts span:hover { color:var(--shu); background:var(--soft); }
+.memo .mclip { position:absolute; top:-10px; right:14px; width:11px; height:26px; border:2px solid rgba(120,112,94,.55); border-radius:6px; transform:rotate(9deg); }
+.addline { border:1px dashed var(--line-2); border-radius:var(--r-sm); padding:10px; text-align:center; font-size:var(--fs-sm); color:var(--muted); cursor:pointer; transition:border-color var(--dur-1),color var(--dur-1); }
+.addline:hover { border-color:var(--shu); color:var(--shu); }
+/* 编辑页步骤/便签行 */
+.step-edit,.memo-edit { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+.step-edit .input,.memo-edit .input { height:40px; }
+.memo-dot { width:26px; height:26px; border-radius:50%; flex:none; cursor:pointer; border:1px solid var(--line-2); }
+/* 单位下拉 */
+.ing-row .ing-unit { flex:none; width:58px; padding:0 6px; height:42px; font-size:var(--fs-sm); text-align:center; -webkit-appearance:none; appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%; background-size:4px 4px,4px 4px; background-repeat:no-repeat; }
+/* 约等于符号：略小一号，谦和地落在数字前 */
+.k-big .approx { font-style: normal; font-size: .72em; opacity: .72; margin-right: 2px; }
+/* 界面独立页 · 小物画廊 */
+.gallery { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.gitem { min-height:86px; border:1px solid var(--line); border-radius:var(--r-sm); background:rgba(255,255,255,.42); position:relative; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity var(--dur-2),filter var(--dur-2),border-color var(--dur-1); }
+.gitem.off { opacity:.4; filter:grayscale(.7); }
+.gitem:not(.off):hover { border-color:var(--main-strong); }
+.gitem b { position:absolute; bottom:6px; right:8px; font-weight:400; font-size:9px; color:var(--muted); }
+.gitem .sw-title { position:absolute; top:6px; left:8px; font-size:9px; color:var(--shu); font-family:var(--serif); }
+.g-item-tape { position:absolute; top:18px; left:50%; width:70px; height:16px; transform:translateX(-50%) rotate(-4deg); clip-path:polygon(0 0,96% 4%,100% 18%,98% 86%,100% 100%,4% 96%,0 82%,2% 12%); }
+.g-item-clip { width:13px; height:34px; border:2px solid rgba(120,112,94,.55); border-radius:7px; transform:rotate(10deg); }
+.g-item-flower { font-size:28px; opacity:.65; filter:saturate(.5); transform:rotate(-15deg); }
+.g-item-stamp { width:42px; height:42px; border:2px solid var(--shu); color:var(--shu); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:16px; transform:rotate(12deg); box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px var(--shu); }
+.g-item-ticket { width:80%; height:42px; border:1px dashed var(--line-2); border-radius:var(--r-xs); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:11px; color:var(--shu); }
+.g-item-corner { width:100%; height:100%; }
+.g-item-corner::before,.g-item-corner::after { content:''; position:absolute; width:20px; height:20px; border:2px solid rgba(255,255,255,.85); }
+.g-item-corner::before{top:8px;left:8px;border-width:2px 0 0 2px}
+.g-item-corner::after{bottom:8px;right:8px;border-width:0 2px 2px 0}
+.g-item-note { font-family:var(--serif); font-style:italic; font-size:13px; color:var(--shu); }
+.deco-hint { font-size:var(--fs-xs); color:var(--muted); line-height:1.8; margin:14px 0 0; }
+
+/* ============================================================
+   22. 界面页重设计 · 小物画廊（SVG 全套完整展示） · 抽签原位卡 · 详情小物
+   ============================================================ */
+/* ---- 界面（配色与小物）独立页 ---- */
+.look-page { padding-bottom: 20px; }
+.look-head { padding: 12px 0 0; }
+.look-title { font-family: var(--serif); font-size: 28px; font-weight: 600; letter-spacing: .1em; color: var(--ink); margin: 0; line-height: 1.25; }
+.look-sub { font-size: 11.5px; color: var(--muted); letter-spacing: .12em; margin: 8px 0 0; }
+.look-page .sec-head { margin-left: 0; margin-right: 0; }
+/* 色见本：三列双行，每张 miniature 呈现该配色的纸面、卡片与胶带 */
+.iro-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.iro-card {
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 7px;
+  padding: 8px 8px 9px; border-radius: var(--r-md); border: 1px solid var(--line);
+  background: var(--card); box-shadow: var(--shadow-1); text-align: left;
+  transition: transform var(--dur-1) var(--ease), border-color var(--dur-1), box-shadow var(--dur-1);
+}
+.iro-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.iro-card:active { transform: scale(.97); }
+.iro-card.active { border-color: var(--shu); box-shadow: inset 0 0 0 1px var(--shu), var(--shadow-2); }
+.iro-paper {
+  display: block; position: relative; height: 66px; border-radius: var(--r-xs); overflow: hidden;
+  background-color: var(--p);
+  background-image: repeating-linear-gradient(0deg, transparent 0 9px, rgba(90, 80, 60, .05) 9px 10px),
+                    repeating-linear-gradient(90deg, transparent 0 9px, rgba(90, 80, 60, .05) 9px 10px);
+}
+.iro-mini-card {
+  position: absolute; left: 14%; right: 14%; top: 22%; bottom: 12%; border-radius: 3px;
+  background: var(--c); border: 1px solid var(--l);
+  box-shadow: 0 2px 5px rgba(60, 50, 35, .08);
+}
+.iro-mini-card i { position: absolute; left: 8px; top: 8px; right: 8px; height: 14px; border-radius: 2px; background: var(--s); }
+.iro-mini-card b { position: absolute; left: 8px; bottom: 8px; width: 46%; height: 4px; border-radius: 2px; background: var(--t); opacity: .55; }
+.iro-mini-card em { position: absolute; left: 8px; bottom: 16px; width: 68%; height: 3px; border-radius: 2px; background: var(--t); opacity: .3; }
+.iro-tape {
+  position: absolute; left: 50%; top: -3px; width: 34px; height: 9px; transform: translateX(-50%) rotate(-3deg);
+  background: var(--tp); opacity: .9; pointer-events: none;
+}
+.iro-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; padding: 0 2px; }
+.iro-meta b { font-family: var(--serif); font-size: 12.5px; font-weight: 600; letter-spacing: .06em; color: var(--ink); }
+.iro-meta em { font-style: normal; font-size: 8.5px; letter-spacing: .14em; color: var(--muted); }
+.iro-card.active .iro-meta b { color: var(--shu); }
+.iro-check {
+  position: absolute; top: 5px; right: 5px; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--shu); color: #fff; font-size: 10px; line-height: 17px; text-align: center;
+  opacity: 0; transform: scale(.6); transition: opacity var(--dur-1), transform var(--dur-1);
+}
+.iro-card.active .iro-check { opacity: 1; transform: scale(1); }
+.trinket-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.trinket-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 13px 10px 11px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r-md); box-shadow: var(--shadow-1); text-align: center;
+  transition: transform var(--dur-1) var(--ease), border-color var(--dur-1), box-shadow var(--dur-1), opacity var(--dur-2);
+}
+.trinket-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.trinket-card:active { transform: scale(.97); }
+.trinket-art { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; flex: none; }
+.trinket-art svg { width: 62px; height: 42px; display: block; }
+.trinket-meta { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; align-items: center; }
+.trinket-meta b { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--ink); }
+.trinket-meta em { font-style: normal; font-size: 8.5px; letter-spacing: .2em; color: var(--muted); }
+.trinket-meta small { font-size: 10px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.trinket-switch {
+  position: absolute; top: 9px; right: 9px; width: 22px; height: 13px; border-radius: 8px;
+  background: var(--line-2); transition: background-color var(--dur-1);
+}
+.trinket-switch::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--card); box-shadow: 0 1px 2px rgba(60, 50, 35, .25); transition: transform var(--dur-1) var(--ease);
+}
+.trinket-card.on .trinket-switch { background: var(--shu); opacity: .85; }
+.trinket-card.on .trinket-switch::after { transform: translateX(9px); }
+.trinket-card:not(.on) { border-style: dashed; }
+.trinket-card:not(.on) .trinket-art { opacity: .36; filter: grayscale(.55); }
+.trinket-card:not(.on) .trinket-meta b { color: var(--muted); }
+.look-note { font-size: 11px; line-height: 1.9; color: var(--muted); margin: 14px 2px 0; letter-spacing: .02em; }
+
+/* ---- 抽签页：原位替换结果卡 ---- */
+#lucky-stage { min-height: 320px; }
+.lucky-hero { overflow: visible; }
+.hero-note {
+  position: absolute; right: 12px; bottom: 14px; writing-mode: vertical-rl;
+  font-family: var(--serif); font-size: 10px; letter-spacing: .22em; color: var(--muted); opacity: .72;
+  pointer-events: none;
+}
+.lucky-result {
+  position: relative; margin: 22px 0 0; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r-md); box-shadow: var(--shadow-2); overflow: visible;
+  animation: lucky-pop .38s var(--ease-out) both;
+}
+@keyframes lucky-pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.lucky-cover {
+  height: 152px; border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0;
+  display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 11px, var(--grid) 11px 12px),
+    repeating-linear-gradient(90deg, transparent 0 11px, var(--grid) 11px 12px);
+}
+.lucky-cover.photo { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.lucky-cover.solid::before {
+  content: ''; position: absolute; inset: 11px; border: 1px solid rgba(255, 255, 255, .58);
+  border-radius: var(--r-xs); z-index: 1; pointer-events: none;
+}
+.lucky-cover .emoji-big { font-size: 64px; }
+.lucky-body { padding: 16px 16px 18px; text-align: center; }
+.lucky-kicker { font-size: 10px; letter-spacing: .26em; color: var(--shu); margin-bottom: 6px; }
+.lucky-body .detail-title { font-size: var(--fs-2xl); margin-bottom: 4px; }
+.lucky-body .detail-date { margin-bottom: 14px; }
+.lucky-body .like-bar { margin-top: 0; }
+.lucky-body .like-bar > .btn { min-width: 0; }
+
+/* ---- 详情页：相角 / 票签 / 印章 / 便签内联编辑 ---- */
+.detail-cover { position: relative; }
+.pcorner { position: absolute; width: 15px; height: 15px; pointer-events: none; z-index: 3; opacity: .92; }
+.pcorner.tl { top: 6px; left: 6px; border-top: 2px solid var(--card); border-left: 2px solid var(--card); }
+.pcorner.tr { top: 6px; right: 6px; border-top: 2px solid var(--card); border-right: 2px solid var(--card); }
+.pcorner.bl { bottom: 6px; left: 6px; border-bottom: 2px solid var(--card); border-left: 2px solid var(--card); }
+.pcorner.br { bottom: 6px; right: 6px; border-bottom: 2px solid var(--card); border-right: 2px solid var(--card); }
+.receipt-tag {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 4px; padding: 6px 12px 6px 9px;
+  border: 1px dashed var(--line-2); border-radius: var(--r-xs); background: var(--card);
+  font-family: var(--serif); font-size: 10px; letter-spacing: .14em; color: var(--muted); transform: rotate(-1deg);
+}
+.receipt-tag i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--shu); display: inline-block; }
+.memo-deco { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 6px; min-height: 34px; }
+.memo-handnote { font-family: var(--serif); font-size: 10.5px; letter-spacing: .2em; color: var(--muted); opacity: .75; transform: rotate(-2deg); }
+.memo-seal { display: inline-flex; transform: rotate(6deg); opacity: .85; }
+.memo-seal svg { width: 48px; height: 33px; display: block; }
+.memo { padding-bottom: 24px; }
+.memo .memo-text { display: block; white-space: pre-wrap; word-break: break-word; padding-right: 2px; }
+.memo.editing { padding-bottom: 12px; }
+.memo.editing .acts { display: none; }
+.memo-input { height: 40px; margin-bottom: 6px; }
+.memo-edit-btns { display: flex; justify-content: flex-end; gap: 8px; }
+.memo-add-line { display: flex; gap: 8px; align-items: stretch; }
+.memo-add-line .input { flex: 1; min-width: 0; height: 42px; }
+.memo-add-line .btn { flex: none; min-height: 42px; padding: 0 16px; }
+
+/* 页码条吸附在弹层顶部（「① 食材·步骤 / ② 口味·备忘」），随时可点 */
+.pagebar {
+  position: relative; z-index: 6; flex: none;
+  display: flex; align-items: center; gap: 10px;
+  padding: 15px 2px 12px; margin: 4px 22px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 380px) {
+  .look-title { font-size: 25px; }
+  .trinket-grid { gap: 8px; }
+  .trinket-art { height: 44px; }
+  .trinket-art svg { width: 56px; height: 38px; }
+}
+
+</style>
+<script>(function(){var q=location.search||'';document.querySelectorAll('link[href^="./"]').forEach(function(l){l.href=l.getAttribute('href')+q;});})();</script>
+</head>
+<body data-theme="moon">
+<div class="bind-holes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="app"></div>
+
+<!--pnid:iTL3xH7jSnFGzN4GBTQF8v--><!-- 侧边栏 & 全屏弹层 -->
+<div id="drawer-root"></div>
+<div id="sheet-root"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== data.js ===== */
+/* 旬味 · 静态数据：6 套大众色系低饱和配色 + 食材热量库 + 时令/难度选项 */
+
+const THEME_KEYS = ['mist', 'apricot', 'moss', 'lotus', 'lilac', 'moon'];
+const THEMES = {
+  mist: {
+    name: '雾蓝', en: 'MIST',
+    paper: '#EAF0F4', card: '#FBFCFD', main: '#8FAEC2', soft: '#D2E0E9', ink: '#2F4655', muted: '#516B7C', line: '#D5E2EA', tape: 'rgba(143,174,194,.46)'
+  },
+  apricot: {
+    name: '杏桃', en: 'APRICOT',
+    paper: '#F9F0E7', card: '#FFFCF8', main: '#DDA982', soft: '#F2DCC8', ink: '#5A3E29', muted: '#7A5C44', line: '#EBD9C7', tape: 'rgba(221,169,130,.46)'
+  },
+  moss: {
+    name: '苔绿', en: 'MOSS',
+    paper: '#EAF1E9', card: '#FAFCF9', main: '#93B39B', soft: '#CFE0D3', ink: '#314B3B', muted: '#52705C', line: '#D5E4D8', tape: 'rgba(147,179,155,.46)'
+  },
+  lotus: {
+    name: '藕粉', en: 'LOTUS',
+    paper: '#F7ECF0', card: '#FEF9FB', main: '#C89FAD', soft: '#EBD3DB', ink: '#5A3C49', muted: '#7A5967', line: '#EAD8E0', tape: 'rgba(200,159,173,.46)'
+  },
+  lilac: {
+    name: '丁香', en: 'LILAC',
+    paper: '#F0EDF6', card: '#FBF9FE', main: '#A9A0C4', soft: '#DBD5EA', ink: '#443F5B', muted: '#625D7A', line: '#E0DAEC', tape: 'rgba(169,160,196,.46)'
+  },
+  moon: {
+    name: '月白', en: 'MOON',
+    paper: '#F4F2EC', card: '#FCFBF7', main: '#B0AB9B', soft: '#E0DCD0', ink: '#4B4A40', muted: '#6C6A5E', line: '#E5E1D6', tape: 'rgba(176,171,155,.42)'
+  },
+  // 旧版茶栗兼容映射，不再出现在配色画廊
+  chestnut: {
+    name: '杏桃', en: 'APRICOT',
+    paper: '#F9F0E7', card: '#FFFCF8', main: '#DDA982', soft: '#F2DCC8', ink: '#5A3E29', muted: '#7A5C44', line: '#EBD9C7', tape: 'rgba(221,169,130,.46)'
+  }
+};
+
+// 内置 emoji（按分类推荐）
+const EMOJI_BY_CATEGORY = {
+  '早餐': ['🍞', '🥞', '🍳', '🥐', '🍲', '🥣'],
+  '主菜': ['🍝', '🍜', '🍚', '🥘', '🍗', '🐟', '🥩', '🍛'],
+  '甜品': ['🍰', '🧁', '🍮', '🍦', '🥧', '🍫'],
+  '饮品': ['☕', '🍵', '🧋', '🥤', '🍹', '🥛'],
+  '其他': ['🍽️', '🥗', '🍱', '🌯', '🍕', '🥪']
+};
+const ALL_EMOJI = ['🍞','🥞','🍳','🥐','🍲','🥣','🍝','🍜','🍚','🥘','🍗','🐟','🥩','🍛','🍰','🧁','🍮','🍦','🥧','🍫','☕','🍵','🧋','🥤','🍹','🥛','🍽️','🥗','🍱','🌯','🍕','🥪'];
+
+const SEASONS = [
+  { key: '春', emoji: '🌸' }, { key: '夏', emoji: '☀️' }, { key: '秋', emoji: '🍂' }, { key: '冬', emoji: '❄️' }, { key: '四季', emoji: '🌿' }
+];
+const DIFFICULTIES = [
+  { key: '简单', emoji: '◐' }, { key: '一般', emoji: '◑' }, { key: '挑战', emoji: '●' }
+];
+
+// 食材热量库（每 100g 千卡），常见食材，够用即可
+const FOOD_DB = {
+  '主食': {
+    '米饭(熟)':116,'糙米饭(熟)':111,'紫米饭(熟)':114,'炒饭':180,'白粥':46,'小米粥':46,
+    '面条(熟)':110,'乌冬面(熟)':105,'荞麦面(熟)':99,'意面(熟)':158,'米粉(熟)':110,'米线(熟)':108,
+    '馒头':223,'花卷':214,'全麦面包':247,'吐司':280,'法棍':280,'贝果':250,'可颂':406,
+    '燕麦片':389,'玉米(鲜)':106,'玉米(熟)':112,'红薯':86,'土豆':77,'山药':57,'南瓜':23,
+    '年糕':154,'饺子':240,'包子':227,'油条':388,'烧饼':326,'汤圆':311,'粽子':195,
+    '面粉':364,'淀粉':346,'玉米淀粉':346,'粉丝(干)':338,'粉条(干)':337
+  },
+  '肉蛋': {
+    '鸡胸肉':133,'鸡腿肉':181,'鸡翅':194,'鸡爪':254,'鸡肝':121,'鸡蛋':143,'鸭蛋':180,
+    '鹌鹑蛋':160,'皮蛋':171,'咸蛋':190,'瘦猪肉':143,'五花肉':508,'猪里脊':155,'排骨':278,
+    '猪蹄':260,'猪肝':129,'猪腰':96,'猪肚':110,'猪血':55,'牛肉(瘦)':106,'牛腩':332,
+    '牛百叶':72,'羊肉':203,'培根':181,'火腿':330,'午餐肉':229,'香肠':508,'火腿肠':212,
+    '腊肠':584,'鱼丸':105,'虾滑':120,'蟹棒':110,'三文鱼':139,'鲈鱼':105,'带鱼':127,
+    '鳕鱼':88,'金枪鱼':108,'青花鱼':205,'秋刀鱼':248,'鳗鱼':181,'虾仁':48,'蟹肉':97
+  },
+  '水产贝类': {
+    '虾':93,'基围虾':101,'小龙虾':90,'蟹':103,'梭子蟹':95,'蛤蜊':62,'花蛤':62,
+    '扇贝':60,'生蚝':73,'牡蛎':73,'鲍鱼':84,'蛏子':56,'蚬子':56,'海螺':100,
+    '鱿鱼':84,'墨鱼':83,'章鱼':82,'海参':78,'海蜇':33,'紫菜':250,'海带':77,'裙带菜':45
+  },
+  '豆奶': {
+    '黄豆':390,'豆腐(北)':116,'豆腐(南)':87,'豆浆':31,'腐竹':459,'豆干':140,'毛豆':123,
+    '千张':262,'豆皮':260,'油豆腐':244,'素鸡':192,'腐乳':133,'豆豉':130,'纳豆':212,
+    '牛奶':64,'酸奶':72,'奶酪':328,'黄油':888,'淡奶油':345,'炼乳':321,'燕麦奶':45
+  },
+  '蔬菜': {
+    '西兰花':36,'菠菜':28,'生菜':16,'油麦菜':18,'白菜':20,'娃娃菜':13,'油菜':25,'菜心':20,
+    '番茄':20,'黄瓜':16,'青瓜':16,'胡萝卜':39,'白萝卜':23,'青椒':22,'洋葱':40,'茄子':23,
+    '豆角':30,'豆芽':20,'黄豆芽':47,'绿豆芽':18,'香菇':34,'金针菇':32,'木耳':27,
+    '平菇':24,'口蘑':24,'杏鲍菇':35,'茶树菇':31,'蟹味菇':26,'白玉菇':26,'松茸':28,
+    '冬瓜':12,'苦瓜':22,'丝瓜':20,'西葫芦':19,'芦笋':22,'秋葵':37,'紫甘蓝':25,
+    '玉米粒':112,'豌豆':81,'莲藕':73,'芋头':81,'荸荠':59,'竹笋':23,'莴笋':15,
+    '小葱':30,'大葱':30,'生姜':46,'蒜':149,'蒜苗':37,'蒜苔':61,'香菜':31,'韭菜':26,
+    '芹菜':22,'空心菜':20,'茼蒿':21,'芥蓝':19,'香椿':47,'紫苏':25,'薄荷':44,'罗勒':22,
+    '魔芋':12,'面筋':121
+  },
+  '水果': {
+    '苹果':53,'香蕉':93,'橙子':48,'葡萄':45,'草莓':32,'蓝莓':57,'西瓜':31,'蜜瓜':36,
+    '哈密瓜':34,'猕猴桃':61,'芒果':35,'菠萝':44,'梨':51,'桃子':48,'牛油果':161,'柠檬':37,
+    '樱桃':46,'车厘子':63,'火龙果':55,'百香果':97,'石榴':72,'柿子':71,'无花果':65,
+    '荔枝':66,'龙眼':71,'柚子':42,'桑葚':57,'山楂':95,'栗子':214
+  },
+  '酱料调味': {
+    '豆瓣酱':178,'黄豆酱':130,'甜面酱':136,'味噌':199,'辣椒酱':180,'蒜蓉辣酱':150,
+    '牛肉酱':260,'香菇酱':220,'芝麻酱':630,'花生酱':588,'沙拉酱':680,'蛋黄酱':680,
+    '千岛酱':475,'咖喱块':540,'咖喱粉':415,'火锅底料':550,'照烧汁':130,'黑椒汁':120,
+    '番茄酱':81,'蚝油':114,'生抽':63,'老抽':63,'酱油':63,'醋':31,'米醋':31,'陈醋':31,
+    '料酒':50,'蜂蜜':321,'糖':400,'盐':0,'鸡精':200,'味精':268,
+    '孜然':375,'胡椒粉':255,'花椒':258,'辣椒粉':298,'五香粉':350,'八角':195,'肉桂':245,
+    '香叶':270,'芥末':66
+  },
+  '坚果油脂': {
+    '花生':574,'核桃':646,'杏仁':579,'腰果':559,'芝麻':573,'松子':673,
+    '橄榄油':899,'食用油':899,'香油':898,'菜籽油':899,'花生油':899
+  }
+};
+
+// 食材单位 → 折算克数（估算）
+const UNITS = ['g', 'ml', '勺', '个', '片', '滴', '适量'];
+const UNIT_TIP = { g:'克', ml:'毫升', '勺':'约10ml', '个':'约50g', '片':'约30g', '滴':'约1g', '适量':'不计热量' };
+function unitToGrams(unit, amount, name) {
+  const a = parseFloat(amount) || 0;
+  switch (unit) {
+    case 'g':    return a;
+    case 'ml':   return a;             // 水/汤/奶按 1ml≈1g 估算
+    case '勺':   return a * 10;        // 1 勺≈10ml
+    case '个':   return a * 55;        // 常见个头兜底约 55g
+    case '片':   return a * 30;        // 吐司/肉片约 30g
+    case '滴':   return a * 1;
+    case '适量': return 0;             // 少量调味，不计入
+    default:     return a;             // 旧数据无单位，按 g 处理
+  }
+}
+function ingText(it) {
+  const amt = it.amount != null && it.amount !== '' ? it.amount : '';
+  const unit = it.unit || 'g';
+  if (unit === '适量') return `适量${amt ? '（' + esc(amt) + '）' : ''}`;
+  return `${esc(amt)} ${unit}`;
+}
+
+// 每份热量 → 食用建议
+function kcalAdvice(kcal) {
+  if (!kcal || kcal <= 0) return '记下食材和克数，我帮你算算这道菜的热量～';
+  if (kcal < 200) return '很轻盈的一小份，作为加餐或配菜都很合适。';
+  if (kcal < 400) return '分量刚好，作为一餐的一部分很舒服，搭配点蔬菜更均衡。';
+  if (kcal < 700) return '比较扎实的一份，适合当作正餐主食，注意这一餐就别再加主食啦。';
+  if (kcal < 1000) return '这份热量偏高，建议和家人分着吃，或配一大盘清爽蔬菜。';
+  return '这份很丰盛哦，建议分成 2 次享用，慢慢品味～';
+}
+
+const STANDALONE = false;
+/* ===== store.js ===== */
+/* 旬味 · 数据层：本地 localStorage + 云端 API（串门） */
+
+const LS_KEY = 'xunwei_local_v1';
+const LS_USER = 'xunwei_user_v1'; // 我的邀请码身份
+
+// 手账小物默认开关（6 件：用户在「界面」页自行决定）
+const DEFAULT_DECOR = { tape:true, random:true, corner:true, stamp:true, ticket:true, note:true };
+
+const Store = {
+  local: null,
+  me: null, // { code, nickname, avatar }
+
+  init() {
+    this.local = this._read(LS_KEY, null);
+    if (!this.local) {
+      this.local = {
+        recipes: [],
+        categories: ['早餐', '主菜', '甜品', '饮品'],
+        settings: { theme: 'moon', decor: { ...DEFAULT_DECOR }, nickname: '' },
+        shopping: [],
+        tab: 'home',
+        updatedAt: Date.now()
+      };
+      this.save();
+    }
+    // 兼容旧数据
+    this.local.categories = this.local.categories || ['早餐', '主菜', '甜品', '饮品'];
+    this.local.settings = this.local.settings || { theme: 'moon' };
+    this.local.settings.theme = THEME_KEYS.includes(this.local.settings.theme) ? this.local.settings.theme : 'moon';
+    const savedDecor = this.local.settings.decor || {};
+    const cleanDecor = {};
+    Object.keys(DEFAULT_DECOR).forEach(k => { cleanDecor[k] = savedDecor[k] !== undefined ? !!savedDecor[k] : DEFAULT_DECOR[k]; });
+    this.local.settings.decor = cleanDecor;
+    this.local.settings.nickname = this.local.settings.nickname || '';
+    this.local.shopping = (this.local.shopping || []).map(s => ({ ...s, unit: s.unit || 'g' }));
+    this.local.recipes = this.local.recipes || [];
+    // 兼容旧数据：备忘录拆成拼贴条，步骤数组、食材单位
+    const memoColors = ['c0','c1','c2','c3','c4','c5'];
+    this.local.recipes.forEach(r => {
+      if (!Array.isArray(r.memos)) {
+        r.memos = r.note ? [{ id: uid(), text: r.note, color: memoColors[Math.floor(Math.random()*6)] }] : [];
+      }
+      if (!Array.isArray(r.steps)) r.steps = [];
+      (r.ingredients || []).forEach(it => { if (!it.unit) it.unit = 'g'; });
+    });
+    this.me = this._read(LS_USER, null);
+    document.body.dataset.theme = this.getTheme();
+  },
+
+  _read(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  },
+  save() {
+    this.local.updatedAt = Date.now();
+    localStorage.setItem(LS_KEY, JSON.stringify(this.local));
+  },
+  setMe(me) {
+    this.me = me;
+    localStorage.setItem(LS_USER, JSON.stringify(me));
+  },
+
+  // ---- 菜谱 ----
+  getRecipes() { return this.local.recipes.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); },
+  getRecipe(id) { return this.local.recipes.find(r => r.id === id); },
+  addRecipe(r) { r.id = r.id || uid(); r.createdAt = r.createdAt || Date.now(); this.local.recipes.unshift(r); this.save(); return r; },
+  updateRecipe(id, patch) {
+    const r = this.getRecipe(id);
+    if (r) { Object.assign(r, patch); r.updatedAt = Date.now(); this.save(); }
+    return r;
+  },
+  deleteRecipe(id) { this.local.recipes = this.local.recipes.filter(r => r.id !== id); this.save(); },
+
+  // ---- 分类 ----
+  getCategories() { return this.local.categories; },
+  addCategory(name) {
+    name = String(name || '').trim();
+    if (!name || this.local.categories.includes(name)) return false;
+    this.local.categories.push(name); this.save(); return true;
+  },
+  renameCategory(oldName, newName) {
+    newName = String(newName || '').trim();
+    if (!newName || (this.local.categories.includes(newName) && newName !== oldName)) return false;
+    const i = this.local.categories.indexOf(oldName);
+    if (i < 0) return false;
+    this.local.categories[i] = newName;
+    this.local.recipes.forEach(r => { if (r.category === oldName) r.category = newName; });
+    this.save(); return true;
+  },
+  deleteCategory(name) {
+    if (this.local.categories.length <= 1) return false;
+    this.local.categories = this.local.categories.filter(c => c !== name);
+    this.local.recipes.forEach(r => { if (r.category === name) r.category = this.local.categories[0]; });
+    this.save(); return true;
+  },
+
+  // ---- 设置 ----
+  setTheme(t) { if (!THEME_KEYS.includes(t)) return; this.local.settings.theme = t; document.body.dataset.theme = t; this.save(); },
+  getTheme() { return THEME_KEYS.includes(this.local.settings.theme) ? this.local.settings.theme : 'moon'; },
+  getDecor() { return this.local.settings.decor || { ...DEFAULT_DECOR }; },
+  setDecor(k, v) { this.local.settings.decor[k] = v; this.save(); },
+  getNickname() { return this.local.settings.nickname || ''; },
+  setNickname(n) { this.local.settings.nickname = String(n || '').trim(); this.save(); },
+  getAvatar() { return this.local.settings.avatar || ''; },
+  setAvatar(v) { this.local.settings.avatar = v || ''; this.save(); },
+  // 稳定伪随机：按 id 取 0-5，保证每次渲染胶带颜色一致、不闪烁
+  tapeTheme(id) {
+    const keys = THEME_KEYS;
+    if (!this.getDecor().random) return this.getTheme();
+    let seed = 0;
+    const s = String(id || '');
+    for (let i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) >>> 0;
+    return keys[seed % keys.length];
+  },
+
+  // ---- 购物清单 ----
+  getShopping() { return this.local.shopping; },
+  addShopping(items) {
+    items.forEach(it => {
+      if (!it || !it.name) return;
+      const unit = it.unit || 'g';
+      const exist = this.local.shopping.find(s => s.name === it.name && (s.unit || 'g') === unit && !s.checked);
+      if (exist) exist.amount = (parseFloat(exist.amount) || 0) + (parseFloat(it.amount) || 0);
+      else this.local.shopping.push({ id: uid(), name: it.name, amount: it.amount ?? '', unit, checked: false });
+    });
+    this.save();
+  },
+  toggleShopping(id) { const s = this.local.shopping.find(x => x.id === id); if (s) { s.checked = !s.checked; this.save(); } },
+  removeShopping(id) { this.local.shopping = this.local.shopping.filter(x => x.id !== id); this.save(); },
+  clearShoppingChecked() { this.local.shopping = this.local.shopping.filter(x => !x.checked); this.save(); },
+
+  // ---- 导入 / 导出 ----
+  exportData() { return JSON.stringify({ ...this.local, _export: true, _at: Date.now() }, null, 2); },
+  importData(json) {
+    const d = typeof json === 'string' ? JSON.parse(json) : json;
+    if (!d || !Array.isArray(d.recipes)) throw new Error('文件格式不对');
+    // 合并策略：以导入的为准，但保留双方并集（按 id 去重）
+    const map = {};
+    [...(this.local.recipes || []), ...d.recipes].forEach(r => { map[r.id] = r; });
+    this.local.recipes = Object.values(map);
+    if (Array.isArray(d.categories)) {
+      const cs = new Set([...this.local.categories, ...d.categories]);
+      this.local.categories = [...cs];
+    }
+    if (Array.isArray(d.shopping)) this.local.shopping = d.shopping;
+    if (d.settings && d.settings.theme) this.local.settings.theme = THEME_KEYS.includes(d.settings.theme) ? d.settings.theme : 'moon';
+    if (d.settings && d.settings.decor) {
+      const sd = d.settings.decor, clean = {};
+      Object.keys(DEFAULT_DECOR).forEach(k => { clean[k] = sd[k] !== undefined ? !!sd[k] : DEFAULT_DECOR[k]; });
+      this.local.settings.decor = clean;
+    }
+    if (d.settings && d.settings.nickname) this.local.settings.nickname = d.settings.nickname;
+    if (d.settings && d.settings.avatar !== undefined) this.local.settings.avatar = d.settings.avatar || '';
+    this.save();
+    document.body.dataset.theme = this.local.settings.theme;
+    return this.local.recipes.length;
+  }
+};
+
+// 云端（串门）API：同源 /api，X-Token 会话鉴权
+const LS_AUTH = 'xunwei_auth_v1';
+const Cloud = {
+  token: '',
+  init() {
+    try {
+      const auth = JSON.parse(localStorage.getItem(LS_AUTH) || '{}');
+      this.token = (Store.me && Store.me.token) || auth.token || '';
+    } catch (e) { this.token = (Store.me && Store.me.token) || ''; }
+  },
+  saveSession(res) {
+    this.token = res.token || '';
+    try {
+      const auth = JSON.parse(localStorage.getItem(LS_AUTH) || '{}');
+      localStorage.setItem(LS_AUTH, JSON.stringify({ token: this.token, secret: res.secret || auth.secret || '' }));
+    } catch (e) {}
+  },
+  headers(extra) {
+    const h = Object.assign({}, extra || {});
+    if (this.token) h['X-Token'] = this.token;
+    return h;
+  },
+  async _post(path, body) {
+    const res = await fetch('/api/' + path, {
+      method: 'POST', headers: this.headers({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify(body || {})
+    });
+    return res.json();
+  },
+  async _get(path) {
+    const res = await fetch('/api/' + path, { headers: this.headers({ 'Accept': 'application/json' }) });
+    return res.json();
+  },
+  register(nickname, avatar) { return this._post('user/register', { nickname, avatar }).then(r => { if (r.token) this.saveSession(r); return r; }); },
+  login(code, secret) { return this._post('user/login', { code, secret }).then(r => { if (r.token) this.saveSession(r); return r; }); },
+  updateUser(code, patch) { return fetch('/api/user/' + code, { method: 'PUT', headers: this.headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(patch) }).then(r => r.json()); },
+  getUser(code) { return this._get('user/' + code); },
+  friendRequest(from, to) { return this._post('friend/request', { from, to }); },
+  friendAccept(me, other) { return this._post('friend/accept', { me, other }); },
+  friendRemove(me, other) { return this._post('friend/remove', { me, other }); },
+  friends(code) { return this._get('friends/' + code); },
+  requests(code) { return this._get('requests/' + code); },
+  publish(owner, recipe) { return this._post('recipe/publish', { owner, recipe }); },
+  unpublish(owner, id) { return this._post('recipe/unpublish', { owner, id }); },
+  recipes(code, viewer) { return this._get('recipes/' + code + '?viewer=' + encodeURIComponent(viewer)); },
+  like(from, id) { return this._post('like', { from, id }); },
+  steal(from, id) { return this._post('steal', { from, id }); },
+  notices(code) { return this._get('notices/' + code); },
+  readNotice(code, id) { return this._post('notices/read', { code, id }); },
+  readAllNotices(code) { return this._post('notices/read', { code }); },
+  clearNotices(code) { return this._post('notices/clear', { code }); }
+};
+
+/* 好友间默认共享：互加好友后，本地菜谱自动同步给饭友，无需手动点公开 */
+const FRIEND_SYNC = { count: 0, checked: 0, busy: false };
+function publishAllRecipes() {
+  if (!Store.me || FRIEND_SYNC.count <= 0) return;
+  let changed = false;
+  (Store.local.recipes || []).forEach(r => { if (!r.isPublic) { r.isPublic = true; changed = true; } });
+  if (changed) Store.save();
+  (Store.local.recipes || []).forEach(r => Cloud.publish(Store.me.code, r).catch(() => {}));
+}
+function syncOneRecipe(r) {
+  if (!Store.me || !r) return;
+  if (FRIEND_SYNC.count > 0) {
+    r.isPublic = true;
+    Cloud.publish(Store.me.code, r).catch(() => {});
+  }
+}
+async function checkFriendsSync(force = false) {
+  if (!Store.me) { FRIEND_SYNC.count = 0; return 0; }
+  if (FRIEND_SYNC.busy) return FRIEND_SYNC.count;
+  if (!force && Date.now() - FRIEND_SYNC.checked < 30000) return FRIEND_SYNC.count;
+  FRIEND_SYNC.busy = true;
+  FRIEND_SYNC.checked = Date.now();
+  try {
+    const fr = await Cloud.friends(Store.me.code);
+    FRIEND_SYNC.count = (fr.friends || []).length;
+  } catch (e) {
+    FRIEND_SYNC.checked = 0;
+  } finally {
+    FRIEND_SYNC.busy = false;
+  }
+  publishAllRecipes();
+  return FRIEND_SYNC.count;
+}
+
+function uid() {
+  return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+function fmtDate(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/* ===== app.js ===== */
+/* ============================================================
+   旬味 · 应用主逻辑
+   ============================================================ */
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+const app = $('#app');
+const sheetRoot = $('#sheet-root');
+
+let UI = { filter: '全部', q: '', noticeUnread: 0 };
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- 主题 ---------- */
+function applyTheme() { document.body.dataset.theme = Store.getTheme(); }
+
+/* ---------- 日系顶栏 ---------- */
+const WAFU_MONTH = ['睦月','如月','弥生','卯月','皐月','水無月','文月','葉月','長月','神無月','霜月','師走'];
+const WAFU_SEASON = ['冬','春','春','春','夏','夏','夏','秋','秋','秋','冬','冬'];
+/* 二十四节气（公历近似日期，±1 天；1/1–1/4 仍属上一年冬至） */
+const SOLAR_TERMS = [
+  [1,5,'小寒'],[1,20,'大寒'],[2,4,'立春'],[2,19,'雨水'],[3,5,'惊蛰'],[3,20,'春分'],
+  [4,4,'清明'],[4,20,'谷雨'],[5,5,'立夏'],[5,21,'小满'],[6,5,'芒种'],[6,21,'夏至'],
+  [7,7,'小暑'],[7,22,'大暑'],[8,7,'立秋'],[8,23,'处暑'],[9,7,'白露'],[9,23,'秋分'],
+  [10,8,'寒露'],[10,23,'霜降'],[11,7,'立冬'],[11,22,'小雪'],[12,7,'大雪'],[12,21,'冬至']
+];
+function solarTerm(d = new Date()) {
+  const md = (d.getMonth() + 1) * 100 + d.getDate();
+  let name = '冬至';
+  for (const [m, day, n] of SOLAR_TERMS) if (md >= m * 100 + day) name = n;
+  return name;
+}
+/* 一句の手账：按天稳定轮换，每天一句，连续 12 天不重复 */
+const DAILY_LINES = [
+  { jp: '今日も、おいしく', cn: '今天也好好吃饭' },
+  { jp: '旬の味を、そっと残す', cn: '把时节的味道轻轻留下' },
+  { jp: '一皿に、ちいさな幸せ', cn: '一盘里藏着小小的幸福' },
+  { jp: 'いただきます', cn: '开饭前的一句郑重' },
+  { jp: '湯気の立つ時間が、好き', cn: '喜欢热气腾腾的时刻' },
+  { jp: '季節は、食卓からやってくる', cn: '季节是从餐桌来的' },
+  { jp: 'お腹が満ちたら、心も満ちる', cn: '肚子饱了，心也满了' },
+  { jp: 'いつもの一皿が、いちばん', cn: '最珍贵的还是平常那一盘' },
+  { jp: '今日のごはん、わたしで作った', cn: '今天的饭，是我做的' },
+  { jp: '手を動かす時間を、大切に', cn: '珍惜动手做饭的这段时光' },
+  { jp: '少しずつ、わたしの味になる', cn: '一点一点，变成我的味道' },
+  { jp: 'また明日も、おいしく', cn: '明天也继续好好吃饭' }
+];
+function dailyLine(d = new Date()) {
+  const dayNo = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  return DAILY_LINES[((dayNo % DAILY_LINES.length) + DAILY_LINES.length) % DAILY_LINES.length];
+}
+function todayStamp() {
+  const d = new Date();
+  return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}　${WAFU_MONTH[d.getMonth()]}`;
+}
+function topbarHTML() {
+  const dot = UI.noticeUnread > 0 ? '<span class="dot"></span>' : '';
+  return `<header class="topbar">
+    <div class="h-top">
+      <button class="menu-btn" data-act="open-drawer" aria-label="打开侧边栏">☰${dot}</button>
+      <span class="h-kicker">XUNWEI · 旬の味</span>
+      <div class="stamp">旬</div>
+    </div>
+    <div class="h-head">
+      <div class="h-title">旬味</div>
+      <div class="h-vert">时节的味道<br>收进一本手账</div>
+    </div>
+    <div class="date-stamp"><span>${todayStamp()}</span><span class="solar-tag" title="二十四节气 · ${solarTerm()}">${solarTerm()}</span></div>
+  </header>`;
+}
+
+/* ---------- 侧边栏（抽屉） ---------- */
+function drawerHTML() {
+  const me = Store.me;
+  const nick = Store.getNickname() || (me ? me.nickname : '');
+  const avatar = Store.getAvatar();
+  const navs = [
+    { k: 'home', no: '一', t: '手账', en: 'TECHO' },
+    { k: 'lucky', no: '二', t: '今天吃什么', en: 'OSOKUJI' },
+    { k: 'friends', no: '三', t: '串门', en: 'OTAKU' },
+    { k: 'interface', no: '四', t: '界面', en: 'IRO' }
+  ];
+  const m = new Date().getMonth();
+  const ndot = UI.noticeUnread > 0 ? '<span class="dot" style="top:5px;right:5px"></span>' : '';
+  const deco = Store.getDecor();
+  const onCount = Object.keys(deco).filter(k => deco[k]).length;
+  const themeName = THEMES[Store.getTheme()]?.name || '月白';
+  return `<div class="drawer-mask" data-drawer-close></div>
+    <aside class="drawer">
+      <div class="d-head">
+        <button class="d-stamp ${avatar ? 'has-img' : ''}" data-act="avatar" aria-label="更换头像" title="点击更换头像">${avatar ? `<img src="${esc(avatar)}" alt="个人头像">` : '旬'}<span class="avatar-edit">更换</span></button>
+        <div>
+          <div class="d-name">${nick ? esc(nick) + '的一本手账' : '我的一本手账'}</div>
+          <div class="d-code">${me ? '邀请码　' + esc(me.code) : '本地手账 · 邀请码还没领'}</div>
+        </div>
+      </div>
+      <div class="profile-actions" style="display:flex;gap:8px;margin:12px 0 0">
+        <button class="btn btn-ghost btn-sm" data-act="set-nickname" style="flex:1">设置昵称</button>
+        ${me ? `<button class="btn btn-ghost btn-sm" data-act="edit-profile" style="flex:1">我的资料</button>`
+             : `<button class="btn btn-ghost btn-sm" data-act="join-cloud" style="flex:1">开通串门</button>`}
+      </div>
+      <div class="d-rule"></div>
+      <div class="d-menu">
+        ${navs.map(n => `<div class="d-item ${Store.local.tab === n.k ? 'on' : ''}" data-nav="${n.k}"><span class="d-no">${n.no}</span>${n.t}<span class="d-en">${n.en}</span>${n.k === 'friends' ? ndot : ''}</div>`).join('')}
+        <div class="d-rule thin"></div>
+        <div class="muted" style="font-size:10px;padding:2px 4px 8px;letter-spacing:.04em">当前：${themeName} · 小物 ${onCount}/${Object.keys(deco).length}</div>
+        <div class="d-mini">
+          <button data-act="categories"><span class="d-mico">🏷️</span>分类</button>
+          <button data-act="shopping"><span class="d-mico">🛒</span>清单</button>
+          <button data-act="notices"><span class="d-mico">🔔</span>消息</button>
+          <button data-act="export"><span class="d-mico">📤</span>备份</button>
+        </div>
+        <div class="d-item" data-act="import" style="border-bottom:none;font-size:12px;color:var(--muted)"><span class="d-no">·</span>导入数据<span class="d-en">BACKUP</span></div>
+      </div>
+      <div class="d-foot">${WAFU_SEASON[m]} · ${WAFU_MONTH[m]}<br><span>${dailyLine().jp}</span></div>
+    </aside>`;
+}
+function renderDrawer() {
+  const wasOpen = !!$('.drawer.show');
+  $('#drawer-root').innerHTML = drawerHTML();
+  if (wasOpen) { $('.drawer-mask')?.classList.add('show'); $('.drawer')?.classList.add('show'); }
+}
+function openDrawer() {
+  renderDrawer();
+  document.body.classList.add('drawer-open');
+  requestAnimationFrame(() => { $('.drawer-mask')?.classList.add('show'); $('.drawer')?.classList.add('show'); });
+}
+function closeDrawer() {
+  document.body.classList.remove('drawer-open');
+  $('.drawer-mask')?.classList.remove('show');
+  $('.drawer')?.classList.remove('show');
+}
+function setTab(tab) {
+  Store.local.tab = tab; Store.save();
+  if (tab !== 'home') UI.q = '';
+  closeDrawer(); render();
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   页面：手账（卡片墙）
+   ============================================================ */
+function homeList() {
+  const q = (UI.q || '').trim().toLowerCase();
+  const all = Store.getRecipes();
+  if (!q) return UI.filter === '全部' ? all : all.filter(r => r.category === UI.filter);
+  return all.filter(r => {
+    const hay = [r.name, r.category, r.season, r.note,
+      ...(r.ingredients || []).map(i => i.name),
+      ...(r.memos || []).map(m => m.text),
+      ...(r.steps || [])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+function homeWallHTML(list, q) {
+  if (list.length) return `<div class="wall">${list.map(dishCardHTML).join('')}</div>`;
+  if (q) return `<div class="empty">
+       <div class="e-emoji">🔍</div>
+       <div class="e-title">手账里还没有这道味道</div>
+       <div class="e-sub">换个词试试，比如菜名或食材</div>
+     </div>`;
+  return `<div class="empty">
+       <div class="e-emoji">🍳</div>
+       <div class="e-title">手账还是新的</div>
+       <div class="e-sub">点右下角 ＋ 记下第一道菜<br>不拍照也好看，纯色和 emoji 随你挑</div>
+     </div>`;
+}
+/* 局部刷新卡片墙：输入时不重建搜索框，光标不丢 */
+function refreshHomeWall() {
+  const wall = $('#home-wall');
+  if (!wall) return;
+  const q = (UI.q || '').trim();
+  const list = homeList();
+  $('.chips')?.classList.toggle('hide', !!q);
+  $('#search-clear')?.classList.toggle('hide', !q);
+  const hint = $('#search-hint');
+  if (hint) {
+    hint.classList.toggle('hide', !q);
+    hint.textContent = q ? `找到 ${list.length} 道与「${q}」有关的菜` : '';
+  }
+  wall.innerHTML = homeWallHTML(list, q);
+}
+function pageHome() {
+  const cats = Store.getCategories();
+  const q = (UI.q || '').trim();
+  const chips = ['全部', ...cats].map(c =>
+    `<button class="chip ${UI.filter === c ? 'active' : ''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
+  const list = homeList();
+
+  app.innerHTML = `${topbarHTML()}
+    <div class="search-bar">
+      <div class="search-field">
+        <svg class="s-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7 17 17"/></svg>
+        <input class="input" id="home-search" type="search" placeholder="找一道菜 · 菜名 / 食材" value="${esc(UI.q)}" autocomplete="off" />
+        <button class="search-clear ${q ? '' : 'hide'}" id="search-clear" data-act="search-clear">清除</button>
+      </div>
+    </div>
+    <div class="chips ${q ? 'hide' : ''}">${chips}</div>
+    <div class="search-hint ${q ? '' : 'hide'}" id="search-hint">${q ? `找到 ${list.length} 道与「${esc(q)}」有关的菜` : ''}</div>
+    <div class="page" id="home-wall">${homeWallHTML(list, q)}</div>
+    <button class="fab" data-act="add" aria-label="记一道新菜">＋</button>
+`;
+}
+
+function coverStyle(r) {
+  if (r.coverType === 'photo' && r.coverValue) return `background-image:url('${r.coverValue}')`;
+  if (r.coverType === 'solid') {
+    const hex = normalizeHex(r.solidColor);
+    if (hex) return `background-color:${hex}`;
+    const c = THEMES[r.solidTheme] || THEMES.moon;
+    return `background-image:linear-gradient(135deg, ${c.soft}, ${c.main})`;
+  }
+  return `background-color:${THEMES[Store.getTheme()].paper || '#eee'}`;
+}
+function coverInnerHTML(r, cls) {
+  if (r.coverType === 'photo' && r.coverValue) return '';
+  if (r.coverType === 'solid') return '';
+  return `<span class="emoji-big">${esc(r.coverValue || '🍽️')}</span>`;
+}
+/* 编辑器封面实时预览 */
+function coverPreviewHTML(r) {
+  const type = r.coverType || 'emoji';
+  return `<div class="cover-preview ${type}" id="cover-preview" style="${coverStyle(r)}">${coverInnerHTML(r, 'preview')}</div>`;
+}
+function updateCoverPreview() {
+  const el = $('#cover-preview');
+  if (!el) return;
+  const type = ED.coverType || 'emoji';
+  el.className = 'cover-preview ' + type;
+  el.setAttribute('style', coverStyle(ED));
+  el.innerHTML = coverInnerHTML(ED, 'preview');
+}
+function starStr(n) { return '★'.repeat(n || 0) + '<span style="opacity:.3">' + '★'.repeat(5 - (n || 0)) + '</span>'; }
+
+/* 卡片正上方的和纸胶带（居中跨过卡片顶边，颜色随机六色） */
+function tapeHTML(id, small) {
+  const deco = Store.getDecor();
+  if (!deco.tape) return '';
+  const key = Store.tapeTheme(id);
+  let seed = 0; const s = String(id || '');
+  for (let i = 0; i < s.length; i++) seed = (seed * 31 + s.charCodeAt(i)) >>> 0;
+  const rot = ((seed % 5) - 2) * 1.1; // -2.2° ~ +2.2°，只做轻微手贴错落，不偏到两侧
+  const w = small ? 'width:58px;' : '';
+  return `<div class="pin-tape tape-${key}" style="${w}left:50%;transform:translateX(-50%) rotate(${rot.toFixed(1)}deg)"></div>`;
+}
+function decorExtrasHTML(id) {
+  const d = Store.getDecor();
+  const no = String(id || '').replace(/^r/, '').slice(-4).toUpperCase() || '0001';
+  let x = '';
+  if (d.corner) x += '<i class="card-corner"></i>';
+  if (d.ticket) x += `<span class="card-ticket">NO.${esc(no)}</span>`;
+  if (d.stamp) x += '<span class="card-stamp">旬</span>';
+  if (d.note) x += '<span class="card-note">今日の一道</span>';
+  return x;
+}
+
+function dishCardHTML(r) {
+  const season = SEASONS.find(s => s.key === r.season);
+  return `<div class="card-wrap" data-dish="${r.id}">
+    ${tapeHTML(r.id)}
+    <div class="dish">
+      <div class="dish-cover ${r.coverType || 'emoji'}" style="${coverStyle(r)}">
+        ${coverInnerHTML(r, 'card')}
+        ${decorExtrasHTML(r.id)}
+      </div>
+      <div class="dish-info">
+        <div class="dish-name">${esc(r.name)}</div>
+        <div class="dish-meta">
+          <span>${season ? season.emoji + ' ' : ''}${esc(r.firstDate || fmtDate(r.createdAt))}</span>
+          <span class="stars-mini">${'★'.repeat(r.taste || 0)}</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   页面：今天吃什么
+   ============================================================ */
+function luckyHeroHTML(n) {
+  const d = Store.getDecor();
+  return `<div class="lucky-hero" id="lucky-hero">
+    ${tapeHTML('lucky-hero', true)}
+    ${d.note ? '<span class="hero-note">今日も、おいしく</span>' : ''}
+    <div class="lh-emoji">🎲</div>
+    <div class="lh-title">今天吃什么</div>
+    <div class="lh-sub">${n ? `从你记下的 ${n} 道菜里，抽一道今天的灵感` : '先记下几道菜，再来抽签吧'}</div>
+    <button class="btn btn-main" data-act="lucky-draw" ${n ? '' : 'disabled style="opacity:.5"'}>抽一道 ✨</button>
+  </div>`;
+}
+function pageLucky() {
+  const n = Store.getRecipes().length;
+  app.innerHTML = `${topbarHTML()}
+    <div class="page" id="lucky-stage">
+      ${luckyHeroHTML(n)}
+    </div>
+`;
+}
+
+function drawLucky() {
+  const list = Store.getRecipes();
+  if (!list.length) return toast('还没有菜谱可抽哦');
+  const r = list[Math.floor(Math.random() * list.length)];
+  const season = SEASONS.find(s => s.key === r.season);
+  const per = dishKcalPer(r);
+  const stage = $('#lucky-stage');
+  if (!stage) return;
+  // 结果卡原位替换抽签界面，无需下滑
+  stage.innerHTML = `<div class="lucky-result" id="lucky-result" data-dish="${esc(r.id)}">
+    ${tapeHTML('lucky-' + r.id, true)}
+    <div class="lucky-cover ${r.coverType || 'emoji'}" style="${coverStyle(r)}">${coverInnerHTML(r, 'lucky')}</div>
+    <div class="lucky-body">
+      <div class="lucky-kicker">今日の一道 · 就吃这个吧</div>
+      <h2 class="detail-title">${esc(r.name)}</h2>
+      <div class="detail-date">${season ? season.emoji + ' ' + season.key + ' · ' : ''}${esc(r.category || '')}${per != null ? ' · ≈ ' + per + ' kcal/份' : ''}</div>
+      <div class="like-bar">
+        <button class="btn btn-ghost" data-act="lucky-draw">换一个 🎲</button>
+        <button class="btn btn-main" data-dish="${esc(r.id)}">看做法 →</button>
+      </div>
+    </div>
+  </div>`;
+}
+function coverImageEmoji(r) {
+  if (r.coverType === 'emoji' && r.coverValue) return esc(r.coverValue);
+  return '🍽️';
+}
+
+/* ============================================================
+   页面：串门（好友）
+   ============================================================ */
+function friendsPageSkeleton(inner) {
+  app.innerHTML = `${topbarHTML()}
+    <div class="page pad">
+      <div class="code-box list-card" style="margin-top:6px">
+        <div class="lbl">我的邀请码</div>
+        <div class="code">${Store.me ? esc(Store.me.code) : '······'}</div>
+        <div class="hint">把邀请码给朋友，互加后菜谱自动共享、直接串门</div>
+        <button class="btn btn-ghost btn-sm mt8" data-act="copy-code">复制邀请码</button>
+      </div>
+      ${inner}
+    </div>
+`;
+}
+
+async function pageFriends() {
+  if (!Store.me) {
+    friendsPageSkeleton(`<div class="empty">
+      <div class="e-emoji">🚪</div>
+      <div class="e-title">还没开通串门</div>
+      <div class="e-sub">设置一个小昵称，领一张邀请码<br>就能和朋友互加、互相偷菜啦</div>
+      <button class="btn btn-main mt16" data-act="join-cloud">开通串门</button>
+    </div>`);
+    return;
+  }
+  friendsPageSkeleton(`<div class="divider"></div><div class="muted" style="text-align:center;font-size:12px">正在加载饭友…</div>`);
+  try {
+    const [fr, rq] = await Promise.all([Cloud.friends(Store.me.code), Cloud.requests(Store.me.code)]);
+    FRIEND_SYNC.count = (fr.friends || []).length;
+    FRIEND_SYNC.checked = Date.now();
+    publishAllRecipes();
+    renderFriendsData(fr.friends || [], rq.requests || []);
+  } catch (e) {
+    friendsPageSkeleton(`<div class="empty"><div class="e-emoji">🌾</div><div class="e-title">串门小院暂时联系不上</div><div class="e-sub">检查下网络再试试</div></div>`);
+  }
+}
+
+function renderFriendsData(friends, requests) {
+  const reqHTML = requests.length ? `
+    <div class="sec-head"><span class="sec-title">待确认<span class="en">REQUESTS</span></span></div>
+    <div class="list-card">${requests.map(r => `
+      <div class="row">
+        <div class="avatar">${esc(r.user?.avatar || '🍳')}</div>
+        <div class="row-main"><div class="row-title">${esc(r.user?.nickname || '神秘人')}</div><div class="row-sub">想和你成为饭友</div></div>
+        <button class="btn btn-main btn-sm" data-accept="${esc(r.from)}">同意</button>
+      </div>`).join('')}</div>` : '';
+
+  const frHTML = friends.length ? `
+    <div class="sec-head"><span class="sec-title">我的饭友<span class="en">FRIENDS</span></span><span class="sec-link" data-act="add-friend">＋ 加饭友</span></div>
+    <div class="list-card">${friends.map(f => `
+      <div class="row" data-visit="${esc(f.code)}">
+        <div class="avatar">${esc(f.avatar || '🍳')}</div>
+        <div class="row-main"><div class="row-title">${esc(f.nickname)}</div><div class="row-sub">有 ${f.dishCount} 道菜 · 去串门 →</div></div>
+        <span class="chev">›</span>
+      </div>`).join('')}</div>` : `
+    <div class="empty" style="padding:40px 20px">
+      <div class="e-emoji">🌿</div>
+      <div class="e-title">还没有饭友</div>
+      <div class="e-sub">问问朋友的邀请码，互相加一下</div>
+      <button class="btn btn-main mt16" data-act="add-friend">＋ 加饭友</button>
+    </div>`;
+
+  friendsPageSkeleton(`${reqHTML}${frHTML}`);
+}
+
+/* ============================================================
+   页面：我的
+   ============================================================ */
+/* ============================================================
+   页面：界面（配色与小物）· 独立全屏页
+   ============================================================ */
+const DECO_ART = {
+  tape: `<svg viewBox="0 0 64 44" aria-hidden="true"><g transform="rotate(-8 32 22)"><rect x="9" y="14" width="46" height="15" rx="1" style="fill:var(--tape)"/><path d="M16 14l5 15M25 14l5 15M34 14l5 15M43 14l5 15" style="stroke:var(--card);opacity:.55" stroke-width="2"/></g></svg>`,
+  random: `<svg viewBox="0 0 64 44" aria-hidden="true"><g transform="rotate(-11 20 21)"><rect x="8" y="16" width="23" height="10" rx="1" fill="rgba(143,174,194,.68)"/><path d="M13 16l3 10M19 16l3 10" stroke="rgba(255,255,255,.5)" stroke-width="1.6"/></g><g transform="rotate(7 36 16)"><rect x="24" y="11" width="23" height="10" rx="1" fill="rgba(221,169,130,.68)"/><path d="M29 11l3 10M35 11l3 10" stroke="rgba(255,255,255,.5)" stroke-width="1.6"/></g><g transform="rotate(-4 43 30)"><rect x="32" y="25" width="23" height="10" rx="1" fill="rgba(147,179,155,.68)"/><path d="M37 25l3 10M43 25l3 10" stroke="rgba(255,255,255,.5)" stroke-width="1.6"/></g></svg>`,
+  corner: `<svg viewBox="0 0 64 44" aria-hidden="true"><rect x="17" y="9" width="30" height="26" rx="1.5" style="fill:var(--card);stroke:var(--line-2)" stroke-width="1.2"/><path d="M47 9 h-10 v2 h8 v8 h2 Z" style="fill:var(--main)"/><path d="M17 35 h10 v-2 h-8 v-8 h-2 Z" style="fill:var(--main)"/><path d="M22 20 h20 M22 25 h14" fill="none" style="stroke:var(--line-2)" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+  stamp: `<svg viewBox="0 0 64 44" aria-hidden="true"><g transform="rotate(-9 32 22)"><circle cx="32" cy="22" r="14" fill="rgba(255,255,255,.7)" style="stroke:var(--shu)" stroke-width="1.6"/><circle cx="32" cy="22" r="11" fill="none" style="stroke:var(--shu)" stroke-width=".8" opacity=".65"/><text x="32" y="27" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--shu);font-family:var(--serif)">旬</text></g></svg>`,
+  ticket: `<svg viewBox="0 0 64 44" aria-hidden="true"><g transform="rotate(-2 32 22)"><rect x="12" y="14" width="40" height="16" rx="2" style="fill:var(--card);stroke:var(--muted)" stroke-width="1" stroke-dasharray="2.5 2" opacity=".85"/><text x="18" y="25" font-size="9" letter-spacing="1" style="fill:var(--muted);font-family:var(--serif)">NO.0001</text></g></svg>`,
+  note: `<svg viewBox="0 0 64 44" aria-hidden="true"><g transform="rotate(-3 32 22)"><rect x="12" y="13" width="40" height="18" rx="2" fill="rgba(255,255,255,.82)" style="stroke:var(--line-2)" stroke-width="1"/><text x="17" y="25" font-size="9" letter-spacing="1" style="fill:var(--muted);font-family:var(--serif)">今日の一道</text></g><path d="M50 10 l4 -4 2 2 -4 4 Z" style="fill:var(--shu);opacity:.55"/></svg>`
+};
+const DECO_ITEMS = [
+  { k: 'tape',   name: '和纸胶带',   en: 'WASHI',   desc: '贴在卡片正上方' },
+  { k: 'random', name: '随机胶带色', en: 'RANDOM',  desc: '六色温柔随机' },
+  { k: 'corner', name: '相角',       en: 'CORNER',  desc: '封面两角相角' },
+  { k: 'stamp',  name: '朱印',       en: 'SEAL',    desc: '右下角「旬」字印' },
+  { k: 'ticket', name: '小票签',     en: 'TAG',     desc: '左上角编号小签' },
+  { k: 'note',   name: '手写注',     en: 'HITOKOTO', desc: '封面一句手写' }
+];
+function pageInterface() {
+  const d = Store.getDecor();
+  const cur = Store.getTheme();
+  const themeCards = THEME_KEYS.map(k => {
+    const v = THEMES[k];
+    const on = cur === k;
+    return `<button class="iro-card ${on ? 'active' : ''}" data-theme-set="${k}" aria-pressed="${on}">
+      <span class="iro-paper" style="--p:${v.paper};--c:${v.card};--s:${v.soft};--m:${v.main};--l:${v.line};--t:${v.ink};--tp:${v.tape}">
+        <span class="iro-mini-card"><i></i><em></em><b></b></span>
+        <span class="iro-tape"></span>
+      </span>
+      <span class="iro-meta"><b>${v.name}</b><em>${v.en}</em></span>
+      <span class="iro-check" aria-hidden="true">✓</span>
+    </button>`;
+  }).join('');
+  const gallery = DECO_ITEMS.map(it => {
+    const on = !!d[it.k];
+    return `<button class="trinket-card ${on ? 'on' : ''}" data-deco-toggle="${it.k}" aria-pressed="${on}">
+      <span class="trinket-art" aria-hidden="true">${DECO_ART[it.k] || ''}</span>
+      <span class="trinket-meta"><b>${it.name}</b><em>${it.en}</em><small>${it.desc}</small></span>
+      <span class="trinket-switch" aria-hidden="true"></span>
+    </button>`;
+  }).join('');
+  const allOn = DECO_ITEMS.every(it => d[it.k]);
+  app.innerHTML = `${topbarHTML()}
+    <div class="page pad look-page">
+      <div class="look-head">
+        <h1 class="look-title">配色与小物</h1>
+        <p class="look-sub">六色一键切换　·　小物随你添减</p>
+      </div>
+      <div class="sec-head" style="margin-top:16px">
+        <span class="sec-title">界面配色<span class="en">IRO</span></span>
+        <span class="sec-link" style="cursor:default">${THEMES[cur].name}</span>
+      </div>
+      <div class="iro-grid">${themeCards}</div>
+      <div class="sec-head" style="margin-top:22px">
+        <span class="sec-title">手账小物<span class="en">KOMONO</span></span>
+        <span class="sec-link" data-act="deco-all">${allOn ? '全部关掉' : '全部开启'}</span>
+      </div>
+      <div class="trinket-grid">${gallery}</div>
+      <p class="look-note">小物只在关键处点到为止：一张胶带、一枚朱印、一枚编号小签。点一下卡片即可开关，关掉后页面立刻变回干净的方眼纸。</p>
+    </div>`;
+}
+
+/* ============================================================
+   Sheet 弹层框架
+   ============================================================ */
+function openSheet(title, bodyHTML, footHTML = '', topHTML = '') {
+  closeSheet();
+  closeDrawer();
+  sheetRoot.innerHTML = `
+    <div class="sheet-mask" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="${title.replace(/<[^>]+>/g,'')}">
+      <div class="grabber-wrap" id="sheet-grabber" style="padding-top:12px">
+        <div class="grabber" style="width:38px;height:4px;border-radius:2px;background:var(--line-2);margin:0 auto"></div>
+      </div>
+      ${topHTML}
+      <div class="sheet-body">${title && title !== '&nbsp;' ? `<h2 style="font-family:var(--serif);font-size:var(--fs-xl);font-weight:600;margin:6px 0 16px;letter-spacing:.1em">${title}</h2>` : ''}${bodyHTML}${footHTML}</div>
+    </div>`;
+  document.body.classList.add('sheet-open');
+  requestAnimationFrame(() => {
+    $('.sheet-mask', sheetRoot).classList.add('show');
+    $('.sheet', sheetRoot).classList.add('show');
+  });
+  bindSheetDrag();
+}
+function closeSheet() {
+  document.body.classList.remove('sheet-open');
+  const s = $('.sheet', sheetRoot);
+  if (!s) { sheetRoot.innerHTML = ''; return; }
+  $('.sheet-mask', sheetRoot)?.classList.remove('show');
+  s.classList.remove('show');
+  setTimeout(() => { if (sheetRoot.querySelector('.sheet') === s) sheetRoot.innerHTML = ''; }, 340);
+}
+/* 拖拽条下滑关闭手势 */
+function bindSheetDrag() {
+  const sheet = $('.sheet', sheetRoot);
+  const grabber = $('#sheet-grabber', sheetRoot);
+  if (!sheet || !grabber) return;
+  let startY = 0, dy = 0, dragging = false;
+  grabber.style.touchAction = 'none';
+  grabber.addEventListener('touchstart', e => { startY = e.touches[0].clientY; dy = 0; dragging = true; }, { passive: true });
+  grabber.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    dy = Math.max(0, e.touches[0].clientY - startY);
+    sheet.style.transition = 'none';
+    sheet.style.transform = `translateX(-50%) translateY(${dy}px)`;
+  }, { passive: true });
+  grabber.addEventListener('touchend', () => {
+    if (!dragging) return;
+    dragging = false;
+    sheet.style.transition = '';
+    sheet.style.transform = '';
+    if (dy > 90) closeSheet();
+  });
+  // 桌面端鼠标拖拽
+  grabber.addEventListener('mousedown', e => {
+    startY = e.clientY; dy = 0; dragging = true;
+    sheet.style.transition = 'none';
+    const move = ev => { if (!dragging) return; dy = Math.max(0, ev.clientY - startY); sheet.style.transform = `translateX(-50%) translateY(${dy}px)`; };
+    const up = () => {
+      if (!dragging) return;
+      dragging = false;
+      document.removeEventListener('mousemove', move);
+      document.removeEventListener('mouseup', up);
+      sheet.style.transition = ''; sheet.style.transform = '';
+      if (dy > 90) closeSheet();
+    };
+    document.addEventListener('mousemove', move);
+    document.addEventListener('mouseup', up);
+  });
+}
+
+/* ============================================================
+   菜品编辑器
+   ============================================================ */
+let ED = null; // 编辑中的菜品草稿
+
+function editorHTML(r) {
+  const cats = Store.getCategories();
+  const coverType = r.coverType || 'emoji';
+  const catOpts = cats.map(c => `<option value="${esc(c)}" ${r.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const seasonPills = SEASONS.map(s => `<button class="pill ${r.season === s.key ? 'active' : ''}" data-season="${s.key}">${s.emoji} ${s.key}</button>`).join('');
+  const diffPills = DIFFICULTIES.map(d => `<button class="pill ${r.difficulty === d.key ? 'active' : ''}" data-diff="${d.key}">${d.emoji} ${d.key}</button>`).join('');
+  const emojis = ALL_EMOJI.map(e => `<div class="emoji-swatch ${r.coverValue === e && coverType === 'emoji' ? 'active' : ''}" data-emoji="${e}">${e}</div>`).join('');
+
+  return `
+    <input type="hidden" id="f-id" value="${r.id || ''}">
+    <div class="field"><label>菜名</label><input class="input" id="f-name" placeholder="给这道菜起个名字" value="${esc(r.name || '')}"></div>
+
+    <div class="field">
+      <label>封面装饰 · 不拍照也好看</label>
+      ${coverPreviewHTML(r)}
+      <div class="cover-picker">
+        <div class="cover-opt ${coverType === 'photo' ? 'active' : ''}" data-cover="photo"><span class="co-ico">📷</span>照片</div>
+        <div class="cover-opt ${coverType === 'solid' ? 'active' : ''}" data-cover="solid"><span class="co-ico">🎨</span>纯色</div>
+        <div class="cover-opt ${coverType === 'emoji' ? 'active' : ''}" data-cover="emoji"><span class="co-ico">😊</span>Emoji</div>
+      </div>
+      <input type="file" id="f-photo-file" accept="image/*" style="display:none">
+      <div id="cover-controls">${coverControlsHTML(r, coverType, emojis)}</div>
+    </div>
+
+    <div class="field-row field">
+      <div><label>分类</label><select class="select" id="f-category">${catOpts}</select></div>
+      <div><label>首次下厨日期</label><input class="input" type="date" id="f-date" value="${esc(r.firstDate || '')}"></div>
+    </div>
+
+    <div class="field"><label>口味星级 · 好不好吃</label><div class="star-picker" id="f-taste">${starPickerHTML(r.taste || 0)}</div></div>
+    <div class="field"><label>颜值星级 · 摆盘好不好看</label><div class="star-picker" id="f-look">${starPickerHTML(r.look || 0)}</div></div>
+
+    <div class="field"><label>时令</label><div class="opt-pills" id="f-season">${seasonPills}</div></div>
+    <div class="field"><label>难度</label><div class="opt-pills" id="f-diff">${diffPills}</div></div>
+
+    <div class="field">
+      <label>食材与热量（填入克数，自动计算）</label>
+      <div id="ing-list">${((r.ingredients && r.ingredients.length) ? r.ingredients : [{}]).map(ingRowHTML).join('')}</div>
+      <button class="btn btn-ghost btn-sm" data-act="add-ing">＋ 加食材</button>
+      <div id="kcal-box">${kcalBoxHTML(r.ingredients || [], r.servings || 1)}</div>
+      <div class="field-row" style="margin-top:10px"><div><label>这份是几人份</label><input class="input" type="number" min="1" id="f-servings" value="${r.servings || 1}"></div></div>
+    </div>
+
+    <div class="field">
+      <label>制作步骤 · 一步一步写下来</label>
+      <div id="steps-list">${(r.steps && r.steps.length ? r.steps : ['']).map(s => stepEditHTML(s)).join('')}</div>
+      <button class="btn btn-ghost btn-sm" data-act="add-step">＋ 加一步</button>
+    </div>
+
+    <div class="field">
+      <label>备忘录 · 手账拼贴便签（每条可改可删）</label>
+      <div id="memos-list">${(r.memos && r.memos.length ? r.memos : []).map(m => memoEditHTML(m)).join('')}</div>
+      <button class="btn btn-ghost btn-sm" data-act="add-memo">＋ 添一条便签</button>
+    </div>
+
+    <div class="divider"></div>
+    <button class="btn btn-main btn-block" data-act="save-dish">${r.id ? '保存修改' : '记下这道菜'} ✓</button>
+    ${r.id ? '<button class="btn btn-ghost btn-block mt8" data-act="delete-dish" style="color:var(--danger)">删除这道菜</button>' : ''}
+  `;
+}
+function stepEditHTML(text) {
+  return `<div class="step-edit"><input class="input" placeholder="如：热锅下油，小火煎至两面金黄" value="${esc(text || '')}"><span class="ing-del" data-step-del>✕</span></div>`;
+}
+const MEMO_COLORS = ['c0','c1','c2','c3','c4','c5'];
+function memoEditHTML(m) {
+  const color = m.color || 'c0';
+  const dots = MEMO_COLORS.map(c => `<span class="memo-dot ${c === color ? '' : 'op'}" data-memo-color="${c}" style="background:${memoColorVal(c)};${c === color ? 'outline:2px solid var(--ink);outline-offset:1px' : 'opacity:.45'}"></span>`).join('');
+  return `<div class="memo-edit" data-memo-id="${esc(m.id || uid())}" data-memo-color="${color}">
+    <span class="ing-del" data-memo-del>✕</span>
+    <div style="flex:1;min-width:0">
+      <input class="input" placeholder="写一句心得…" value="${esc(m.text || '')}">
+      <div style="display:flex;gap:6px;margin-top:6px">${dots}</div>
+    </div>
+  </div>`;
+}
+function memoColorVal(c) {
+  return { c0:'rgba(143,168,182,.7)', c1:'rgba(211,165,131,.7)', c2:'rgba(148,173,138,.7)', c3:'rgba(194,159,172,.7)', c4:'rgba(169,167,146,.7)', c5:'rgba(181,150,123,.7)' }[c] || 'rgba(169,167,146,.7)';
+}
+
+function starPickerHTML(n) {
+  return [1,2,3,4,5].map(i => `<span class="st ${i <= n ? 'on' : ''}" data-star="${i}">★</span>`).join('');
+}
+/* 纯色封面色域：柔和色域（S 5%~65%, V 68%~96%），紧凑不占版面 */
+const SOLID_S_MIN = 0.05, SOLID_S_MAX = 0.65, SOLID_V_MIN = 0.68, SOLID_V_MAX = 0.96;
+function normalizeHex(v) {
+  if (typeof v !== 'string') return '';
+  let s = v.trim().replace(/^#/, '');
+  if (/^[0-9a-fA-F]{3}$/.test(s)) s = s.split('').map(c => c + c).join('');
+  return /^[0-9a-fA-F]{6}$/.test(s) ? '#' + s.toUpperCase() : '';
+}
+function hexToHsv(hex) {
+  const h = normalizeHex(hex) || '#CFE0D3';
+  const r = parseInt(h.slice(1, 3), 16) / 255, g = parseInt(h.slice(3, 5), 16) / 255, b = parseInt(h.slice(5, 7), 16) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  let hue = 0;
+  if (d) {
+    if (max === r) hue = ((g - b) / d) % 6;
+    else if (max === g) hue = (b - r) / d + 2;
+    else hue = (r - g) / d + 4;
+    hue *= 60; if (hue < 0) hue += 360;
+  }
+  return { h: Math.round(hue), s: max ? d / max : 0, v: max };
+}
+function hsvToHex(h, s, v) {
+  const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
+  let rgb = [0, 0, 0];
+  if (h < 60) rgb = [c, x, 0]; else if (h < 120) rgb = [x, c, 0];
+  else if (h < 180) rgb = [0, c, x]; else if (h < 240) rgb = [0, x, c];
+  else if (h < 300) rgb = [x, 0, c]; else rgb = [c, 0, x];
+  return '#' + rgb.map(n => Math.round((n + m) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function pickerPos(hex) {
+  const c = hexToHsv(hex);
+  return {
+    h: c.h, s: Math.min(SOLID_S_MAX, Math.max(SOLID_S_MIN, c.s)), v: Math.min(SOLID_V_MAX, Math.max(SOLID_V_MIN, c.v)),
+    x: (Math.min(SOLID_S_MAX, Math.max(SOLID_S_MIN, c.s)) - SOLID_S_MIN) / (SOLID_S_MAX - SOLID_S_MIN) * 100,
+    y: (SOLID_V_MAX - Math.min(SOLID_V_MAX, Math.max(SOLID_V_MIN, c.v))) / (SOLID_V_MAX - SOLID_V_MIN) * 100
+  };
+}
+function defaultSolidHex(r) {
+  const hex = normalizeHex(r.solidColor);
+  if (hex) return hex;
+  const c = THEMES[r.solidTheme] || THEMES.moon;
+  return hsvToHex(hexToHsv(c.soft).h, 0.25, 0.88);
+}
+function solidPickerHTML(r) {
+  const hex = defaultSolidHex(r), p = pickerPos(hex);
+  return `<div class="solid-picker" id="solid-picker">
+    <div class="color-field" id="color-field" style="background-color:hsl(${p.h},100%,50%)">
+      <i class="cf-sat"></i><i class="cf-val"></i><i class="cf-cursor" style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%"></i>
+    </div>
+    <div class="hue-strip" id="hue-strip"><i class="hue-cursor" style="left:${(p.h / 360 * 100).toFixed(1)}%"></i></div>
+    <div class="sp-foot">
+      <span class="sp-preview" id="sp-preview" style="background:${hex}"></span>
+      <input class="input hex-input" id="f-solid-hex" maxlength="7" spellcheck="false" placeholder="#CFE0D3" value="${hex}">
+      <span class="sp-hint">HEX</span>
+    </div>
+  </div>`;
+}
+function applySolidColor(hex, syncInput = true) {
+  ED.solidColor = hex;
+  ED.solidTheme = '';
+  const p = pickerPos(hex);
+  const field = $('#color-field'); if (field) field.style.backgroundColor = `hsl(${p.h},100%,50%)`;
+  const cur = $('.cf-cursor', field); if (cur) { cur.style.left = p.x.toFixed(1) + '%'; cur.style.top = p.y.toFixed(1) + '%'; }
+  const hc = $('#hue-strip .hue-cursor'); if (hc) hc.style.left = (p.h / 360 * 100).toFixed(1) + '%';
+  const pv = $('#sp-preview'); if (pv) pv.style.background = hex;
+  const hi = $('#f-solid-hex'); if (syncInput && hi) hi.value = hex;
+  updateCoverPreview();
+}
+function coverControlsHTML(r, type, emojis) {
+  if (type === 'photo') {
+    const has = r.coverType === 'photo' && r.coverValue;
+    return `<div class="photo-preview" id="photo-preview" style="${has ? `background-image:url('${r.coverValue}')` : ''}">
+      ${has ? '<span class="pp-change">点击更换照片</span>' : '<span>📷 点这里上传照片</span>'}
+    </div>`;
+  }
+  if (type === 'solid') return solidPickerHTML(r);
+  return `<div class="emoji-swatches">${emojis}</div>`;
+}
+function ingRowHTML(it = {}) {
+  const unit = it.unit || 'g';
+  const opts = UNITS.map(u => `<option value="${u}" ${unit === u ? 'selected' : ''}>${u}</option>`).join('');
+  return `<div class="ing-row">
+    <div class="ing-suggest"><input class="input ing-name" placeholder="食材" value="${esc(it.name || '')}"></div>
+    <input class="input ing-amt" type="number" placeholder="数量" value="${it.amount || ''}">
+    <select class="select ing-unit" title="单位">${opts}</select>
+    <span class="ing-del" data-ing-del>✕</span>
+  </div>`;
+}
+function kcalBoxHTML(ings, servings) {
+  const total = calcKcal(ings);
+  if (total == null) return `<div class="kcal-summary">
+    <div class="k-advice">有食材不在热量库里，或还没填数量，这栏先留白～</div>
+  </div>`;
+  const per = Math.round(total / (servings || 1));
+  return `<div class="kcal-summary">
+    <div><span class="k-big"><i class="approx">≈</i>${total}</span> <span class="k-unit">kcal 总热量 · 每份 ≈ ${per} kcal</span></div>
+    <div class="k-advice">${kcalAdvice(per)}</div>
+  </div>`;
+}
+// 常见别名：只做确定等价的映射，不做猜测
+const FOOD_ALIAS = {
+  '西红柿':'番茄','蕃茄':'番茄','圣女果':'番茄',
+  '马铃薯':'土豆','洋芋':'土豆','地瓜':'红薯',
+  '青瓜':'黄瓜','红萝卜':'胡萝卜','鸡胸':'鸡胸肉','里脊':'猪里脊',
+  '牛腱':'牛肉(瘦)','牛腱子':'牛肉(瘦)','大白菜':'白菜','小白菜':'白菜',
+  '南豆腐':'豆腐(南)','北豆腐':'豆腐(北)','嫩豆腐':'豆腐(南)','老豆腐':'豆腐(北)',
+  '鲜奶':'牛奶','纯牛奶':'牛奶','色拉油':'食用油','菜籽油':'食用油',
+  '白砂糖':'糖','冰糖':'糖','食盐':'盐','精盐':'盐',
+  '花甲':'花蛤','圣子':'蛏子','带子':'扇贝','蠔':'生蚝','味增':'味噌',
+  '芝士':'奶酪','乳酪':'奶酪','芫荽':'香菜','姜':'生姜','大料':'八角',
+  '豆瓣':'豆瓣酱','辣酱':'辣椒酱','河粉':'米粉(熟)'
+};
+// 返回 null 表示「热量库里没有」，绝不返回 0 冒充计算结果
+function lookupKcal(name) {
+  name = (name || '').trim();
+  if (!name) return null;
+  for (const cat of Object.keys(FOOD_DB)) {
+    if (FOOD_DB[cat][name] != null) return FOOD_DB[cat][name];
+  }
+  if (FOOD_ALIAS[name]) {
+    const target = FOOD_ALIAS[name];
+    for (const cat of Object.keys(FOOD_DB)) {
+      if (FOOD_DB[cat][target] != null) return FOOD_DB[cat][target];
+    }
+  }
+  // 保守的包含匹配：关键词至少 2 字、且只多出 2 字以内的修饰（取最长命中）
+  let best = null, bestLen = 0;
+  for (const cat of Object.keys(FOOD_DB)) {
+    for (const k of Object.keys(FOOD_DB[cat])) {
+      if (k.length >= 2 && name.includes(k) && name.length - k.length <= 2 && k.length > bestLen) {
+        best = FOOD_DB[cat][k]; bestLen = k.length;
+      }
+    }
+  }
+  return best;
+}
+// 整道菜热量：只要有一样食材估不出，就返回 null（留白），不填假数字
+function calcKcal(ings) {
+  const list = (ings || []).filter(it => it.name && (it.unit || 'g') !== '适量');
+  if (!list.length) return null;
+  let total = 0;
+  for (const it of list) {
+    const k = lookupKcal(it.name);
+    if (k == null) return null;
+    const amount = parseFloat(it.amount);
+    const g = unitToGrams(it.unit, amount, it.name);
+    if (!(amount > 0) || !(g > 0)) return null;
+    total += (k / 100) * g;
+  }
+  return Math.round(total);
+}
+// 菜品总热量（兼容旧数据），算不出返回 null
+function dishKcal(r) {
+  if (!r) return null;
+  const stored = Number(r.kcal);
+  if (stored > 0) return Math.round(stored);
+  return calcKcal(r.ingredients || []);
+}
+function dishKcalPer(r) {
+  const total = dishKcal(r);
+  return total == null ? null : Math.round(total / (r.servings || 1));
+}
+function findFoodSuggest(q) {
+  q = (q || '').trim();
+  if (!q) return [];
+  const out = [];
+  for (const cat of Object.keys(FOOD_DB)) {
+    for (const k of Object.keys(FOOD_DB[cat])) {
+      if (k.includes(q)) out.push(k);
+      if (out.length >= 8) return out;
+    }
+  }
+  return out;
+}
+
+/* ---------- 打开编辑器 ---------- */
+function openEditor(id) {
+  const r = id ? Store.getRecipe(id) : null;
+  ED = r ? JSON.parse(JSON.stringify(r)) : {
+    id: '', name: '', coverType: 'emoji', coverValue: '🍽️', solidTheme: 'moon', solidColor: '',
+    category: Store.getCategories()[0], firstDate: '', taste: 0, look: 0,
+    season: '', difficulty: '', ingredients: [], servings: 1, note: '', memos: [], steps: [], isPublic: false, kcal: 0
+  };
+  ED.ingredients = ED.ingredients || [];
+  ED.memos = ED.memos || [];
+  ED.steps = ED.steps || [];
+  openSheet(r ? '编辑菜品' : '记一道新菜', editorHTML(ED));
+}
+
+function syncEDFromForm() {
+  ED.name = $('#f-name')?.value.trim() || '';
+  ED.category = $('#f-category')?.value || Store.getCategories()[0];
+  ED.firstDate = $('#f-date')?.value || '';
+  ED.servings = parseInt($('#f-servings')?.value) || 1;
+  ED.taste = ED.taste || 0; ED.look = ED.look || 0;
+  ED.ingredients = $$('.ing-row').map(row => ({
+    name: $('.ing-name', row)?.value.trim() || '',
+    amount: parseFloat($('.ing-amt', row)?.value) || 0,
+    unit: $('.ing-unit', row)?.value || 'g'
+  })).filter(x => x.name);
+  ED.steps = $$('.step-edit .input').map(el => el.value.trim()).filter(Boolean);
+  ED.memos = $$('.memo-edit').map(row => ({
+    id: row.dataset.memoId || uid(),
+    text: $('.input', row)?.value.trim() || '',
+    color: row.dataset.memoColor || 'c0'
+  })).filter(x => x.text);
+  ED.kcal = calcKcal(ED.ingredients);
+}
+function refreshKcal() {
+  const ings = $$('.ing-row').map(row => ({
+    name: $('.ing-name', row)?.value.trim() || '', amount: parseFloat($('.ing-amt', row)?.value) || 0,
+    unit: $('.ing-unit', row)?.value || 'g'
+  })).filter(x => x.name);
+  const servings = parseInt($('#f-servings')?.value) || 1;
+  const box = $('#kcal-box');
+  if (box) box.innerHTML = kcalBoxHTML(ings, servings);
+}
+function saveDish() {
+  syncEDFromForm();
+  if (!ED.name) return toast('先给这道菜起个名字吧');
+  const data = { ...ED };
+  if (data.id) {
+    Store.updateRecipe(data.id, data);
+    syncOneRecipe(data);
+    toast('已保存 ✓');
+  } else {
+    delete data.id;
+    const saved = Store.addRecipe(data);
+    syncOneRecipe(saved);
+    toast('记下啦 ✓');
+  }
+  closeSheet();
+  render();
+}
+function deleteDish() {
+  if (!ED.id) return;
+  if (!confirm('确定删除这道菜吗？删了就找不回来啦')) return;
+  if (Store.me) Cloud.unpublish(Store.me.code, ED.id).catch(() => {});
+  Store.deleteRecipe(ED.id);
+  closeSheet();
+  render();
+  toast('已删除');
+}
+
+/* ============================================================
+   菜品详情
+   ============================================================ */
+function memoItemHTML(m, isVisit) {
+  const clip = (m.color === 'c1' || m.color === 'c3') ? '<i class="mclip"></i>' : '';
+  return `<div class="memo ${esc(m.color || 'c0')}" data-memo="${esc(m.id)}">${clip}<span class="memo-text">${esc(m.text)}</span>${!isVisit ? `<span class="acts"><span data-memo-edit="${esc(m.id)}">✎ 改</span><span data-memo-del="${esc(m.id)}">✕ 删</span></span>` : ''}</div>`;
+}
+function openDetail(id, opts = {}, pageIdx = 0) {
+  const r = opts.recipe || Store.getRecipe(id);
+  if (!r) return;
+  const isVisit = !!opts.visit; // 朋友家串门
+  const d = Store.getDecor();
+  const season = SEASONS.find(s => s.key === r.season);
+  const diff = DIFFICULTIES.find(dd => dd.key === r.difficulty);
+  const ingsHTML = (r.ingredients || []).filter(it => it.name).map(it => {
+    const k = lookupKcal(it.name);
+    const u = it.unit || 'g';
+    const amount = parseFloat(it.amount);
+    const g = unitToGrams(u, amount, it.name);
+    let kc = '';
+    if (u === '适量') kc = ' · —';
+    else if (k != null && amount > 0 && g > 0) kc = ` · ${Math.round(k / 100 * g)} kcal`;
+    return `<tr><td>${esc(it.name)}</td><td>${ingText(it)}${kc}</td></tr>`;
+  }).join('');
+  const per = dishKcalPer(r);
+
+  let extra = '';
+  if (isVisit) {
+    extra = `<div class="source-note">来自 ${esc(opts.visitName || '饭友')} 的小院</div>
+      <div class="like-bar">
+        <button class="like-btn ${opts.liked ? 'liked' : ''}" data-visit-like="${esc(r.id)}">${opts.liked ? '❤️' : '🤍'} 点赞 ${r.likes || 0}</button>
+        <button class="like-btn steal" data-visit-steal="${esc(r.id)}">🥄 偷走这道菜</button>
+      </div>`;
+  } else {
+    extra = `<div class="like-bar">
+      <button class="btn btn-ghost" data-act="edit-this">编辑 ✎</button>
+    </div>`;
+  }
+
+  // —— 界面①：食材&热量 + 制作步骤 ——
+  const steps = r.steps || [];
+  const stepsHTML = steps.length ? steps.map((s, i) => {
+    const cn = ['一','二','三','四','五','六','七','八','九','十'][i] || (i + 1);
+    return `<div class="step"><span class="no">${cn}</span><div class="txt">${esc(s)}</div></div>`;
+  }).join('') : '<p class="muted" style="font-size:12px">还没写步骤，点「编辑 ✎」补充做法。</p>';
+  const tagNo = String(r.id || '').replace(/^r/, '').slice(-4).toUpperCase() || '0006';
+  const page1 = `
+    ${ingsHTML ? `<div class="detail-block"><h3>食材 &amp; 热量</h3><table class="ing-table">${ingsHTML}</table>
+      ${per != null ? `<div class="kcal-summary mt8"><div><span class="k-big"><i class="approx">≈</i>${per}</span> <span class="k-unit">kcal / 份</span></div><div class="k-advice">${kcalAdvice(per)}</div></div>`
+        : '<div class="kcal-summary mt8"><div class="k-advice">有食材不在热量库里，这栏先留白～</div></div>'}
+      ${!isVisit ? '<button class="btn btn-ghost btn-sm mt8" data-act="add-to-shopping">🛒 加入购物清单</button>' : ''}
+    </div>` : ''}
+    <div class="detail-block"><h3>制作步骤</h3>${stepsHTML}</div>
+    ${d.ticket ? `<div class="receipt-tag"><i></i><span>NO.${esc(tagNo)} · 旬味手账</span></div>` : ''}
+    ${extra}`;
+
+  // —— 界面②：口味&颜值 + 备忘录拼贴 ——
+  const tasteBar = `<div class="stars2"><span class="lbl">好吃</span><span class="v">${'★'.repeat(r.taste || 0)}<span style="opacity:.3">${'★'.repeat(5 - (r.taste || 0))}</span></span><span class="bar"><i style="width:${(r.taste || 0) * 20}%"></i></span></div>`;
+  const lookBar = `<div class="stars2"><span class="lbl">好看</span><span class="v">${'★'.repeat(r.look || 0)}<span style="opacity:.3">${'★'.repeat(5 - (r.look || 0))}</span></span><span class="bar"><i style="width:${(r.look || 0) * 20}%"></i></span></div>`;
+  const memos = r.memos || [];
+  const memosHTML = memos.map(m => memoItemHTML(m, isVisit)).join('');
+  const deco = [];
+  if (d.note) deco.push('<span class="memo-handnote">今日も、おいしく。</span>');
+  if (d.stamp) deco.push(`<span class="memo-seal" aria-hidden="true">${DECO_ART.stamp}</span>`);
+  const page2 = `
+    <div class="detail-block"><h3>口味 &amp; 颜值</h3>${tasteBar}${lookBar}</div>
+    <div class="detail-block"><h3>备忘录 · 手账拼贴</h3>
+      <div id="memo-list">${memosHTML || '<p class="muted" id="memo-empty" style="font-size:12px">还没有便签，添一条记下心得吧。</p>'}</div>
+      ${!isVisit ? '<div class="addline" id="memo-addline" data-act="add-memo-inline">＋ 添一条便签</div>' : ''}
+    </div>
+    ${deco.length ? `<div class="memo-deco">${deco.join('')}</div>` : ''}`;
+
+  const corners = d.corner ? '<i class="pcorner tl"></i><i class="pcorner tr"></i><i class="pcorner bl"></i><i class="pcorner br"></i>' : '';
+  const header = `
+    ${r.source ? `<div class="source-note">🥄 偷自 ${esc(r.source.nickname || '饭友')} 的菜谱</div>` : ''}
+    <div class="detail-cover ${r.coverType || 'emoji'}" style="${coverStyle(r)}">${coverInnerHTML(r, 'detail')}${corners}</div>
+    <h2 class="detail-title">${esc(r.name)}</h2>
+    <div class="detail-date">首次下厨 ${esc(r.firstDate || fmtDate(r.createdAt) || '—')}${r.category ? ' · ' + esc(r.category) : ''}</div>
+    <div class="detail-tags">
+      ${season ? `<span class="tag season">${season.emoji} ${season.key}</span>` : ''}
+      ${diff ? `<span class="tag season">${diff.emoji} ${diff.key}</span>` : ''}
+      ${r.servings ? `<span class="tag">${r.servings} 人份</span>` : ''}
+    </div>
+    <div class="divider"></div>`;
+
+  openSheet('&nbsp;', `
+    <div class="detail-pager" id="detail-pager" data-detail-id="${esc(r.id)}">
+      <div class="detail-pages" id="detail-pages">
+        <div class="detail-page">${header}${page1}</div>
+        <div class="detail-page">${page2}</div>
+      </div>
+    </div>
+  `, '', `<div class="pagebar">
+        <div class="pg on" data-page="0"><span>① 食材 · 步骤</span><i class="line"></i></div>
+        <div class="pg" data-page="1"><span>② 口味 · 备忘</span><i class="line"></i></div>
+      </div>`);
+  bindDetailSwipe();
+  if (pageIdx) {
+    const pages = $('#detail-pages');
+    if (pages) pages.scrollLeft = pageIdx * pages.clientWidth;
+    $$('.pagebar .pg', sheetRoot).forEach((p, i) => p.classList.toggle('on', i === pageIdx));
+  }
+  ED = r; // 供编辑/公开/备忘录按钮使用
+}
+
+/* 详情左右滑动 + 页码同步 */
+function bindDetailSwipe() {
+  const pages = $('#detail-pages');
+  if (!pages) return;
+  const pgs = $$('.pagebar .pg');
+  const sync = () => {
+    const idx = Math.round(pages.scrollLeft / Math.max(1, pages.clientWidth));
+    pgs.forEach((p, i) => p.classList.toggle('on', i === idx));
+  };
+  pages.addEventListener('scroll', sync, { passive: true });
+  pgs.forEach(p => p.addEventListener('click', () => {
+    pgs.forEach((x, i) => x.classList.toggle('on', i === +p.dataset.page));
+    pages.scrollTo({ left: (+p.dataset.page) * pages.clientWidth, behavior: 'smooth' });
+  }));
+}
+
+/* ============================================================
+   管理弹层
+   ============================================================ */
+function openCategories() {
+  const cats = Store.getCategories();
+  openSheet('管理分类', `
+    <div class="field"><div class="field-row">
+      <input class="input" id="new-cat" placeholder="新分类名称">
+      <button class="btn btn-main" data-act="cat-add">添加</button>
+    </div></div>
+    <div class="list-card" style="box-shadow:none">${cats.map(c => `
+      <div class="row">
+        <div class="row-main"><div class="row-title">${esc(c)}</div><div class="row-sub">${Store.getRecipes().filter(r=>r.category===c).length} 道菜</div></div>
+        <button class="btn btn-ghost btn-sm" data-cat-rename="${esc(c)}">改名</button>
+        <button class="btn btn-ghost btn-sm" data-cat-del="${esc(c)}" style="color:var(--danger)">删</button>
+      </div>`).join('')}</div>
+    <p class="muted" style="font-size:11px;line-height:1.6">至少保留一个分类。删除分类后，其中的菜会移到第一个分类。</p>
+  `);
+}
+function openShopping() {
+  const items = Store.getShopping();
+  const undone = items.filter(x => !x.checked);
+  const done = items.filter(x => x.checked);
+  const row = s => {
+    const unit = s.unit || 'g';
+    const amt = unit === '适量' ? '适量' : (s.amount !== '' && s.amount != null ? `${esc(s.amount)} ${esc(unit)}` : '');
+    return `<div class="row">
+    <button class="avatar" style="width:30px;height:30px;font-size:15px;flex:none;border-radius:50%;box-shadow:none" data-shop-toggle="${s.id}" aria-label="勾选">${s.checked ? '✓' : ''}</button>
+    <div class="row-main"><div class="row-title" style="${s.checked ? 'text-decoration:line-through;opacity:.5' : ''}">${esc(s.name)}</div></div>
+    <div class="row-sub">${amt}</div>
+    <button class="ing-del" data-shop-del="${s.id}">✕</button>
+  </div>`;
+  };
+  openSheet('购物清单', `
+    ${undone.length ? `<div class="list-card" style="box-shadow:none">${undone.map(row).join('')}</div>` : ''}
+    ${done.length ? `<div class="divider"></div><div class="muted" style="font-size:11px;margin-bottom:8px">已买到</div><div class="list-card" style="box-shadow:none">${done.map(row).join('')}</div>` : ''}
+    ${!items.length ? `<div class="empty"><div class="e-emoji">🛒</div><div class="e-title">清单是空的</div><div class="e-sub">在菜品详情里点「加入购物清单」</div></div>` : ''}
+    <div class="field-row mt16"><input class="input" id="new-shop" placeholder="手动加一项，如 葱"><button class="btn btn-main" data-act="shop-add">加</button></div>
+    ${items.length ? `<div class="divider"></div>
+      <div class="export-row">
+        <button class="btn btn-ghost btn-sm" data-act="shop-copy">复制文字</button>
+        <button class="btn btn-main btn-sm" data-act="shop-image">存成图片</button>
+      </div>` : ''}
+    ${done.length ? '<button class="btn btn-ghost btn-block mt8" data-act="shop-clear-done">清除已买到</button>' : ''}
+  `);
+}
+async function openNotices() {
+  if (!Store.me) { toast('开通串门后才有消息哦'); return; }
+  openSheet('消息', `<div class="center muted">加载中…</div>`);
+  try {
+    const data = await Cloud.notices(Store.me.code);
+    const list = data.notices || [];
+    const ico = { friend_req: '🤝', friend_ok: '✅', like: '❤️', steal: '🥄' };
+    const body = list.length ? `
+      <div class="list-card" style="box-shadow:none">${list.map(n => `
+        <div class="notice ${n.read ? '' : 'unread'}" data-notice="${n.id}">
+          <span class="n-ico">${ico[n.type] || '🔔'}</span>
+          <span class="n-text">${esc(n.text)}</span>
+          <span class="n-time">${fmtDate(n.at)}</span>
+        </div>`).join('')}</div>
+      <div class="field-row mt16">
+        <button class="btn btn-ghost" data-act="notice-readall">全部标已读</button>
+        <button class="btn btn-ghost" data-act="notice-clear" style="color:var(--danger)">清空</button>
+      </div>` : `<div class="empty"><div class="e-emoji">🍃</div><div class="e-title">暂时没有消息</div><div class="e-sub">朋友点赞、偷菜、加好友会在这里提醒你</div></div>`;
+    $('.sheet-body', sheetRoot).innerHTML = body;
+    UI.noticeUnread = list.filter(n => !n.read).length;
+  } catch (e) {
+    $('.sheet-body', sheetRoot).innerHTML = `<div class="empty"><div class="e-title">加载失败</div></div>`;
+  }
+}
+/* 个人头像：本地压缩保存，默认「旬」字印章 */
+function openAvatar() {
+  const av = Store.getAvatar();
+  openSheet('个人头像', `
+    <div class="avatar-preview">
+      <div class="d-stamp ${av ? 'has-img' : ''}" style="width:84px;height:84px;font-size:42px">${av ? `<img src="${esc(av)}" alt="头像">` : '旬'}</div>
+      <p class="look-note">从相册选一张照片，会自动裁成正方形并压缩保存在本机，会随「备份 / 导入数据」一起迁移</p>
+    </div>
+    <input type="file" id="avatar-file" accept="image/*" class="hide">
+    <div class="field-row mt16">
+      <button class="btn btn-main" data-act="avatar-pick">选择图片</button>
+      <button class="btn btn-ghost" data-act="avatar-reset">恢复「旬」字</button>
+    </div>`);
+}
+function handleAvatarFile(file) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) return toast('请选择图片文件');
+  if (file.size > 12 * 1024 * 1024) return toast('图片太大，请选 12MB 以内');
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const S = 240, c = document.createElement('canvas');
+      c.width = S; c.height = S;
+      const g = c.getContext('2d');
+      g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, S, S);
+      const side = Math.min(img.width, img.height);
+      g.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, S, S);
+      try {
+        Store.setAvatar(c.toDataURL('image/jpeg', 0.84));
+        renderDrawer(); openAvatar(); toast('头像已更换');
+      } catch (e) { toast('保存失败，换张小一点的图片'); }
+    };
+    img.onerror = () => toast('图片读取失败，换一张试试');
+    img.src = reader.result;
+  };
+  reader.onerror = () => toast('图片读取失败');
+  reader.readAsDataURL(file);
+}
+/* 设置昵称：只改手账标题，与开通串门解耦 */
+function openNickname() {
+  const cur = Store.getNickname() || (Store.me ? Store.me.nickname : '');
+  openSheet('设置昵称', `
+    <div class="field"><label>你的昵称</label><input class="input" id="nick-input" placeholder="朋友和手账里显示的名字" value="${esc(cur)}" maxlength="12"></div>
+    <div class="kcal-summary" style="border-left-color:var(--shu)">
+      <div class="k-unit" style="letter-spacing:.06em">手账标题预览</div>
+      <div class="k-big" id="nick-preview" style="font-size:18px">${cur ? esc(cur) + '的一本手账' : '我的一本手账'}</div>
+    </div>
+    <button class="btn btn-main btn-block mt16" data-act="save-nickname">保存昵称 ✓</button>
+    <p class="muted center mt16" style="font-size:11px">昵称只影响你手账的封面称呼，保存在本机。</p>
+  `);
+  const inp = $('#nick-input');
+  if (inp) inp.addEventListener('input', () => {
+    const v = inp.value.trim();
+    $('#nick-preview').textContent = v ? v + '的一本手账' : '我的一本手账';
+  });
+}
+function saveNickname() {
+  const v = ($('#nick-input')?.value || '').trim();
+  if (!v) return toast('填个昵称吧');
+  Store.setNickname(v);
+  // 已开通串门则同步云端昵称（失败不影响本地）
+  if (Store.me) Cloud.updateUser(Store.me.code, { nickname: v }).then(res => {
+    if (res && res.user) Store.setMe({ ...Store.me, nickname: v });
+  }).catch(() => {});
+  closeSheet(); renderDrawer();
+  if (Store.local.tab === 'home') render();
+  toast('昵称已保存');
+}
+
+function openProfile() {
+  const me = Store.me;
+  const avatars = ['🍳','🌿','🍰','☕','🍜','🐟','🥗','🍞'];
+  openSheet(me ? '编辑资料' : '开通串门', `
+    <div class="field"><label>你的昵称</label><input class="input" id="p-name" placeholder="朋友看到的名字" value="${esc(me?.nickname || Store.getNickname() || '')}"></div>
+    <div class="field"><label>选个小头像</label><div class="emoji-swatches" id="p-avatar">
+      ${avatars.map(a => `<div class="emoji-swatch ${me?.avatar === a ? 'active' : ''}" data-avatar="${a}">${a}</div>`).join('')}
+    </div></div>
+    <p class="muted" style="font-size:11px;line-height:1.6">开通后会得到一枚专属邀请码和一把恢复口令（换设备登录用，请记好）。加了饭友后，你的菜谱会自动与饭友共享；只有互加好友的人才看得到，不用手动点公开。</p>
+    <button class="btn btn-main btn-block mt16" data-act="save-profile">${me ? '保存' : '领邀请码，开通串门'}</button>
+    ${me ? `<button class="btn btn-ghost btn-block mt8" data-act="recover-login">换设备登录 / 恢复口令</button>` : ''}
+  `);
+}
+function openRecover() {
+  openSheet('换设备登录', `
+    <div class="field"><label>邀请码（6 位）</label><input class="input" id="rec-code" maxlength="6" placeholder="例如 7K3M9P" style="text-transform:uppercase;letter-spacing:3px"></div>
+    <div class="field"><label>恢复口令</label><input class="input" id="rec-secret" placeholder="开通时保存的口令" style="letter-spacing:1px"></div>
+    <button class="btn btn-main btn-block mt16" data-act="do-recover">恢复登录</button>
+    <p class="muted center mt16" style="font-size:11px">本机菜谱不会丢失，恢复后继续与饭友串门</p>
+  `);
+}
+async function doRecover() {
+  const code = ($('#rec-code')?.value || '').trim().toUpperCase();
+  const secret = ($('#rec-secret')?.value || '').trim();
+  if (code.length !== 6 || !secret) return toast('请填全邀请码和恢复口令');
+  try {
+    const res = await Cloud.login(code, secret);
+    if (res.error) return toast(res.error);
+    Store.setMe({ code: res.code, token: res.token, secret, nickname: res.nickname, avatar: res.avatar });
+    if (!Store.getNickname()) Store.setNickname(res.nickname);
+    toast(`欢迎回来，${res.nickname} 🚪`);
+    closeSheet(); render();
+  } catch (e) { toast('网络开小差了，再试一次'); }
+}
+function openSecretCard(res) {
+  openSheet('串门开通啦', `
+    <div class="code-box list-card" style="margin-top:6px">
+      <div class="lbl">邀请码（给朋友）</div>
+      <div class="code">${esc(res.code)}</div>
+      <div class="hint">朋友加你为饭友后，菜谱默认互相可见</div>
+    </div>
+    <div class="code-box list-card mt8">
+      <div class="lbl">恢复口令（自己收好，换设备登录用）</div>
+      <div class="code" style="font-size:16px;letter-spacing:2px">${esc(res.secret)}</div>
+      <button class="btn btn-ghost btn-sm mt8" data-act="copy-secret">复制恢复口令</button>
+    </div>
+    <button class="btn btn-main btn-block mt16" data-act="secret-done">收好了，开始串门</button>
+  `);
+}
+function openAddFriend() {
+  openSheet('加饭友', `
+    <div class="field"><label>输入朋友的邀请码</label>
+      <input class="input" id="friend-code" placeholder="6 位邀请码" maxlength="6" style="text-transform:uppercase;letter-spacing:4px;font-size:20px;text-align:center">
+    </div>
+    <button class="btn btn-main btn-block" data-act="friend-send">发送好友申请</button>
+    <p class="muted center mt16" style="font-size:11px">对方同意后，菜谱自动共享，就能互相串门啦</p>
+  `);
+}
+async function openVisit(code) {
+  if (!Store.me) return toast('先开通串门吧');
+  openSheet('串门', `<div class="center muted">正在推开院门…</div>`);
+  try {
+    const data = await Cloud.recipes(code, Store.me.code);
+    const u = data.user;
+    const list = data.recipes || [];
+    const body = `<div class="visit-head">
+        <div class="v-avatar">${esc(u?.avatar || '🍳')}</div>
+        <div class="v-name">${esc(u?.nickname || '饭友')} 的小院</div>
+        <div class="v-sub">公开了 ${list.length} 道菜 · 点赞或偷一道回家</div>
+      </div>
+      ${list.length ? `<div class="wall" style="padding:0">${list.map(vr => `
+        <div class="card-wrap" data-visit-dish="${esc(vr.id)}">
+          ${tapeHTML(vr.id)}
+          <div class="dish">
+            <div class="dish-cover ${vr.coverType || 'emoji'}" style="${coverStyle(vr)}">${coverInnerHTML(vr, 'visit')}</div>
+            <div class="dish-info">
+              <div class="dish-name">${esc(vr.name)}</div>
+              <div class="dish-meta"><span>${fmtDate(vr.updatedAt)}</span><span>❤️ ${vr.likes || 0}</span></div>
+            </div>
+            ${decorExtrasHTML(vr.id)}
+          </div>
+        </div>`).join('')}</div>
+        <p class="muted center mt16" style="font-size:11px">点开一道菜，可以点赞或「偷走」到自己菜谱</p>`
+        : `<div class="empty"><div class="e-emoji">🌱</div><div class="e-title">小院还空着</div><div class="e-sub">TA 还没公开菜谱，改天再来串门</div></div>`}`;
+    $('.sheet-body', sheetRoot).innerHTML = body;
+    $('.sheet-body', sheetRoot).dataset.visitCode = code;
+    $('.sheet-body', sheetRoot).dataset.visitName = u?.nickname || '饭友';
+    VISIT_DATA = { list, code, name: u?.nickname || '饭友' };
+  } catch (e) {
+    $('.sheet-body', sheetRoot).innerHTML = `<div class="empty"><div class="e-emoji">🔒</div><div class="e-title">进不去啦</div><div class="e-sub">${esc(e.error || '还不是饭友，先互加一下吧')}</div></div>`;
+  }
+}
+let VISIT_DATA = null;
+
+/* ============================================================
+   全局事件（事件委托）
+   ============================================================ */
+document.addEventListener('click', async (e) => {
+  const t = e.target;
+
+  // 关闭弹层
+  if (t.closest('[data-close]')) { closeSheet(); return; }
+
+  // 底部导航
+  const nav = t.closest('[data-nav]');
+  if (nav) { setTab(nav.dataset.nav); return; }
+  if (t.closest('[data-drawer-close]')) { closeDrawer(); return; }
+  if (t.closest('[data-act="open-drawer"]')) { openDrawer(); return; }
+
+  // 首页搜索
+  if (t.closest('[data-act="search-clear"]')) {
+    UI.q = '';
+    const inp = $('#home-search');
+    if (inp) { inp.value = ''; inp.focus(); }
+    refreshHomeWall(); return;
+  }
+
+  // 分类筛选
+  const chip = t.closest('[data-filter]');
+  if (chip) { UI.filter = chip.dataset.filter; render(); return; }
+
+  // 打开菜品详情
+  const dish = t.closest('[data-dish]');
+  if (dish && !t.closest('[data-act]')) { openDetail(dish.dataset.dish); return; }
+
+  // 串门打开好友菜谱
+  const vd = t.closest('[data-visit-dish]');
+  if (vd) {
+    const vr = VISIT_DATA?.list.find(x => x.id === vd.dataset.visitDish);
+    if (vr) openDetail(vr.id, { recipe: vr, visit: true, visitName: VISIT_DATA.name, liked: vr.likedByMe });
+    return;
+  }
+  // 串门里访问好友行
+  const visitRow = t.closest('[data-visit]');
+  if (visitRow) { openVisit(visitRow.dataset.visit); return; }
+
+  // 个人头像
+  if (t.closest('[data-act="avatar"]')) { openAvatar(); return; }
+  if (t.closest('[data-act="avatar-pick"]')) { $('#avatar-file')?.click(); return; }
+  if (t.closest('[data-act="avatar-reset"]')) { Store.setAvatar(''); renderDrawer(); openAvatar(); toast('已恢复默认头像'); return; }
+
+  // 加号
+  if (t.closest('[data-act="add"]')) { openEditor(); return; }
+  if (t.closest('[data-act="lucky-draw"]')) { drawLucky(); return; }
+
+  // 星级选择（编辑器）
+  const st = t.closest('[data-star]');
+  if (st) {
+    const grp = st.closest('.star-picker');
+    const n = +st.dataset.star;
+    $$('.st', grp).forEach(s => s.classList.toggle('on', +s.dataset.star <= n));
+    if (grp.id === 'f-taste') ED.taste = n; else ED.look = n;
+    return;
+  }
+  // 时令 / 难度
+  const season = t.closest('[data-season]');
+  if (season) { $$('#f-season .pill').forEach(p=>p.classList.remove('active')); season.classList.add('active'); ED.season = season.dataset.season; return; }
+  const diff = t.closest('[data-diff]');
+  if (diff) { $$('#f-diff .pill').forEach(p=>p.classList.remove('active')); diff.classList.add('active'); ED.difficulty = diff.dataset.diff; return; }
+
+  // 点击照片预览重新上传
+  if (t.closest('#photo-preview')) { $('#f-photo-file')?.click(); return; }
+
+  // 装饰三选一
+  const cov = t.closest('[data-cover]');
+  if (cov) {
+    $$('.cover-opt').forEach(o=>o.classList.remove('active')); cov.classList.add('active');
+    const type = cov.dataset.cover;
+    ED.coverType = type;
+    if (type === 'photo') {
+      if (!/^(data:image|https?:)/.test(ED.coverValue || '')) ED.coverValue = '';
+      $('#cover-controls').innerHTML = coverControlsHTML(ED, type, '', '');
+      updateCoverPreview();
+      $('#f-photo-file')?.click();
+    } else {
+      if (type === 'emoji' && !ED.coverValue?.match(/[\u{1F300}-\u{1FAFF}]/u)) ED.coverValue = '🍽️';
+      if (type === 'solid') ED.solidColor = defaultSolidHex(ED);
+      $('#cover-controls').innerHTML = coverControlsHTML(ED, type,
+        ALL_EMOJI.map(x=>`<div class="emoji-swatch ${ED.coverValue===x?'active':''}" data-emoji="${x}">${x}</div>`).join('')
+      );
+      updateCoverPreview();
+    }
+    return;
+  }
+  // Emoji 选择
+  const em = t.closest('[data-emoji]');
+  if (em) { $$('.emoji-swatch').forEach(x=>x.classList.remove('active')); em.classList.add('active'); ED.coverValue = em.dataset.emoji; updateCoverPreview(); return; }
+
+  // 加食材 / 删食材
+  if (t.closest('[data-act="add-ing"]')) {
+    $('#ing-list').insertAdjacentHTML('beforeend', ingRowHTML());
+    refreshKcal(); return;
+  }
+  const ingDel = t.closest('[data-ing-del]');
+  if (ingDel) { ingDel.closest('.ing-row').remove(); refreshKcal(); return; }
+
+  // 步骤：加 / 删
+  if (t.closest('[data-act="add-step"]')) {
+    $('#steps-list').insertAdjacentHTML('beforeend', stepEditHTML('')); return;
+  }
+  const stepDel = t.closest('[data-step-del]');
+  if (stepDel && stepDel.closest('.step-edit')) { stepDel.closest('.step-edit').remove(); return; }
+
+  // 备忘录拼贴（编辑器内）：加 / 删 / 换色
+  if (t.closest('[data-act="add-memo"]')) {
+    $('#memos-list').insertAdjacentHTML('beforeend', memoEditHTML({ id: uid(), text: '', color: 'c0' })); return;
+  }
+  const memoDelEd = t.closest('[data-memo-del]');
+  if (memoDelEd && memoDelEd.closest('.memo-edit')) { memoDelEd.closest('.memo-edit').remove(); return; }
+  const memoDot = t.closest('[data-memo-color]');
+  if (memoDot && memoDot.closest('.memo-edit')) {
+    const row = memoDot.closest('.memo-edit');
+    row.dataset.memoColor = memoDot.dataset.memoColor;
+    $$('.memo-dot', row).forEach(d => {
+      d.style.outline = d.dataset.memoColor === memoDot.dataset.memoColor ? '2px solid var(--ink)' : 'none';
+      d.style.outlineOffset = '1px';
+      d.style.opacity = d.dataset.memoColor === memoDot.dataset.memoColor ? '1' : '.45';
+    });
+    return;
+  }
+
+  // 备忘录拼贴（详情页内联）：改 / 保存 / 取消 / 删 / 增
+  const memoEditIn = t.closest('[data-memo-edit]');
+  if (memoEditIn && memoEditIn.closest('.memo')) {
+    const memoEl = memoEditIn.closest('.memo');
+    const pager = $('#detail-pager'); const rid = pager?.dataset.detailId;
+    const r = Store.getRecipe(rid); if (!memoEl || !r) return;
+    const m = (r.memos || []).find(x => x.id === memoEditIn.dataset.memoEdit); if (!m) return;
+    memoEl._origHTML = memoEl.innerHTML;
+    memoEl.classList.add('editing');
+    memoEl.innerHTML = `<input class="input memo-input" id="memo-inline-input" value="${esc(m.text)}" maxlength="100" placeholder="写一句心得…">
+      <div class="memo-edit-btns"><button type="button" class="btn btn-ghost btn-sm" data-memo-cancel>取消</button><button type="button" class="btn btn-main btn-sm" data-memo-save="${esc(m.id)}">保存</button></div>`;
+    setTimeout(() => $('#memo-inline-input')?.focus(), 20);
+    return;
+  }
+  if (t.closest('[data-memo-cancel]')) {
+    const memoEl = t.closest('.memo');
+    if (memoEl) { memoEl.classList.remove('editing'); if (memoEl._origHTML != null) memoEl.innerHTML = memoEl._origHTML; }
+    return;
+  }
+  const memoSaveIn = t.closest('[data-memo-save]');
+  if (memoSaveIn) {
+    const memoEl = memoSaveIn.closest('.memo');
+    const pager = $('#detail-pager'); const rid = pager?.dataset.detailId;
+    const r = Store.getRecipe(rid); if (!memoEl || !r) return;
+    const val = ($('#memo-inline-input')?.value || '').trim();
+    if (!val) return toast('写点内容再保存吧');
+    const m = (r.memos || []).find(x => x.id === memoSaveIn.dataset.memoSave); if (!m) return;
+    m.text = val;
+    Store.updateRecipe(rid, { memos: r.memos });
+    syncOneRecipe(r);
+    memoEl.outerHTML = memoItemHTML(m, false);
+    toast('便签已更新 ✓');
+    return;
+  }
+  const memoDelIn = t.closest('[data-memo-del]');
+  if (memoDelIn && memoDelIn.closest('.memo')) {
+    const memoEl = memoDelIn.closest('.memo');
+    const pager = $('#detail-pager'); const rid = pager?.dataset.detailId;
+    const r = Store.getRecipe(rid); if (!memoEl || !r) return;
+    const mid = memoDelIn.dataset.memoDel;
+    r.memos = (r.memos || []).filter(x => x.id !== mid);
+    Store.updateRecipe(rid, { memos: r.memos });
+    syncOneRecipe(r);
+    memoEl.remove();
+    const list = $('#memo-list');
+    if (list && !list.querySelector('.memo')) list.innerHTML = '<p class="muted" id="memo-empty" style="font-size:12px">还没有便签，添一条记下心得吧。</p>';
+    toast('已删掉这条便签');
+    return;
+  }
+  if (t.closest('[data-act="add-memo-inline"]')) {
+    const addline = $('#memo-addline');
+    const pager = $('#detail-pager'); const rid = pager?.dataset.detailId;
+    if (!addline || !Store.getRecipe(rid)) return;
+    addline.removeAttribute('data-act');
+    addline.classList.remove('addline');
+    addline.innerHTML = `<div class="memo-add-line"><input class="input" id="memo-add-input" placeholder="添一条便签，如：下次少放点糖" maxlength="80"><button type="button" class="btn btn-main btn-sm" data-memo-add-inline>贴上</button></div>`;
+    setTimeout(() => $('#memo-add-input')?.focus(), 20);
+    return;
+  }
+  if (t.closest('[data-memo-add-inline]')) {
+    const pager = $('#detail-pager'); const rid = pager?.dataset.detailId;
+    const r = Store.getRecipe(rid); if (!r) return;
+    const val = ($('#memo-add-input')?.value || '').trim();
+    if (!val) return toast('写一条便签再贴上吧');
+    r.memos = r.memos || [];
+    const m = { id: uid(), text: val, color: MEMO_COLORS[Math.floor(Math.random() * MEMO_COLORS.length)] };
+    r.memos.push(m);
+    Store.updateRecipe(rid, { memos: r.memos });
+    syncOneRecipe(r);
+    const list = $('#memo-list');
+    if (list) {
+      const empty = $('#memo-empty'); if (empty) empty.remove();
+      list.insertAdjacentHTML('beforeend', memoItemHTML(m, false));
+    }
+    const addline = $('#memo-addline');
+    if (addline) { addline.className = 'addline'; addline.dataset.act = 'add-memo-inline'; addline.textContent = '＋ 添一条便签'; }
+    toast('便签已贴上 ✓');
+    return;
+  }
+
+  // 小物开关（界面页）
+  const deco = t.closest('[data-deco-toggle]');
+  if (deco) {
+    const k = deco.dataset.decoToggle;
+    const cur = Store.getDecor()[k];
+    Store.setDecor(k, !cur);
+    const y = window.scrollY;
+    pageInterface(); renderDrawer();
+    requestAnimationFrame(() => window.scrollTo(0, y));
+    return;
+  }
+  if (t.closest('[data-act="deco-all"]')) {
+    const dd = Store.getDecor();
+    const allOn = DECO_ITEMS.every(it => dd[it.k]);
+    DECO_ITEMS.forEach(it => Store.setDecor(it.k, !allOn));
+    const y = window.scrollY;
+    pageInterface(); renderDrawer();
+    requestAnimationFrame(() => window.scrollTo(0, y));
+    return;
+  }
+
+  // 保存 / 删除菜品
+  if (t.closest('[data-act="save-dish"]')) { saveDish(); return; }
+  if (t.closest('[data-act="delete-dish"]')) { deleteDish(); return; }
+
+  // 详情里的操作
+  if (t.closest('[data-act="edit-this"]')) { openEditor(ED.id); return; }
+  if (t.closest('[data-act="add-to-shopping"]')) {
+    Store.addShopping((ED.ingredients||[]).map(x=>({name:x.name, amount:x.amount, unit:x.unit || 'g'})));
+    toast('已加入购物清单 🛒'); return;
+  }
+  // 串门点赞 / 偷走
+  const vl = t.closest('[data-visit-like]');
+  if (vl) {
+    const res = await Cloud.like(Store.me.code, vl.dataset.visitLike);
+    const vr = VISIT_DATA.list.find(x=>x.id===vl.dataset.visitLike);
+    vr.likedByMe = res.liked; vr.likes = res.likes;
+    vl.classList.toggle('liked', res.liked);
+    vl.innerHTML = `${res.liked?'❤️':'🤍'} 点赞 ${res.likes}`;
+    return;
+  }
+  const vs = t.closest('[data-visit-steal]');
+  if (vs) {
+    const res = await Cloud.steal(Store.me.code, vs.dataset.visitSteal);
+    if (res.error) return toast(res.error);
+    const c = res.recipe;
+    Store.addRecipe({
+      name: c.name, coverType: c.coverType, coverValue: c.coverValue, solidTheme: 'moon',
+      category: Store.getCategories().includes(c.category) ? c.category : Store.getCategories()[0],
+      firstDate: '', taste: c.taste || 0, look: c.look || 0, season: c.season || '', difficulty: c.difficulty || '',
+      ingredients: (c.ingredients || []).map(x => ({ name: x.name || '', amount: x.amount ?? '', unit: x.unit || 'g' })),
+      steps: Array.isArray(c.steps) ? c.steps : [],
+      memos: Array.isArray(c.memos) ? c.memos : (c.note ? [{ id: uid(), text: String(c.note), color: 'c0' }] : []),
+      kcal: c.kcal || 0, servings: c.servings || 1, note: c.note || '',
+      isPublic: false, source: { nickname: VISIT_DATA.name }
+    });
+    vs.textContent = '✓ 已偷走';
+    toast('🥄 偷走啦，已放进你的手账（标注了出处）');
+    return;
+  }
+
+  // 主题切换：在界面页直接刷新页面，其他页面保持抽屉
+  const ts = t.closest('[data-theme-set]');
+  if (ts) {
+    Store.setTheme(ts.dataset.themeSet);
+    const y = window.scrollY;
+    if (Store.local.tab === 'interface' && !$('.drawer.show')) { pageInterface(); renderDrawer(); }
+    else { render(); openDrawer(); }
+    requestAnimationFrame(() => window.scrollTo(0, y));
+    return;
+  }
+  // 设置昵称（本地，随手账标题显示）
+  if (t.closest('[data-act="set-nickname"]')) { openNickname(); return; }
+
+  // 我的页入口
+  if (t.closest('[data-act="categories"]')) { openCategories(); return; }
+  if (t.closest('[data-act="shopping"]')) { openShopping(); return; }
+  if (t.closest('[data-act="notices"]')) { openNotices(); return; }
+  if (t.closest('[data-act="edit-profile"]')) { openProfile(); return; }
+  if (t.closest('[data-act="export"]')) { doExport(); return; }
+  if (t.closest('[data-act="import"]')) { $('#import-file')?.click(); return; }
+  if (t.closest('[data-act="copy-code"]')) { copyCode(); return; }
+  if (t.closest('[data-act="join-cloud"]')) { openProfile(); return; }
+  if (t.closest('[data-act="recover-login"]')) { openRecover(); return; }
+  if (t.closest('[data-act="do-recover"]')) { doRecover(); return; }
+  if (t.closest('[data-act="copy-secret"]')) {
+    const s = Store.me?.secret || '';
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(()=>toast('恢复口令已复制')).catch(()=>toast('恢复口令：'+s));
+    else toast('恢复口令：' + s);
+    return;
+  }
+  if (t.closest('[data-act="secret-done"]')) { closeSheet(); setTab('friends'); return; }
+  if (t.closest('[data-act="add-friend"]')) { openAddFriend(); return; }
+
+  // 好友申请同意
+  const acc = t.closest('[data-accept]');
+  if (acc) {
+    await Cloud.friendAccept(Store.me.code, acc.dataset.accept);
+    FRIEND_SYNC.count = Math.max(1, FRIEND_SYNC.count);
+    FRIEND_SYNC.checked = Date.now();
+    publishAllRecipes();
+    toast('已通过，菜谱已与饭友共享 🚪'); pageFriends(); return;
+  }
+
+  // 分类管理
+  if (t.closest('[data-act="cat-add"]')) {
+    const name = $('#new-cat')?.value.trim();
+    if (!name) return toast('输入分类名');
+    if (!Store.addCategory(name)) return toast('分类已存在或无效');
+    openCategories(); return;
+  }
+  const cr = t.closest('[data-cat-rename]');
+  if (cr) {
+    const nn = prompt('改成什么名字？', cr.dataset.catRename);
+    if (nn && !Store.renameCategory(cr.dataset.catRename, nn)) toast('改名失败，可能重名了');
+    openCategories(); return;
+  }
+  const cd = t.closest('[data-cat-del]');
+  if (cd) {
+    if (!confirm(`删除「${cd.dataset.catDel}」？其中的菜会移到第一个分类`)) return;
+    if (!Store.deleteCategory(cd.dataset.catDel)) toast('至少保留一个分类');
+    openCategories(); return;
+  }
+
+  // 购物清单
+  if (t.closest('[data-act="shop-add"]')) {
+    const name = $('#new-shop')?.value.trim();
+    if (!name) return toast('输入名称');
+    Store.addShopping([{ name, amount: '', unit: 'g' }]); openShopping(); return;
+  }
+  const stg = t.closest('[data-shop-toggle]');
+  if (stg) { Store.toggleShopping(stg.dataset.shopToggle); openShopping(); return; }
+  const std = t.closest('[data-shop-del]');
+  if (std) { Store.removeShopping(std.dataset.shopDel); openShopping(); return; }
+  if (t.closest('[data-act="shop-clear-done"]')) { Store.clearShoppingChecked(); openShopping(); return; }
+  if (t.closest('[data-act="shop-copy"]')) { copyShoppingText(); return; }
+  if (t.closest('[data-act="shop-image"]')) { openShoppingImage(); return; }
+  if (t.closest('[data-act="shop-image-save"]')) { saveShoppingImage(); return; }
+
+  // 通知
+  const nt = t.closest('[data-notice]');
+  if (nt) {
+    if (Store.me) Cloud.readNotice(Store.me.code, nt.dataset.notice).then(()=>nt.classList.remove('unread'));
+    return;
+  }
+  if (t.closest('[data-act="notice-readall"]')) { await Cloud.readAllNotices(Store.me.code); toast('已全部标为已读'); openNotices(); return; }
+  if (t.closest('[data-act="notice-clear"]')) { await Cloud.clearNotices(Store.me.code); openNotices(); return; }
+
+  // 资料保存
+  if (t.closest('[data-act="save-nickname"]')) { saveNickname(); return; }
+  if (t.closest('[data-act="save-profile"]')) { saveProfile(); return; }
+  const av = t.closest('[data-avatar]');
+  if (av) { $$('#p-avatar .emoji-swatch').forEach(x=>x.classList.remove('active')); av.classList.add('active'); return; }
+  // 加好友
+  if (t.closest('[data-act="friend-send"]')) { sendFriendReq(); return; }
+});
+
+/* Esc 关闭最上层弹层；Enter 快捷保存便签 / 昵称 */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target) {
+    if (e.target.id === 'memo-inline-input') { e.preventDefault(); $('[data-memo-save]')?.click(); return; }
+    if (e.target.id === 'memo-add-input') { e.preventDefault(); $('[data-memo-add-inline]')?.click(); return; }
+    if (e.target.id === 'nick-input') { e.preventDefault(); $('[data-act="save-nickname"]')?.click(); return; }
+  }
+  if (e.key !== 'Escape') return;
+  if ($('.sheet', sheetRoot)) { closeSheet(); return; }
+  if ($('.drawer.show')) closeDrawer();
+});
+
+/* 输入时刷新热量 / 纯色 HEX */
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'home-search') { UI.q = e.target.value; refreshHomeWall(); }
+  if (e.target.matches('.ing-amt, .ing-name, #f-servings')) refreshKcal();
+  if (e.target.id === 'f-solid-hex') {
+    const hex = normalizeHex(e.target.value);
+    if (hex) applySolidColor(hex, false);
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'avatar-file') handleAvatarFile(e.target.files?.[0]);
+});
+document.addEventListener('blur', (e) => {
+  if (e.target.id === 'f-solid-hex') {
+    const hex = normalizeHex(e.target.value);
+    if (hex) applySolidColor(hex, true);
+    else e.target.value = ED?.solidColor || defaultSolidHex(ED || {});
+  }
+}, true);
+/* 纯色色域拖拽（柔和色域上限，不抢编辑器主流程） */
+document.addEventListener('pointerdown', (e) => {
+  if (!ED || ED.coverType !== 'solid') return;
+  const field = e.target.closest('#color-field');
+  const hue = e.target.closest('#hue-strip');
+  if (!field && !hue) return;
+  e.preventDefault();
+  const el = field || hue;
+  let hueDeg = pickerPos(ED.solidColor || defaultSolidHex(ED)).h;
+  const move = ev => {
+    const rect = el.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
+    if (field) {
+      const y = Math.min(1, Math.max(0, (ev.clientY - rect.top) / rect.height));
+      const s = SOLID_S_MIN + x * (SOLID_S_MAX - SOLID_S_MIN);
+      const v = SOLID_V_MAX - y * (SOLID_V_MAX - SOLID_V_MIN);
+      applySolidColor(hsvToHex(hueDeg, s, v));
+    } else {
+      hueDeg = Math.round(x * 360);
+      const p = pickerPos(ED.solidColor || defaultSolidHex(ED));
+      applySolidColor(hsvToHex(hueDeg, p.s, p.v));
+    }
+  };
+  move(e);
+  const up = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); };
+  document.addEventListener('pointermove', move);
+  document.addEventListener('pointerup', up);
+});
+
+/* 照片上传 */
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'f-photo-file') {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      ED.coverType = 'photo'; ED.coverValue = ev.target.result;
+      const pv = $('#photo-preview');
+      if (pv) { pv.style.backgroundImage = `url('${ED.coverValue}')`; pv.innerHTML = '<span class="pp-change">点击更换照片</span>'; }
+      updateCoverPreview();
+    };
+    reader.readAsDataURL(file);
+  }
+  if (e.target.id === 'import-file') {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const n = Store.importData(ev.target.result);
+        publishAllRecipes();
+        toast(`导入成功，共 ${n} 道菜`); render();
+      } catch (err) { toast('导入失败：文件格式不对'); }
+    };
+    reader.readAsText(file);
+  }
+});
+
+/* 隐藏的导入文件输入 */
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.id = 'import-file'; inp.accept = '.json,application/json'; inp.style.display = 'none';
+  document.body.appendChild(inp);
+});
+
+/* ---------- 资料 / 好友 / 导出 ---------- */
+let PROFILE_AVATAR = null;
+async function saveProfile() {
+  const name = $('#p-name')?.value.trim();
+  if (!name) return toast('填个昵称吧');
+  const avatar = $('#p-avatar .emoji-swatch.active')?.dataset.avatar || '🍳';
+  try {
+    if (Store.me) {
+      const res = await Cloud.updateUser(Store.me.code, { nickname: name, avatar });
+      Store.setMe({ ...Store.me, nickname: name, avatar });
+      if (!Store.getNickname()) Store.setNickname(name);
+      toast('资料已更新');
+    } else {
+      const res = await Cloud.register(name, avatar);
+      if (res.error) return toast(res.error);
+      Store.setMe({ code: res.code, token: res.token, secret: res.secret, nickname: name, avatar });
+      if (!Store.getNickname()) Store.setNickname(name);
+      openSecretCard(res); renderDrawer(); return;
+    }
+    closeSheet(); render();
+  } catch (e) { toast('网络开小差了，再试一次'); }
+}
+async function sendFriendReq() {
+  if (!Store.me) return toast('先开通串门');
+  const code = ($('#friend-code')?.value || '').trim().toUpperCase();
+  if (code.length !== 6) return toast('邀请码是 6 位哦');
+  const res = await Cloud.friendRequest(Store.me.code, code);
+  if (res.error) return toast(res.error);
+  toast('申请已送出，等对方同意 🤝');
+  closeSheet();
+}
+function copyCode() {
+  const code = Store.me?.code || '';
+  if (navigator.clipboard) navigator.clipboard.writeText(code).then(()=>toast('邀请码已复制')).catch(()=>toast('邀请码：'+code));
+  else toast('邀请码：' + code);
+}
+function doExport() {
+  const blob = new Blob([Store.exportData()], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `旬味备份-${fmtDate(Date.now())}.json`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('备份已导出 📤');
+}
+
+/* ---------- 购物清单导出：固定格式文字 / 方眼纸图片 ---------- */
+function shoppingAmt(s) {
+  const unit = s.unit || 'g';
+  if (unit === '适量') return '适量';
+  return s.amount !== '' && s.amount != null ? `${s.amount} ${unit}` : '';
+}
+function shoppingText() {
+  const items = Store.getShopping();
+  const undone = items.filter(s => !s.checked);
+  const done = items.filter(s => s.checked);
+  const d = new Date(), m = d.getMonth();
+  const date = `${d.getFullYear()}.${String(m + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  const line = s => `□ ${s.name}${shoppingAmt(s) ? '　' + shoppingAmt(s) : ''}`;
+  return [
+    '買い物メモ',
+    `旬味 · ${date} ${WAFU_MONTH[m]} · ${solarTerm(d)}`,
+    '',
+    ...(undone.length ? undone.map(line) : ['（要买的东西都齐了）']),
+    ...(done.length ? ['', '────────', '已买到', ...done.map(s => '✓ ' + s.name + (shoppingAmt(s) ? '　' + shoppingAmt(s) : ''))] : []),
+    '',
+    '買ってきたら、また一緒に'
+  ].join('\n');
+}
+async function copyShoppingText() {
+  const txt = shoppingText();
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(txt); ok = true;
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+    }
+  } catch (e) { ok = false; }
+  if (ok) toast('清单文字已复制 📋');
+  else openSheet('買い物メモ', `<textarea class="textarea" readonly style="min-height:260px;font-size:var(--fs-sm)">${esc(txt)}</textarea><p class="look-note">长按或全选即可复制这份清单</p>`);
+}
+function shoppingImageData() {
+  const items = Store.getShopping();
+  if (!items.length) { toast('清单还是空的'); return ''; }
+  const undone = items.filter(s => !s.checked), done = items.filter(s => s.checked);
+  const d = new Date(), m = d.getMonth();
+  const date = `${d.getFullYear()}.${String(m + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  const cs = getComputedStyle(document.body);
+  const v = (k, fb) => cs.getPropertyValue(k).trim() || fb;
+  const paper = v('--paper', '#F2EFE8'), ink = v('--ink', '#4E4D3E'), muted = v('--muted', '#6B6A5C'),
+        ln = v('--line', '#E3DED1'), grid = v('--grid', 'rgba(110,102,84,.06)'),
+        tape = v('--tape', 'rgba(169,167,146,.4)'), shu = v('--shu', '#A34E36');
+  const W = 480, pad = 34, rowH = 40;
+  const H = Math.max(380, 118 + (undone.length + done.length) * rowH + (done.length ? 54 : 0) + 78);
+  const sc = 2, c = document.createElement('canvas');
+  c.width = W * sc; c.height = H * sc;
+  const g = c.getContext('2d'); g.scale(sc, sc);
+  g.fillStyle = paper; g.fillRect(0, 0, W, H);
+  g.strokeStyle = grid; g.lineWidth = 1;
+  for (let x = 0; x <= W; x += 20) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, H); g.stroke(); }
+  for (let y = 0; y <= H; y += 20) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
+  g.save(); g.translate(W / 2, 8); g.rotate(-0.025);
+  g.fillStyle = tape; g.fillRect(-42, 0, 84, 20);
+  g.strokeStyle = 'rgba(255,255,255,.35)';
+  for (let i = -34; i <= 34; i += 12) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 20); g.stroke(); }
+  g.restore();
+  g.fillStyle = ink; g.font = '600 24px "Songti SC","STSong","Noto Serif CJK SC",serif';
+  g.fillText('買い物メモ', pad, 68);
+  g.fillStyle = muted; g.font = '12px "PingFang SC","Microsoft YaHei",sans-serif';
+  g.fillText(`旬味 · ${date}　${WAFU_MONTH[m]} · ${solarTerm(d)}`, pad, 90);
+  g.strokeStyle = shu; g.lineWidth = 1.4; g.strokeRect(W - pad - 34, 44, 34, 34);
+  g.fillStyle = shu; g.font = '600 19px "Songti SC",serif'; g.fillText('旬', W - pad - 25, 69);
+  g.strokeStyle = ln; g.lineWidth = 1; g.beginPath(); g.moveTo(pad, 108); g.lineTo(W - pad, 108); g.stroke();
+  let y = 138;
+  const drawRow = (s, off) => {
+    g.strokeStyle = off ? ln : muted; g.lineWidth = 1.2;
+    g.strokeRect(pad, y - 12, 14, 14);
+    g.fillStyle = off ? muted : ink;
+    g.font = '14px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText(s.name, pad + 26, y);
+    const amt = shoppingAmt(s);
+    if (amt) {
+      g.font = '12px "PingFang SC","Microsoft YaHei",sans-serif';
+      g.fillStyle = muted;
+      g.fillText(amt, W - pad - g.measureText(amt).width, y);
+    }
+    y += rowH;
+  };
+  undone.forEach(s => drawRow(s, false));
+  if (done.length) {
+    g.strokeStyle = ln; g.beginPath(); g.moveTo(pad, y - 22); g.lineTo(W - pad, y - 22); g.stroke();
+    g.fillStyle = muted; g.font = '11px "PingFang SC","Microsoft YaHei",sans-serif'; g.fillText('已买到', pad, y - 4);
+    y += 18; done.forEach(s => drawRow(s, true));
+  }
+  g.strokeStyle = ln; g.beginPath(); g.moveTo(pad, H - 54); g.lineTo(W - pad, H - 54); g.stroke();
+  g.fillStyle = muted; g.font = '12px "Songti SC",serif'; g.fillText('買ってきたら、また一緒に', pad, H - 30);
+  return c.toDataURL('image/png');
+}
+function openShoppingImage() {
+  const url = shoppingImageData();
+  if (!url) return;
+  window.__xunweiShopImg = url;
+  openSheet('買い物メモ', `
+    <div class="memo-img-wrap"><img class="memo-img" src="${url}" alt="购物清单图片" /></div>
+    <p class="look-note" style="text-align:center;margin-top:10px">可长按图片保存，或点下方下载</p>
+    <div class="field-row mt16"><button class="btn btn-main btn-block" data-act="shop-image-save">下载 PNG 图片</button></div>`);
+}
+function saveShoppingImage() {
+  const url = window.__xunweiShopImg;
+  if (!url) return;
+  const a = document.createElement('a');
+  a.href = url; a.download = `買い物メモ-${fmtDate(Date.now())}.png`;
+  a.click();
+  toast('图片已导出');
+}
+
+/* ============================================================
+   渲染入口 & 初始化
+   ============================================================ */
+async function render() {
+  applyTheme();
+  const tab = Store.local.tab || 'home';
+  if (tab === 'lucky') pageLucky();
+  else if (tab === 'friends') await pageFriends();
+  else if (tab === 'interface') pageInterface();
+  else pageHome();
+  renderDrawer();
+
+  // 异步同步好友共享状态与未读通知数
+  if (Store.me) {
+    checkFriendsSync();
+    Cloud.notices(Store.me.code).then(d => {
+      const un = (d.notices || []).filter(n => !n.read).length;
+      if (un !== UI.noticeUnread) {
+        UI.noticeUnread = un;
+        renderDrawer();
+        const mb = $('.menu-btn');
+        if (mb) { const dot = $('.dot', mb); if (un > 0 && !dot) mb.insertAdjacentHTML('beforeend', '<span class="dot"></span>'); else if (un === 0 && dot) dot.remove(); }
+      }
+    }).catch(() => {});
+  }
+}
+
+Store.init();
+Cloud.init();
+render();
+
+// Service Worker 离线缓存注册
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+</script>
+</body>
+</html>

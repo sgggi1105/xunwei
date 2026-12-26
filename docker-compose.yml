@@ -1,0 +1,20 @@
+# 自建 VPS 部署：docker compose up -d --build
+# 建议在前面放 Caddy / Nginx 提供 HTTPS（PWA 与 Service Worker 必需），Caddy 示例见 deploy/Caddyfile.example
+services:
+  xunwei:
+    build: .
+    container_name: xunwei
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      XUNWEI_DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
