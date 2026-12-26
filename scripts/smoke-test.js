@@ -62,6 +62,11 @@ async function waitReady() {
     assert.equal(relogin.status, 200);
     assert.equal(relogin.data.nickname, '阿旬');
 
+    const partial = await api('PUT', `/api/user/${a.data.code}`, { nickname: '阿旬改名' }, a.data.token);
+    assert.equal(partial.status, 200);
+    assert.equal(partial.data.avatar, '🍵');
+    await api('PUT', `/api/user/${a.data.code}`, { nickname: '阿旬' }, a.data.token);
+
     const badLogin = await api('POST', '/api/user/login', { code: a.data.code, secret: 'WRONG-CODE' });
     assert.equal(badLogin.status, 401);
 
@@ -106,9 +111,33 @@ async function waitReady() {
     assert.equal(steal.status, 200);
     assert.equal(steal.data.recipe.name, '味噌汤');
 
+    // 饭友贴便签 + 可见性
+    const c = await api('POST', '/api/user/register', { nickname: '路人', avatar: '🍵' });
+    assert.equal(c.status, 200);
+    const note = await api('POST', '/api/note', { owner: a.data.code, recipeId: 'rSmoke001', text: '下次少放盐', color: 'c2', clip: true }, b.data.token);
+    assert.equal(note.status, 200);
+    assert.equal(note.data.note.author.nickname, '小味');
+    assert.equal(note.data.note.clip, true);
+    const notesForOwner = await api('GET', `/api/notes/${a.data.code}/rSmoke001`, undefined, a.data.token);
+    assert.equal(notesForOwner.status, 200);
+    assert.equal(notesForOwner.data.notes.length, 1);
+    const notesForFriend = await api('GET', `/api/notes/${a.data.code}/rSmoke001`, undefined, b.data.token);
+    assert.equal(notesForFriend.data.notes.length, 1);
+    const notesForStranger = await api('GET', `/api/notes/${a.data.code}/rSmoke001`, undefined, c.data.token);
+    assert.equal(notesForStranger.data.notes.length, 0);
+    const strangerNote = await api('POST', '/api/note', { owner: a.data.code, recipeId: 'rSmoke001', text: '插一脚' }, c.data.token);
+    assert.equal(strangerNote.status, 403);
+    const ownNote = await api('POST', '/api/note', { owner: a.data.code, recipeId: 'rSmoke001', text: '自己的' }, a.data.token);
+    assert.equal(ownNote.status, 400);
+    const noteDelOther = await api('POST', '/api/note/delete', { id: note.data.note.id }, c.data.token);
+    assert.equal(noteDelOther.status, 404);
+    const noteDel = await api('POST', '/api/note/delete', { id: note.data.note.id }, b.data.token);
+    assert.equal(noteDel.status, 200);
+
     const notices = await api('GET', `/api/notices/${a.data.code}`, undefined, a.data.token);
     assert.ok(notices.data.notices.some(n => n.type === 'like'));
     assert.ok(notices.data.notices.some(n => n.type === 'steal'));
+    assert.ok(notices.data.notices.some(n => n.type === 'note'));
     assert.ok(notices.data.notices.some(n => n.type === 'friend_ok'));
 
     const readAll = await api('POST', '/api/notices/read', { code: a.data.code }, a.data.token);

@@ -67,7 +67,19 @@ CREATE TABLE IF NOT EXISTS notices (
   at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS notes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  recipe_owner TEXT NOT NULL REFERENCES users(code) ON DELETE CASCADE,
+  recipe_id TEXT NOT NULL,
+  author_code TEXT NOT NULL REFERENCES users(code) ON DELETE CASCADE,
+  text TEXT NOT NULL,
+  color TEXT NOT NULL DEFAULT 'c0',
+  clip INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_recipes_owner ON recipes(owner, is_public);
+CREATE INDEX IF NOT EXISTS idx_notes_target ON notes(recipe_owner, recipe_id);
 CREATE INDEX IF NOT EXISTS idx_notices_to ON notices(to_code, id DESC);
 CREATE INDEX IF NOT EXISTS idx_likes_target ON likes(recipe_owner, recipe_id);
 `);

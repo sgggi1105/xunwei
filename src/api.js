@@ -29,6 +29,26 @@ function recipeWithStats(row, me) {
   return { ...recipe, id: row.id, likes, likedByMe, updatedAt: row.updated_at };
 }
 
+function noteView(row, me) {
+  const u = publicUser(row.author_code) || {};
+  return {
+    id: row.id,
+    text: row.text,
+    color: /^c[0-5]$/.test(row.color || '') ? row.color : 'c0',
+    clip: !!row.clip,
+    at: row.created_at,
+    mine: row.author_code === me,
+    author: { code: row.author_code, nickname: u.nickname || '饭友', avatar: u.avatar || '🍳' }
+  };
+}
+
+function canSeeNote(row, viewer, owner) {
+  if (row.author_code === viewer) return true;
+  if (viewer !== owner && !areFriends(viewer, owner)) return false;
+  if (!areFriends(viewer, row.author_code)) return false;
+  return viewer === owner || areFriends(row.author_code, owner);
+}
+
 function handleApi(req, res, url, body) {
   const p = url.pathname.replace(/^\/api\/?/, '').replace(/\/$/, '');
   const method = req.method.toUpperCase();
@@ -49,8 +69,9 @@ function handleApi(req, res, url, body) {
     }
     if (method === 'PUT') {
       assertSelf(me, code);
-      const nickname = String(b.nickname ?? '').trim().slice(0, 24);
-      const avatar = String(b.avatar ?? '🍳').slice(0, 200000);
+      const cur = db.prepare('SELECT nickname, avatar FROM users WHERE code = ?').get(me);
+      const nickname = b.nickname != null ? String(b.nickname).trim().slice(0, 24) : cur.nickname;
+      const avatar = b.avatar != null ? String(b.avatar).slice(0, 200000) : cur.avatar;
       if (!nickname) throw new HttpError(400, '昵称不能为空');
       db.prepare('UPDATE users SET nickname = ?, avatar = ? WHERE code = ?').run(nickname, avatar, me);
       return { code: me, nickname, avatar };
@@ -217,6 +238,49 @@ function handleApi(req, res, url, body) {
     const me = requireAuth(req);
     assertSelf(me, b.code);
     db.prepare('DELETE FROM notices WHERE to_code = ?').run(me);
+    return { ok: true };
+  }
+
+  if (/^notes\/[^/]+\/[^/]+$/.test(p) && method === 'GET') {
+    const me = requireAuth(req);
+    const seg = p.split('/');
+    const owner = decodeURIComponent(seg[1]).toUpperCase();
+    const rid = decodeURIComponent(seg[2]);
+    if (!publicUser(owner)) throw new HttpError(404, '没有这位饭友');
+    const rows = db.prepare('SELECT * FROM notes WHERE recipe_owner = ? AND recipe_id = ? ORDER BY id ASC').all(owner, rid);
+    return { notes: rows.filter(r => canSeeNote(r, me, owner)).map(r => noteView(r, me)) };
+  }
+
+  if (p === 'note' && method === 'POST') {
+    const me = requireAuth(req);
+    const owner = String(b.owner || '').trim().toUpperCase();
+    const rid = String(b.recipeId || '').trim();
+    const text = String(b.text || '').trim().slice(0, 120);
+    if (!text) throw new HttpError(400, '便签不能为空');
+    if (!rid) throw new HttpError(400, '缺少菜品信息');
+    if (owner === me) throw new HttpError(400, '自己的菜谱直接添本地便签就好');
+    const target = publicUser(owner);
+    if (!target) throw new HttpError(404, '没有这位饭友');
+    if (!areFriends(me, owner)) throw new HttpError(403, '只有互为饭友才能贴便签');
+    const color = /^c[0-5]$/.test(String(b.color || '')) ? String(b.color) : 'c0';
+    const clip = b.clip ? 1 : 0;
+    const info = db.prepare('INSERT INTO notes (recipe_owner, recipe_id, author_code, text, color, clip, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .run(owner, rid, me, text, color, clip, now());
+    const id = Number(info.lastInsertRowid);
+    let recipeName = '菜谱';
+    const rr = db.prepare('SELECT data FROM recipes WHERE owner = ? AND id = ?').get(owner, rid);
+    if (rr) { try { recipeName = JSON.parse(rr.data).name || recipeName; } catch {} }
+    addNotice(owner, me, 'note', `${publicUser(me).nickname} 在你的「${recipeName}」上贴了便签`);
+    const row = db.prepare('SELECT * FROM notes WHERE id = ?').get(id);
+    return { note: noteView(row, me) };
+  }
+
+  if (p === 'note/delete' && method === 'POST') {
+    const me = requireAuth(req);
+    const id = Number(b.id);
+    if (!id) throw new HttpError(400, '缺少便签 id');
+    const info = db.prepare('DELETE FROM notes WHERE id = ? AND author_code = ?').run(id, me);
+    if (!info.changes) throw new HttpError(404, '便签不存在或不是你的');
     return { ok: true };
   }
 

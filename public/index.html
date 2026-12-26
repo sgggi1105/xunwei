@@ -1161,6 +1161,121 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   .trinket-art svg { width: 56px; height: 38px; }
 }
 
+/* ============================================================
+   23. v11 · 手机适配 / 固定报头 / 长按排序 / 封面裁剪 / 饭友便签 / 购物汇总
+   ============================================================ */
+/* 1) 修掉右侧溢出：长菜名不再把第二列撑出屏幕；两列等高，宽窄错落 */
+.wall { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+.card-wrap { min-width: 0; display: flex; }
+.dish { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.dish-cover { flex: none; }
+.dish-info { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.dish-name { min-width: 0; }
+.wall.wall-rows { display: flex; flex-direction: column; gap: 18px; }
+.wall-rows .wall-row { display: flex; align-items: stretch; gap: 16px; min-width: 0; }
+.wall-rows .wall-row > .card-wrap { flex: 1 1 0; }
+.wall-rows .wall-row > .card-wrap:first-child { flex: 1.07 1 0; }
+.wall-rows .wall-row:nth-child(even) > .card-wrap:first-child { flex: .93 1 0; }
+.wall-rows .wall-row > .card-wrap:only-child { flex: 0 1 calc(50% - 8px); }
+.wall-rows .wall-row .dish { height: 100%; }
+@media (max-width: 355px) {
+  .wall-rows .wall-row > .card-wrap,
+  .wall-rows .wall-row:nth-child(even) > .card-wrap:first-child { flex: 1 1 0; }
+}
+.card-wrap:nth-child(4n+1) .dish, .card-wrap:nth-child(4n+4) .dish { transform: rotate(-.8deg); }
+.card-wrap:nth-child(4n+2) .dish, .card-wrap:nth-child(4n+3) .dish { transform: rotate(.7deg); }
+@media (hover: hover) {
+  .card-wrap:hover .dish { transform: rotate(0deg) translateY(-4px); box-shadow: var(--shadow-3); z-index: 2; }
+}
+.card-wrap:active .dish { transform: rotate(0deg) scale(.975); box-shadow: var(--shadow-1); }
+
+/* 2) 固定上半部分：报头 + 搜索 + 分类不随卡片滚走 */
+.home-top {
+  position: sticky; top: 0; z-index: 25;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 70% at 16% 0%, rgba(255, 255, 255, .55), transparent 58%),
+    repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 26px);
+  box-shadow: 0 14px 18px -18px rgba(60, 48, 32, .45);
+}
+.home-top .chips { padding-bottom: 10px; }
+.home-top .topbar { padding-top: calc(env(safe-area-inset-top) + 12px); }
+.home-top .h-head { padding-top: 10px; }
+.home-top .date-stamp { padding: 8px 0; }
+
+/* 3) 消息红点：只在抽屉「消息」按钮右上角 */
+.d-mini button .dot { top: 4px; right: 7px; }
+
+/* 4) 长按拖动排序 */
+.sort-ghost {
+  position: fixed; z-index: 400; pointer-events: none; opacity: .94;
+  transform: rotate(-1.6deg) scale(1.03); box-shadow: var(--shadow-3); border-radius: var(--r-sm);
+  overflow: visible; margin: 0;
+}
+.sort-source { opacity: .26; }
+.sort-target { outline: 2px dashed var(--shu); outline-offset: 2px; border-radius: var(--r-sm); }
+body.is-sorting { user-select: none; -webkit-user-select: none; }
+body.is-sorting .sort-ghost * { pointer-events: none; }
+.card-wrap, .chips, .ing-grip, .ing-table tr[data-ing-idx] { -webkit-touch-callout: none; }
+.card-wrap, .chip, .ing-grip { user-select: none; -webkit-user-select: none; }
+.chip.sort-source { opacity: .3; }
+.drag-hint { font-size: 10.5px; color: var(--muted); letter-spacing: .03em; margin: 2px 0 8px; }
+.ing-grip {
+  flex: none; width: 20px; height: 42px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted); opacity: .55; font-size: 13px; letter-spacing: -2px; cursor: grab;
+  user-select: none; -webkit-user-select: none; touch-action: none;
+}
+.ing-row .ing-grip { margin-right: -4px; }
+.ing-table tr[data-ing-idx] { touch-action: pan-y; }
+.ing-table tr.sorting-row { background: var(--soft); }
+
+/* 5) 封面上传裁剪 */
+.crop-stage {
+  position: relative; width: 100%; aspect-ratio: 4 / 3; margin-top: 10px; border-radius: var(--r-sm);
+  overflow: hidden; background: #241f19; touch-action: none; border: 1px solid var(--line);
+}
+.crop-stage img {
+  position: absolute; left: 50%; top: 50%; max-width: none; max-height: none;
+  transform-origin: center center; pointer-events: none; user-select: none; -webkit-user-drag: none;
+  will-change: transform;
+}
+.crop-lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(33.33% - .5px), rgba(255,255,255,.42) 33.33%, transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.42) 66.66%, transparent calc(66.66% + .5px)),
+    linear-gradient(0deg, transparent calc(33.33% - .5px), rgba(255,255,255,.42) 33.33%, transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.42) 66.66%, transparent calc(66.66% + .5px));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.crop-tools { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.crop-tools input[type="range"] { flex: 1; min-width: 0; accent-color: var(--shu); }
+.crop-tools .crop-zv { font-size: 11px; color: var(--muted); min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+.crop-hint { font-size: 11px; color: var(--muted); text-align: center; margin: 8px 0 0; letter-spacing: .03em; }
+
+/* 6) 资料页复用图片头像 */
+.emoji-swatch.avatar-img { padding: 0; overflow: hidden; background: var(--card); }
+.emoji-swatch.avatar-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* 7) 饭友便签 */
+.fnote { margin: 0 6px 18px; }
+.fnote .memo-author { position: absolute; right: 10px; bottom: 5px; font-size: 10px; color: var(--shu); letter-spacing: .02em; opacity: .92; max-width: 60%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fnote .fnote-del { position: absolute; left: 10px; bottom: 4px; font-size: 10px; color: var(--muted); cursor: pointer; padding: 2px 4px; border-radius: var(--r-xs); }
+.fnote .fnote-del:hover { color: var(--danger); background: var(--soft); }
+.note-sec-title {
+  display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted);
+  letter-spacing: .06em; margin: 16px 0 12px;
+}
+.note-sec-title::before { content: ''; flex: 1; height: 1px; background: var(--line); }
+.note-sec-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.note-add-line { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.note-add-line .input { flex: 1; min-width: 0; height: 40px; }
+.note-add-line .btn { flex: none; padding: 0 16px; height: 40px; }
+.avatar > img, .v-avatar > img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+
+@media (max-width: 380px) {
+  .wall.wall-rows { gap: 15px; }
+  .wall-rows .wall-row { gap: 13px; }
+}
 </style>
 <script>(function(){var q=location.search||'';document.querySelectorAll('link[href^="./"]').forEach(function(l){l.href=l.getAttribute('href')+q;});})();</script>
 </head>
@@ -1366,7 +1481,17 @@ const Store = {
       }
       if (!Array.isArray(r.steps)) r.steps = [];
       (r.ingredients || []).forEach(it => { if (!it.unit) it.unit = 'g'; });
+      // 便签小回形针彩蛋：旧数据补一次 50% 随机，之后固定下来
+      (r.memos || []).forEach(m => { if (typeof m.clip !== 'boolean') m.clip = Math.random() < 0.5; });
     });
+    // 菜品自定义顺序（长按拖动后保存）
+    if (!Array.isArray(this.local.order)) this.local.order = [];
+    const ids = this.local.recipes.map(r => r.id);
+    this.local.order = this.local.order.filter(id => ids.includes(id));
+    this.local.recipes.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).forEach(r => {
+      if (!this.local.order.includes(r.id)) this.local.order.push(r.id);
+    });
+    this.save();
     this.me = this._read(LS_USER, null);
     document.body.dataset.theme = this.getTheme();
   },
@@ -1385,15 +1510,49 @@ const Store = {
   },
 
   // ---- 菜谱 ----
-  getRecipes() { return this.local.recipes.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); },
+  getOrder() {
+    const ids = (this.local.recipes || []).map(r => r.id);
+    const raw = this.local.recipes.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).map(r => r.id);
+    const order = (Array.isArray(this.local.order) ? this.local.order : []).filter(id => ids.includes(id));
+    raw.forEach(id => { if (!order.includes(id)) order.push(id); });
+    this.local.order = order;
+    return order;
+  },
+  getRecipes() {
+    const idx = new Map(this.getOrder().map((id, i) => [id, i]));
+    return this.local.recipes.slice().sort((a, b) => (idx.get(a.id) ?? 1e9) - (idx.get(b.id) ?? 1e9));
+  },
   getRecipe(id) { return this.local.recipes.find(r => r.id === id); },
-  addRecipe(r) { r.id = r.id || uid(); r.createdAt = r.createdAt || Date.now(); this.local.recipes.unshift(r); this.save(); return r; },
+  addRecipe(r) {
+    r.id = r.id || uid(); r.createdAt = r.createdAt || Date.now();
+    this.local.recipes.unshift(r);
+    this.local.order = [r.id, ...(this.local.order || []).filter(id => id !== r.id)];
+    this.save(); return r;
+  },
   updateRecipe(id, patch) {
     const r = this.getRecipe(id);
     if (r) { Object.assign(r, patch); r.updatedAt = Date.now(); this.save(); }
     return r;
   },
-  deleteRecipe(id) { this.local.recipes = this.local.recipes.filter(r => r.id !== id); this.save(); },
+  deleteRecipe(id) {
+    this.local.recipes = this.local.recipes.filter(r => r.id !== id);
+    this.local.order = (this.local.order || []).filter(x => x !== id);
+    this.save();
+  },
+  moveRecipe(srcId, toId) {
+    const order = this.getOrder();
+    const from = order.indexOf(srcId), to = order.indexOf(toId);
+    if (from < 0 || to < 0 || from === to) return;
+    order.splice(from, 1); order.splice(to, 0, srcId);
+    this.local.order = order; this.save();
+  },
+  moveCategory(srcName, toName) {
+    const cats = this.local.categories;
+    const si = cats.indexOf(srcName), ti = cats.indexOf(toName);
+    if (si < 0 || ti < 0 || si === ti) return;
+    cats.splice(si, 1); cats.splice(ti, 0, srcName);
+    this.save();
+  },
 
   // ---- 分类 ----
   getCategories() { return this.local.categories; },
@@ -1452,6 +1611,7 @@ const Store = {
   toggleShopping(id) { const s = this.local.shopping.find(x => x.id === id); if (s) { s.checked = !s.checked; this.save(); } },
   removeShopping(id) { this.local.shopping = this.local.shopping.filter(x => x.id !== id); this.save(); },
   clearShoppingChecked() { this.local.shopping = this.local.shopping.filter(x => !x.checked); this.save(); },
+  clearShopping() { this.local.shopping = []; this.save(); },
 
   // ---- 导入 / 导出 ----
   exportData() { return JSON.stringify({ ...this.local, _export: true, _at: Date.now() }, null, 2); },
@@ -1467,6 +1627,11 @@ const Store = {
       this.local.categories = [...cs];
     }
     if (Array.isArray(d.shopping)) this.local.shopping = d.shopping;
+    // 合并导入数据里的自定义顺序，并补齐旧便签的回形针属性
+    const ord = (this.local.order || []).filter(id => this.local.recipes.some(r => r.id === id));
+    (Array.isArray(d.order) ? d.order : d.recipes.map(r => r.id)).forEach(id => { if (id && !ord.includes(id) && this.local.recipes.some(r => r.id === id)) ord.push(id); });
+    this.local.order = ord;
+    this.local.recipes.forEach(r => (r.memos || []).forEach(m => { if (typeof m.clip !== 'boolean') m.clip = Math.random() < 0.5; }));
     if (d.settings && d.settings.theme) this.local.settings.theme = THEME_KEYS.includes(d.settings.theme) ? d.settings.theme : 'moon';
     if (d.settings && d.settings.decor) {
       const sd = d.settings.decor, clean = {};
@@ -1531,7 +1696,10 @@ const Cloud = {
   notices(code) { return this._get('notices/' + code); },
   readNotice(code, id) { return this._post('notices/read', { code, id }); },
   readAllNotices(code) { return this._post('notices/read', { code }); },
-  clearNotices(code) { return this._post('notices/clear', { code }); }
+  clearNotices(code) { return this._post('notices/clear', { code }); },
+  notes(owner, rid) { return this._get('notes/' + encodeURIComponent(owner) + '/' + encodeURIComponent(rid)); },
+  addNote(owner, recipeId, text, color, clip) { return this._post('note', { owner, recipeId, text, color, clip }); },
+  delNote(id) { return this._post('note/delete', { id }); }
 };
 
 /* 好友间默认共享：互加好友后，本地菜谱自动同步给饭友，无需手动点公开 */
@@ -1573,6 +1741,12 @@ function uid() {
 }
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+/* 头像内容：图片 dataURL 输出 img，emoji 直接输出字符 */
+function avatarInner(av) {
+  const a = String(av || '').trim();
+  if (/^(data:image|https?:)/.test(a)) return `<img src="${esc(a)}" alt="">`;
+  return esc(a || '🍳');
 }
 function fmtDate(ts) {
   if (!ts) return '';
@@ -1644,10 +1818,9 @@ function todayStamp() {
   return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}　${WAFU_MONTH[d.getMonth()]}`;
 }
 function topbarHTML() {
-  const dot = UI.noticeUnread > 0 ? '<span class="dot"></span>' : '';
   return `<header class="topbar">
     <div class="h-top">
-      <button class="menu-btn" data-act="open-drawer" aria-label="打开侧边栏">☰${dot}</button>
+      <button class="menu-btn" data-act="open-drawer" aria-label="打开侧边栏">☰</button>
       <span class="h-kicker">XUNWEI · 旬の味</span>
       <div class="stamp">旬</div>
     </div>
@@ -1671,7 +1844,7 @@ function drawerHTML() {
     { k: 'interface', no: '四', t: '界面', en: 'IRO' }
   ];
   const m = new Date().getMonth();
-  const ndot = UI.noticeUnread > 0 ? '<span class="dot" style="top:5px;right:5px"></span>' : '';
+  const md = UI.noticeUnread > 0 ? '<span class="dot"></span>' : '';
   const deco = Store.getDecor();
   const onCount = Object.keys(deco).filter(k => deco[k]).length;
   const themeName = THEMES[Store.getTheme()]?.name || '月白';
@@ -1691,13 +1864,13 @@ function drawerHTML() {
       </div>
       <div class="d-rule"></div>
       <div class="d-menu">
-        ${navs.map(n => `<div class="d-item ${Store.local.tab === n.k ? 'on' : ''}" data-nav="${n.k}"><span class="d-no">${n.no}</span>${n.t}<span class="d-en">${n.en}</span>${n.k === 'friends' ? ndot : ''}</div>`).join('')}
+        ${navs.map(n => `<div class="d-item ${Store.local.tab === n.k ? 'on' : ''}" data-nav="${n.k}"><span class="d-no">${n.no}</span>${n.t}<span class="d-en">${n.en}</span></div>`).join('')}
         <div class="d-rule thin"></div>
         <div class="muted" style="font-size:10px;padding:2px 4px 8px;letter-spacing:.04em">当前：${themeName} · 小物 ${onCount}/${Object.keys(deco).length}</div>
         <div class="d-mini">
           <button data-act="categories"><span class="d-mico">🏷️</span>分类</button>
           <button data-act="shopping"><span class="d-mico">🛒</span>清单</button>
-          <button data-act="notices"><span class="d-mico">🔔</span>消息</button>
+          <button data-act="notices"><span class="d-mico">🔔</span>消息${md}</button>
           <button data-act="export"><span class="d-mico">📤</span>备份</button>
         </div>
         <div class="d-item" data-act="import" style="border-bottom:none;font-size:12px;color:var(--muted)"><span class="d-no">·</span>导入数据<span class="d-en">BACKUP</span></div>
@@ -1743,7 +1916,13 @@ function homeList() {
   });
 }
 function homeWallHTML(list, q) {
-  if (list.length) return `<div class="wall">${list.map(dishCardHTML).join('')}</div>`;
+  if (list.length) {
+    let rows = '';
+    for (let i = 0; i < list.length; i += 2) {
+      rows += `<div class="wall-row">${list.slice(i, i + 2).map(dishCardHTML).join('')}</div>`;
+    }
+    return `<div class="wall wall-rows">${rows}</div>`;
+  }
   if (q) return `<div class="empty">
        <div class="e-emoji">🔍</div>
        <div class="e-title">手账里还没有这道味道</div>
@@ -1769,7 +1948,148 @@ function refreshHomeWall() {
     hint.textContent = q ? `找到 ${list.length} 道与「${q}」有关的菜` : '';
   }
   wall.innerHTML = homeWallHTML(list, q);
+  bindHomeSort();
 }
+/* ---------- 长按拖动排序（分类标签 / 首页卡片 / 食材行） ---------- */
+const SortCtl = { st: null, lastEnd: 0 };
+function _sortNearest(items, x, y) {
+  let best = null, bestD = Infinity;
+  items.forEach(el => {
+    const r = el.getBoundingClientRect();
+    const dx = x < r.left ? r.left - x : (x > r.right ? x - r.right : 0);
+    const dy = y < r.top ? r.top - y : (y > r.bottom ? y - r.bottom : 0);
+    const d = dx * dx + dy * dy;
+    if (d < bestD) { bestD = d; best = el; }
+  });
+  return best;
+}
+function _sortActivate() {
+  const st = SortCtl.st;
+  if (!st || st.active) return;
+  const items = $$(st.sel, st.root);
+  const idx = items.indexOf(st.el);
+  if (idx < 0) { SortCtl.st = null; return; }
+  const r = st.el.getBoundingClientRect();
+  const ghost = st.el.cloneNode(true);
+  ghost.classList.add('sort-ghost');
+  ghost.style.width = r.width + 'px';
+  ghost.style.height = r.height + 'px';
+  ghost.style.left = (st.x - st.grabX) + 'px';
+  ghost.style.top = (st.y - st.grabY) + 'px';
+  ghost.querySelectorAll('input,select,textarea,button').forEach(n => { n.disabled = true; n.tabIndex = -1; });
+  document.body.appendChild(ghost);
+  st.ghost = ghost; st.active = true; st.items = items;
+  st.el.classList.add('sort-source');
+  document.body.classList.add('is-sorting');
+  try { navigator.vibrate && navigator.vibrate(8); } catch (e) {}
+}
+function _sortMove(x, y, ev) {
+  const st = SortCtl.st;
+  if (!st) return;
+  st.x = x; st.y = y;
+  if (!st.active) {
+    if (Math.hypot(x - st.x0, y - st.y0) > 10) { clearTimeout(st.timer); SortCtl.st = null; }
+    return;
+  }
+  if (ev && ev.cancelable) ev.preventDefault();
+  st.ghost.style.left = (x - st.grabX) + 'px';
+  st.ghost.style.top = (y - st.grabY) + 'px';
+  const target = _sortNearest(st.items.filter(el => el !== st.el), x, y);
+  if (st.target && st.target !== target) st.target.classList.remove('sort-target');
+  st.target = target;
+  if (target) target.classList.add('sort-target');
+}
+function _sortEnd(ev) {
+  const st = SortCtl.st;
+  if (!st) return;
+  clearTimeout(st.timer);
+  if (!st.active) { SortCtl.st = null; return; }
+  if (ev && ev.cancelable) ev.preventDefault();
+  SortCtl.st = null;
+  SortCtl.lastEnd = Date.now();
+  st.el.classList.remove('sort-source');
+  if (st.target) st.target.classList.remove('sort-target');
+  document.body.classList.remove('is-sorting');
+  if (st.ghost) st.ghost.remove();
+  if (st.target && st.target !== st.el) st.opts.onDrop && st.opts.onDrop(st.el, st.target);
+}
+function bindLongPressSort(root, opts) {
+  if (!root) return;
+  const sel = opts.itemSelector;
+  const begin = (el, x, y, ev) => {
+    if (opts.canStart && !opts.canStart(el, ev)) return;
+    if (SortCtl.st && SortCtl.st.timer) clearTimeout(SortCtl.st.timer);
+    SortCtl.st = { root, sel, el, opts, x0: x, y0: y, x, y, grabX: 0, grabY: 0, active: false, target: null, ghost: null, timer: 0 };
+    const r = el.getBoundingClientRect();
+    SortCtl.st.grabX = x - r.left; SortCtl.st.grabY = y - r.top;
+    SortCtl.st.timer = setTimeout(_sortActivate, opts.pressMs || 420);
+  };
+  root.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { if (SortCtl.st) { clearTimeout(SortCtl.st.timer); SortCtl.st = null; } return; }
+    if (Date.now() - SortCtl.lastEnd < 400) return;
+    const el = e.target.closest(sel);
+    if (!el || !root.contains(el)) return;
+    const t = e.touches[0];
+    begin(el, t.clientX, t.clientY, e);
+  }, { passive: true });
+  root.addEventListener('touchmove', (e) => {
+    const st = SortCtl.st;
+    if (!st || !st.root || st.root !== root) return;
+    const t = e.touches[0]; if (!t) return;
+    _sortMove(t.clientX, t.clientY, e);
+  }, { passive: false });
+  root.addEventListener('touchend', (e) => {
+    const st = SortCtl.st;
+    if (!st || st.root !== root) return;
+    if (st.active && e.cancelable) e.preventDefault();
+    _sortEnd(e);
+  }, { passive: false });
+  root.addEventListener('touchcancel', () => {
+    const st = SortCtl.st;
+    if (st && st.root === root) { if (st.ghost) st.ghost.remove(); if (st.el) st.el.classList.remove('sort-source'); if (st.target) st.target.classList.remove('sort-target'); document.body.classList.remove('is-sorting'); clearTimeout(st.timer); SortCtl.st = null; }
+  });
+  root.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    if (Date.now() - SortCtl.lastEnd < 400) return;
+    const el = e.target.closest(sel);
+    if (!el || !root.contains(el)) return;
+    begin(el, e.clientX, e.clientY, e);
+  });
+  root.addEventListener('contextmenu', (e) => {
+    if (SortCtl.st && SortCtl.st.root === root) e.preventDefault();
+  });
+}
+document.addEventListener('mousemove', (e) => { if (SortCtl.st && SortCtl.st.root) _sortMove(e.clientX, e.clientY, e); });
+document.addEventListener('mouseup', (e) => { if (SortCtl.st && SortCtl.st.root) _sortEnd(e); });
+
+function bindHomeSort() {
+  const chips = $('.chips');
+  if (chips && !chips.dataset.sortBound) {
+    chips.dataset.sortBound = '1';
+    bindLongPressSort(chips, {
+      itemSelector: '.chip[data-filter]', pressMs: 360,
+      canStart: el => el.dataset.filter !== '全部' && !(UI.q || '').trim(),
+      onDrop: (src, tgt) => {
+        Store.moveCategory(src.dataset.filter, tgt.dataset.filter);
+        const y = window.scrollY; render();
+        requestAnimationFrame(() => window.scrollTo(0, y));
+      }
+    });
+  }
+  const wall = $('#home-wall');
+  if (wall && !wall.dataset.sortBound) {
+    wall.dataset.sortBound = '1';
+    bindLongPressSort(wall, {
+      itemSelector: '.card-wrap[data-dish]', pressMs: 430,
+      onDrop: (src, tgt) => {
+        Store.moveRecipe(src.dataset.dish, tgt.dataset.dish);
+        const y = window.scrollY; render();
+        requestAnimationFrame(() => window.scrollTo(0, y));
+      }
+    });
+  }
+}
+
 function pageHome() {
   const cats = Store.getCategories();
   const q = (UI.q || '').trim();
@@ -1777,7 +2097,7 @@ function pageHome() {
     `<button class="chip ${UI.filter === c ? 'active' : ''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
   const list = homeList();
 
-  app.innerHTML = `${topbarHTML()}
+  app.innerHTML = `<div class="home-top">${topbarHTML()}
     <div class="search-bar">
       <div class="search-field">
         <svg class="s-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.7 12.7 17 17"/></svg>
@@ -1787,9 +2107,18 @@ function pageHome() {
     </div>
     <div class="chips ${q ? 'hide' : ''}">${chips}</div>
     <div class="search-hint ${q ? '' : 'hide'}" id="search-hint">${q ? `找到 ${list.length} 道与「${esc(q)}」有关的菜` : ''}</div>
+    </div>
     <div class="page" id="home-wall">${homeWallHTML(list, q)}</div>
     <button class="fab" data-act="add" aria-label="记一道新菜">＋</button>
 `;
+  bindHomeSort();
+  maybeShowSortHint();
+}
+function maybeShowSortHint() {
+  if (Store.local.settings.sortHintSeen) return;
+  if (Store.getRecipes().length < 2) return;
+  Store.local.settings.sortHintSeen = true; Store.save();
+  setTimeout(() => toast('小提示：长按分类标签或菜品卡片可拖动排序'), 700);
 }
 
 function coverStyle(r) {
@@ -1959,7 +2288,7 @@ function renderFriendsData(friends, requests) {
     <div class="sec-head"><span class="sec-title">待确认<span class="en">REQUESTS</span></span></div>
     <div class="list-card">${requests.map(r => `
       <div class="row">
-        <div class="avatar">${esc(r.user?.avatar || '🍳')}</div>
+        <div class="avatar">${avatarInner(r.user?.avatar)}</div>
         <div class="row-main"><div class="row-title">${esc(r.user?.nickname || '神秘人')}</div><div class="row-sub">想和你成为饭友</div></div>
         <button class="btn btn-main btn-sm" data-accept="${esc(r.from)}">同意</button>
       </div>`).join('')}</div>` : '';
@@ -1968,7 +2297,7 @@ function renderFriendsData(friends, requests) {
     <div class="sec-head"><span class="sec-title">我的饭友<span class="en">FRIENDS</span></span><span class="sec-link" data-act="add-friend">＋ 加饭友</span></div>
     <div class="list-card">${friends.map(f => `
       <div class="row" data-visit="${esc(f.code)}">
-        <div class="avatar">${esc(f.avatar || '🍳')}</div>
+        <div class="avatar">${avatarInner(f.avatar)}</div>
         <div class="row-main"><div class="row-title">${esc(f.nickname)}</div><div class="row-sub">有 ${f.dishCount} 道菜 · 去串门 →</div></div>
         <span class="chev">›</span>
       </div>`).join('')}</div>` : `
@@ -2158,7 +2487,7 @@ function editorHTML(r) {
     <div class="field"><label>难度</label><div class="opt-pills" id="f-diff">${diffPills}</div></div>
 
     <div class="field">
-      <label>食材与热量（填入克数，自动计算）</label>
+      <label>食材与热量（填入克数，自动计算 · 长按 ⠿ 可拖动排序）</label>
       <div id="ing-list">${((r.ingredients && r.ingredients.length) ? r.ingredients : [{}]).map(ingRowHTML).join('')}</div>
       <button class="btn btn-ghost btn-sm" data-act="add-ing">＋ 加食材</button>
       <div id="kcal-box">${kcalBoxHTML(r.ingredients || [], r.servings || 1)}</div>
@@ -2189,7 +2518,7 @@ const MEMO_COLORS = ['c0','c1','c2','c3','c4','c5'];
 function memoEditHTML(m) {
   const color = m.color || 'c0';
   const dots = MEMO_COLORS.map(c => `<span class="memo-dot ${c === color ? '' : 'op'}" data-memo-color="${c}" style="background:${memoColorVal(c)};${c === color ? 'outline:2px solid var(--ink);outline-offset:1px' : 'opacity:.45'}"></span>`).join('');
-  return `<div class="memo-edit" data-memo-id="${esc(m.id || uid())}" data-memo-color="${color}">
+  return `<div class="memo-edit" data-memo-id="${esc(m.id || uid())}" data-memo-color="${color}" data-memo-clip="${m.clip ? '1' : '0'}">
     <span class="ing-del" data-memo-del>✕</span>
     <div style="flex:1;min-width:0">
       <input class="input" placeholder="写一句心得…" value="${esc(m.text || '')}">
@@ -2286,6 +2615,7 @@ function ingRowHTML(it = {}) {
   const unit = it.unit || 'g';
   const opts = UNITS.map(u => `<option value="${u}" ${unit === u ? 'selected' : ''}>${u}</option>`).join('');
   return `<div class="ing-row">
+    <span class="ing-grip" title="长按拖动排序" aria-label="长按拖动排序">⠿</span>
     <div class="ing-suggest"><input class="input ing-name" placeholder="食材" value="${esc(it.name || '')}"></div>
     <input class="input ing-amt" type="number" placeholder="数量" value="${it.amount || ''}">
     <select class="select ing-unit" title="单位">${opts}</select>
@@ -2391,6 +2721,26 @@ function openEditor(id) {
   ED.memos = ED.memos || [];
   ED.steps = ED.steps || [];
   openSheet(r ? '编辑菜品' : '记一道新菜', editorHTML(ED));
+  bindIngSort();
+}
+function bindIngSort() {
+  const list = $('#ing-list');
+  if (!list || list.dataset.sortBound) return;
+  list.dataset.sortBound = '1';
+  bindLongPressSort(list, {
+    itemSelector: '.ing-row', pressMs: 300,
+    canStart: (el, ev) => {
+      if (!ev || !ev.target) return true;
+      if (ev.target.closest('.ing-del')) return false;
+      if (ev.target.closest('input,select,textarea')) return !!ev.target.closest('.ing-grip');
+      return true;
+    },
+    onDrop: (src, tgt) => {
+      if (src.compareDocumentPosition(tgt) & Node.DOCUMENT_POSITION_FOLLOWING) tgt.after(src); else tgt.before(src);
+      refreshKcal();
+      toast('食材顺序已调整');
+    }
+  });
 }
 
 function syncEDFromForm() {
@@ -2408,7 +2758,8 @@ function syncEDFromForm() {
   ED.memos = $$('.memo-edit').map(row => ({
     id: row.dataset.memoId || uid(),
     text: $('.input', row)?.value.trim() || '',
-    color: row.dataset.memoColor || 'c0'
+    color: row.dataset.memoColor || 'c0',
+    clip: row.dataset.memoClip === '1'
   })).filter(x => x.text);
   ED.kcal = calcKcal(ED.ingredients);
 }
@@ -2452,7 +2803,7 @@ function deleteDish() {
    菜品详情
    ============================================================ */
 function memoItemHTML(m, isVisit) {
-  const clip = (m.color === 'c1' || m.color === 'c3') ? '<i class="mclip"></i>' : '';
+  const clip = m.clip === true ? '<i class="mclip"></i>' : '';
   return `<div class="memo ${esc(m.color || 'c0')}" data-memo="${esc(m.id)}">${clip}<span class="memo-text">${esc(m.text)}</span>${!isVisit ? `<span class="acts"><span data-memo-edit="${esc(m.id)}">✎ 改</span><span data-memo-del="${esc(m.id)}">✕ 删</span></span>` : ''}</div>`;
 }
 function openDetail(id, opts = {}, pageIdx = 0) {
@@ -2462,7 +2813,7 @@ function openDetail(id, opts = {}, pageIdx = 0) {
   const d = Store.getDecor();
   const season = SEASONS.find(s => s.key === r.season);
   const diff = DIFFICULTIES.find(dd => dd.key === r.difficulty);
-  const ingsHTML = (r.ingredients || []).filter(it => it.name).map(it => {
+  const ingsHTML = (r.ingredients || []).map((it, idx) => ({ it, idx })).filter(x => x.it && x.it.name).map(({ it, idx }) => {
     const k = lookupKcal(it.name);
     const u = it.unit || 'g';
     const amount = parseFloat(it.amount);
@@ -2470,9 +2821,8 @@ function openDetail(id, opts = {}, pageIdx = 0) {
     let kc = '';
     if (u === '适量') kc = ' · —';
     else if (k != null && amount > 0 && g > 0) kc = ` · ${Math.round(k / 100 * g)} kcal`;
-    return `<tr><td>${esc(it.name)}</td><td>${ingText(it)}${kc}</td></tr>`;
+    return `<tr data-ing-idx="${idx}"><td>${esc(it.name)}</td><td>${ingText(it)}${kc}</td></tr>`;
   }).join('');
-  const per = dishKcalPer(r);
 
   let extra = '';
   if (isVisit) {
@@ -2496,8 +2846,7 @@ function openDetail(id, opts = {}, pageIdx = 0) {
   const tagNo = String(r.id || '').replace(/^r/, '').slice(-4).toUpperCase() || '0006';
   const page1 = `
     ${ingsHTML ? `<div class="detail-block"><h3>食材 &amp; 热量</h3><table class="ing-table">${ingsHTML}</table>
-      ${per != null ? `<div class="kcal-summary mt8"><div><span class="k-big"><i class="approx">≈</i>${per}</span> <span class="k-unit">kcal / 份</span></div><div class="k-advice">${kcalAdvice(per)}</div></div>`
-        : '<div class="kcal-summary mt8"><div class="k-advice">有食材不在热量库里，这栏先留白～</div></div>'}
+      ${!isVisit ? '<div class="drag-hint">长按食材行可拖动调整顺序</div>' : ''}
       ${!isVisit ? '<button class="btn btn-ghost btn-sm mt8" data-act="add-to-shopping">🛒 加入购物清单</button>' : ''}
     </div>` : ''}
     <div class="detail-block"><h3>制作步骤</h3>${stepsHTML}</div>
@@ -2517,6 +2866,7 @@ function openDetail(id, opts = {}, pageIdx = 0) {
     <div class="detail-block"><h3>备忘录 · 手账拼贴</h3>
       <div id="memo-list">${memosHTML || '<p class="muted" id="memo-empty" style="font-size:12px">还没有便签，添一条记下心得吧。</p>'}</div>
       ${!isVisit ? '<div class="addline" id="memo-addline" data-act="add-memo-inline">＋ 添一条便签</div>' : ''}
+      <div id="friend-notes"></div>
     </div>
     ${deco.length ? `<div class="memo-deco">${deco.join('')}</div>` : ''}`;
 
@@ -2545,12 +2895,72 @@ function openDetail(id, opts = {}, pageIdx = 0) {
         <div class="pg" data-page="1"><span>② 口味 · 备忘</span><i class="line"></i></div>
       </div>`);
   bindDetailSwipe();
+  if (!isVisit) bindDetailIngSort();
+  const noteOwner = isVisit ? (opts.visitCode || VISIT_DATA?.code || '') : (Store.me?.code || '');
+  if (noteOwner) loadDetailNotes(r.id, noteOwner, isVisit);
   if (pageIdx) {
     const pages = $('#detail-pages');
     if (pages) pages.scrollLeft = pageIdx * pages.clientWidth;
     $$('.pagebar .pg', sheetRoot).forEach((p, i) => p.classList.toggle('on', i === pageIdx));
   }
   ED = r; // 供编辑/公开/备忘录按钮使用
+}
+
+/* ---------- 饭友便签 ---------- */
+function friendNoteHTML(n) {
+  return `<div class="memo fnote ${esc(n.color || 'c0')}" data-fnote="${n.id}">
+    ${n.clip ? '<i class="mclip"></i>' : ''}
+    <span class="memo-text">${esc(n.text)}</span>
+    <span class="memo-author">— ${esc(n.author?.nickname || '饭友')}</span>
+    ${n.mine ? `<span class="fnote-del" data-note-del="${n.id}">✕ 撕下</span>` : ''}
+  </div>`;
+}
+function renderFriendNotes(box, notes, isVisit) {
+  if (!isVisit) {
+    const list = notes.filter(n => !n.mine);
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="note-sec-title">饭友贴的便签</div><div id="fnote-list">${list.map(friendNoteHTML).join('')}</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="note-sec-title">饭友便签 · 只对饭友可见</div>
+    <div id="fnote-list">${notes.length ? notes.map(friendNoteHTML).join('') : '<p class="muted" style="font-size:12px;margin:0 0 12px" id="fnote-empty">还没有便签，来贴第一张吧。</p>'}</div>
+    <div class="note-add-line">
+      <input class="input" id="fnote-input" maxlength="80" placeholder="给 TA 贴一张便签…">
+      <button class="btn btn-main btn-sm" data-act="fnote-add">贴上</button>
+    </div>`;
+}
+async function loadDetailNotes(rid, owner, isVisit) {
+  if (!Cloud.token) return;
+  try {
+    const res = await Cloud.notes(owner, rid);
+    if (!res || !Array.isArray(res.notes)) return;
+    const box = $('#friend-notes');
+    if (box) renderFriendNotes(box, res.notes, isVisit);
+  } catch (e) { /* 离线时静默，不影响本地手账 */ }
+}
+function bindDetailIngSort() {
+  const table = $('.ing-table', sheetRoot);
+  if (!table || table.dataset.sortBound) return;
+  table.dataset.sortBound = '1';
+  bindLongPressSort(table, {
+    itemSelector: 'tr[data-ing-idx]', pressMs: 380,
+    onDrop: (src, tgt) => {
+      const rid = $('#detail-pager')?.dataset.detailId;
+      const r = rid && Store.getRecipe(rid);
+      if (!r) return;
+      const from = parseInt(src.dataset.ingIdx), to = parseInt(tgt.dataset.ingIdx);
+      if (!(from >= 0) || !(to >= 0) || from === to) return;
+      const arr = r.ingredients || [];
+      const [moved] = arr.splice(from, 1);
+      arr.splice(to, 0, moved);
+      r.ingredients = arr;
+      Store.updateRecipe(rid, { ingredients: arr });
+      syncOneRecipe(r);
+      openDetail(rid, {}, 0);
+      toast('食材顺序已调整');
+    }
+  });
 }
 
 /* 详情左右滑动 + 页码同步 */
@@ -2590,29 +3000,28 @@ function openCategories() {
 }
 function openShopping() {
   const items = Store.getShopping();
-  const undone = items.filter(x => !x.checked);
-  const done = items.filter(x => x.checked);
-  const row = s => {
-    const unit = s.unit || 'g';
-    const amt = unit === '适量' ? '适量' : (s.amount !== '' && s.amount != null ? `${esc(s.amount)} ${esc(unit)}` : '');
-    return `<div class="row">
-    <button class="avatar" style="width:30px;height:30px;font-size:15px;flex:none;border-radius:50%;box-shadow:none" data-shop-toggle="${s.id}" aria-label="勾选">${s.checked ? '✓' : ''}</button>
-    <div class="row-main"><div class="row-title" style="${s.checked ? 'text-decoration:line-through;opacity:.5' : ''}">${esc(s.name)}</div></div>
-    <div class="row-sub">${amt}</div>
-    <button class="ing-del" data-shop-del="${s.id}">✕</button>
+  const undoneG = shoppingGroups(items.filter(x => !x.checked));
+  const doneG = shoppingGroups(items.filter(x => x.checked));
+  const row = g => `<div class="row">
+    <button class="avatar" style="width:30px;height:30px;font-size:15px;flex:none;border-radius:50%;box-shadow:none" data-shop-group="${g.ids.join(',')}" aria-label="勾选">${g.checked ? '✓' : ''}</button>
+    <div class="row-main"><div class="row-title" style="${g.checked ? 'text-decoration:line-through;opacity:.5' : ''}">${esc(g.name)}</div></div>
+    <div class="row-sub">${esc(g.label || '')}</div>
+    <button class="ing-del" data-shop-del-group="${g.ids.join(',')}">✕</button>
   </div>`;
-  };
   openSheet('购物清单', `
-    ${undone.length ? `<div class="list-card" style="box-shadow:none">${undone.map(row).join('')}</div>` : ''}
-    ${done.length ? `<div class="divider"></div><div class="muted" style="font-size:11px;margin-bottom:8px">已买到</div><div class="list-card" style="box-shadow:none">${done.map(row).join('')}</div>` : ''}
+    ${undoneG.length ? `<div class="list-card" style="box-shadow:none">${undoneG.map(row).join('')}</div>` : ''}
+    ${doneG.length ? `<div class="divider"></div><div class="muted" style="font-size:11px;margin-bottom:8px">已买到</div><div class="list-card" style="box-shadow:none">${doneG.map(row).join('')}</div>` : ''}
     ${!items.length ? `<div class="empty"><div class="e-emoji">🛒</div><div class="e-title">清单是空的</div><div class="e-sub">在菜品详情里点「加入购物清单」</div></div>` : ''}
     <div class="field-row mt16"><input class="input" id="new-shop" placeholder="手动加一项，如 葱"><button class="btn btn-main" data-act="shop-add">加</button></div>
     ${items.length ? `<div class="divider"></div>
       <div class="export-row">
         <button class="btn btn-ghost btn-sm" data-act="shop-copy">复制文字</button>
         <button class="btn btn-main btn-sm" data-act="shop-image">存成图片</button>
+      </div>
+      <div class="field-row mt8">
+        ${doneG.length ? '<button class="btn btn-ghost btn-sm" data-act="shop-clear-done">清除已买到</button>' : ''}
+        <button class="btn btn-ghost btn-sm" data-act="shop-clear" style="color:var(--danger)">清空清单</button>
       </div>` : ''}
-    ${done.length ? '<button class="btn btn-ghost btn-block mt8" data-act="shop-clear-done">清除已买到</button>' : ''}
   `);
 }
 async function openNotices() {
@@ -2621,7 +3030,7 @@ async function openNotices() {
   try {
     const data = await Cloud.notices(Store.me.code);
     const list = data.notices || [];
-    const ico = { friend_req: '🤝', friend_ok: '✅', like: '❤️', steal: '🥄' };
+    const ico = { friend_req: '🤝', friend_ok: '✅', like: '❤️', steal: '🥄', note: '📝' };
     const body = list.length ? `
       <div class="list-card" style="box-shadow:none">${list.map(n => `
         <div class="notice ${n.read ? '' : 'unread'}" data-notice="${n.id}">
@@ -2632,9 +3041,13 @@ async function openNotices() {
       <div class="field-row mt16">
         <button class="btn btn-ghost" data-act="notice-readall">全部标已读</button>
         <button class="btn btn-ghost" data-act="notice-clear" style="color:var(--danger)">清空</button>
-      </div>` : `<div class="empty"><div class="e-emoji">🍃</div><div class="e-title">暂时没有消息</div><div class="e-sub">朋友点赞、偷菜、加好友会在这里提醒你</div></div>`;
+      </div>` : `<div class="empty"><div class="e-emoji">🍃</div><div class="e-title">暂时没有消息</div><div class="e-sub">朋友点赞、偷菜、贴便签、加好友会在这里提醒你</div></div>`;
     $('.sheet-body', sheetRoot).innerHTML = body;
-    UI.noticeUnread = list.filter(n => !n.read).length;
+    // 打开消息即视为已读：消息按钮上的红点随之熄灭
+    const un = list.filter(n => !n.read).length;
+    UI.noticeUnread = 0;
+    renderDrawer();
+    if (un) Cloud.readAllNotices(Store.me.code).catch(() => {});
   } catch (e) {
     $('.sheet-body', sheetRoot).innerHTML = `<div class="empty"><div class="e-title">加载失败</div></div>`;
   }
@@ -2712,10 +3125,14 @@ function saveNickname() {
 function openProfile() {
   const me = Store.me;
   const avatars = ['🍳','🌿','🍰','☕','🍜','🐟','🥗','🍞'];
+  const customAv = Store.getAvatar();
+  const curAv = me?.avatar || '';
+  const customSwatch = customAv ? `<div class="emoji-swatch avatar-img ${curAv === customAv ? 'active' : ''}" data-avatar="${esc(customAv)}" title="使用我设置的图片头像"><img src="${esc(customAv)}" alt="我的图片头像"></div>` : '';
   openSheet(me ? '编辑资料' : '开通串门', `
     <div class="field"><label>你的昵称</label><input class="input" id="p-name" placeholder="朋友看到的名字" value="${esc(me?.nickname || Store.getNickname() || '')}"></div>
-    <div class="field"><label>选个小头像</label><div class="emoji-swatches" id="p-avatar">
-      ${avatars.map(a => `<div class="emoji-swatch ${me?.avatar === a ? 'active' : ''}" data-avatar="${a}">${a}</div>`).join('')}
+    <div class="field"><label>选个小头像${customAv ? '（第一个是你设置的图片头像）' : ''}</label><div class="emoji-swatches" id="p-avatar">
+      ${customSwatch}
+      ${avatars.map(a => `<div class="emoji-swatch ${curAv === a ? 'active' : ''}" data-avatar="${a}">${a}</div>`).join('')}
     </div></div>
     <p class="muted" style="font-size:11px;line-height:1.6">开通后会得到一枚专属邀请码和一把恢复口令（换设备登录用，请记好）。加了饭友后，你的菜谱会自动与饭友共享；只有互加好友的人才看得到，不用手动点公开。</p>
     <button class="btn btn-main btn-block mt16" data-act="save-profile">${me ? '保存' : '领邀请码，开通串门'}</button>
@@ -2775,7 +3192,7 @@ async function openVisit(code) {
     const u = data.user;
     const list = data.recipes || [];
     const body = `<div class="visit-head">
-        <div class="v-avatar">${esc(u?.avatar || '🍳')}</div>
+        <div class="v-avatar">${avatarInner(u?.avatar)}</div>
         <div class="v-name">${esc(u?.nickname || '饭友')} 的小院</div>
         <div class="v-sub">公开了 ${list.length} 道菜 · 点赞或偷一道回家</div>
       </div>
@@ -2807,6 +3224,7 @@ let VISIT_DATA = null;
    全局事件（事件委托）
    ============================================================ */
 document.addEventListener('click', async (e) => {
+  if (Date.now() - SortCtl.lastEnd < 400) { e.preventDefault(); e.stopPropagation(); return; }
   const t = e.target;
 
   // 关闭弹层
@@ -2838,7 +3256,7 @@ document.addEventListener('click', async (e) => {
   const vd = t.closest('[data-visit-dish]');
   if (vd) {
     const vr = VISIT_DATA?.list.find(x => x.id === vd.dataset.visitDish);
-    if (vr) openDetail(vr.id, { recipe: vr, visit: true, visitName: VISIT_DATA.name, liked: vr.likedByMe });
+    if (vr) openDetail(vr.id, { recipe: vr, visit: true, visitCode: VISIT_DATA.code, visitName: VISIT_DATA.name, liked: vr.likedByMe });
     return;
   }
   // 串门里访问好友行
@@ -2849,6 +3267,22 @@ document.addEventListener('click', async (e) => {
   if (t.closest('[data-act="avatar"]')) { openAvatar(); return; }
   if (t.closest('[data-act="avatar-pick"]')) { $('#avatar-file')?.click(); return; }
   if (t.closest('[data-act="avatar-reset"]')) { Store.setAvatar(''); renderDrawer(); openAvatar(); toast('已恢复默认头像'); return; }
+
+  // 封面裁剪确认 / 取消
+  if (t.closest('[data-act="crop-cancel"]')) {
+    ED = CROP.prev || ED;
+    reopenEditorFromCrop();
+    return;
+  }
+  if (t.closest('[data-act="crop-ok"]')) {
+    if (!CROP.img || !CROP.nw) return toast('图片还在加载，稍等一下');
+    try {
+      ED.coverValue = cropResult();
+      ED.coverType = 'photo';
+    } catch (e) { return toast('裁剪失败，换张图片试试'); }
+    reopenEditorFromCrop();
+    return;
+  }
 
   // 加号
   if (t.closest('[data-act="add"]')) { openEditor(); return; }
@@ -2914,7 +3348,8 @@ document.addEventListener('click', async (e) => {
 
   // 备忘录拼贴（编辑器内）：加 / 删 / 换色
   if (t.closest('[data-act="add-memo"]')) {
-    $('#memos-list').insertAdjacentHTML('beforeend', memoEditHTML({ id: uid(), text: '', color: 'c0' })); return;
+    // 小回形针彩蛋：每次添便签 50% 概率别上
+    $('#memos-list').insertAdjacentHTML('beforeend', memoEditHTML({ id: uid(), text: '', color: 'c0', clip: Math.random() < 0.5 })); return;
   }
   const memoDelEd = t.closest('[data-memo-del]');
   if (memoDelEd && memoDelEd.closest('.memo-edit')) { memoDelEd.closest('.memo-edit').remove(); return; }
@@ -2995,7 +3430,7 @@ document.addEventListener('click', async (e) => {
     const val = ($('#memo-add-input')?.value || '').trim();
     if (!val) return toast('写一条便签再贴上吧');
     r.memos = r.memos || [];
-    const m = { id: uid(), text: val, color: MEMO_COLORS[Math.floor(Math.random() * MEMO_COLORS.length)] };
+    const m = { id: uid(), text: val, color: MEMO_COLORS[Math.floor(Math.random() * MEMO_COLORS.length)], clip: Math.random() < 0.5 };
     r.memos.push(m);
     Store.updateRecipe(rid, { memos: r.memos });
     syncOneRecipe(r);
@@ -3041,6 +3476,40 @@ document.addEventListener('click', async (e) => {
     Store.addShopping((ED.ingredients||[]).map(x=>({name:x.name, amount:x.amount, unit:x.unit || 'g'})));
     toast('已加入购物清单 🛒'); return;
   }
+  // 饭友便签：贴 / 撕
+  if (t.closest('[data-act="fnote-add"]')) {
+    const inp = $('#fnote-input');
+    const val = (inp?.value || '').trim();
+    if (!val) return toast('写一句想说的话再贴吧');
+    const rid = $('#detail-pager')?.dataset.detailId;
+    const owner = VISIT_DATA?.code;
+    if (!rid || !owner || !Store.me) return toast('先开通串门再来贴便签');
+    const color = MEMO_COLORS[Math.floor(Math.random() * MEMO_COLORS.length)];
+    const clip = Math.random() < 0.5;
+    try {
+      const res = await Cloud.addNote(owner, rid, val, color, clip);
+      if (!res || res.error) return toast((res && res.error) || '贴便签失败，稍后再试');
+      const list = $('#fnote-list');
+      if (list) {
+        const empty = $('#fnote-empty'); if (empty) empty.remove();
+        list.insertAdjacentHTML('beforeend', friendNoteHTML({ ...res.note, mine: true }));
+      }
+      if (inp) inp.value = '';
+      toast('便签已贴上 ✓');
+    } catch (e) { toast('网络开小差了，再试一次'); }
+    return;
+  }
+  const nd = t.closest('[data-note-del]');
+  if (nd) {
+    try {
+      const res = await Cloud.delNote(Number(nd.dataset.noteDel));
+      if (res && res.error) return toast(res.error);
+      nd.closest('.fnote')?.remove();
+      toast('便签已撕下');
+    } catch (e) { toast('网络开小差了，再试一次'); }
+    return;
+  }
+
   // 串门点赞 / 偷走
   const vl = t.closest('[data-visit-like]');
   if (vl) {
@@ -3140,11 +3609,25 @@ document.addEventListener('click', async (e) => {
     if (!name) return toast('输入名称');
     Store.addShopping([{ name, amount: '', unit: 'g' }]); openShopping(); return;
   }
-  const stg = t.closest('[data-shop-toggle]');
-  if (stg) { Store.toggleShopping(stg.dataset.shopToggle); openShopping(); return; }
-  const std = t.closest('[data-shop-del]');
-  if (std) { Store.removeShopping(std.dataset.shopDel); openShopping(); return; }
+  const stg = t.closest('[data-shop-toggle], [data-shop-group]');
+  if (stg) {
+    const ids = stg.dataset.shopGroup ? stg.dataset.shopGroup.split(',') : [stg.dataset.shopToggle];
+    ids.forEach(id => Store.toggleShopping(id));
+    openShopping(); return;
+  }
+  const std = t.closest('[data-shop-del], [data-shop-del-group]');
+  if (std) {
+    const ids = std.dataset.shopDelGroup ? std.dataset.shopDelGroup.split(',') : [std.dataset.shopDel];
+    ids.forEach(id => Store.removeShopping(id));
+    openShopping(); return;
+  }
   if (t.closest('[data-act="shop-clear-done"]')) { Store.clearShoppingChecked(); openShopping(); return; }
+  if (t.closest('[data-act="shop-clear"]')) {
+    if (!Store.getShopping().length) return;
+    if (!confirm('确定清空购物清单吗？清空后不可恢复')) return;
+    Store.clearShopping(); openShopping(); toast('清单已清空');
+    return;
+  }
   if (t.closest('[data-act="shop-copy"]')) { copyShoppingText(); return; }
   if (t.closest('[data-act="shop-image"]')) { openShoppingImage(); return; }
   if (t.closest('[data-act="shop-image-save"]')) { saveShoppingImage(); return; }
@@ -3155,8 +3638,8 @@ document.addEventListener('click', async (e) => {
     if (Store.me) Cloud.readNotice(Store.me.code, nt.dataset.notice).then(()=>nt.classList.remove('unread'));
     return;
   }
-  if (t.closest('[data-act="notice-readall"]')) { await Cloud.readAllNotices(Store.me.code); toast('已全部标为已读'); openNotices(); return; }
-  if (t.closest('[data-act="notice-clear"]')) { await Cloud.clearNotices(Store.me.code); openNotices(); return; }
+  if (t.closest('[data-act="notice-readall"]')) { await Cloud.readAllNotices(Store.me.code); UI.noticeUnread = 0; renderDrawer(); toast('已全部标为已读'); openNotices(); return; }
+  if (t.closest('[data-act="notice-clear"]')) { await Cloud.clearNotices(Store.me.code); UI.noticeUnread = 0; renderDrawer(); openNotices(); return; }
 
   // 资料保存
   if (t.closest('[data-act="save-nickname"]')) { saveNickname(); return; }
@@ -3183,6 +3666,7 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('input', (e) => {
   if (e.target.id === 'home-search') { UI.q = e.target.value; refreshHomeWall(); }
   if (e.target.matches('.ing-amt, .ing-name, #f-servings')) refreshKcal();
+  if (e.target.id === 'crop-zoom') { CROP.z = Math.max(1, Math.min(3, (+e.target.value) / 100)); applyCrop(); }
   if (e.target.id === 'f-solid-hex') {
     const hex = normalizeHex(e.target.value);
     if (hex) applySolidColor(hex, false);
@@ -3227,18 +3711,126 @@ document.addEventListener('pointerdown', (e) => {
   document.addEventListener('pointerup', up);
 });
 
+/* ---------- 封面上传：自由裁剪显示范围 ---------- */
+const CROP = { prev: null, scrollY: 0, img: null, nw: 0, nh: 0, base: 1, z: 1, x: 0, y: 0, stageW: 0, stageH: 0, pointers: new Map(), pinch: 0 };
+function openCoverCrop(dataUrl) {
+  syncEDFromForm();
+  CROP.prev = JSON.parse(JSON.stringify(ED));
+  CROP.scrollY = $('.sheet-body', sheetRoot)?.scrollTop || 0;
+  CROP.z = 1; CROP.x = 0; CROP.y = 0; CROP.img = null; CROP.pointers = new Map(); CROP.pinch = 0;
+  ED.coverType = 'photo';
+  openSheet('裁剪封面', `
+    <div class="crop-stage" id="crop-stage"><img id="crop-img" alt="封面裁剪预览" draggable="false"><i class="crop-lines"></i></div>
+    <div class="crop-tools"><span style="font-size:11px;color:var(--muted);letter-spacing:.06em;flex:none">缩放</span><input type="range" id="crop-zoom" min="100" max="300" step="1" value="100" aria-label="缩放比例"><span class="crop-zv" id="crop-zoom-val">1.0×</span></div>
+    <p class="crop-hint">拖动照片选择显示范围 · 双指或滑杆缩放</p>
+    <div class="field-row mt16"><button class="btn btn-ghost" data-act="crop-cancel">取消</button><button class="btn btn-main" data-act="crop-ok">用这张</button></div>
+  `);
+  initCoverCrop(dataUrl);
+}
+function initCoverCrop(dataUrl) {
+  const img = $('#crop-img'), stage = $('#crop-stage');
+  if (!img || !stage) return;
+  CROP.img = img;
+  img.onload = () => {
+    const r = stage.getBoundingClientRect();
+    CROP.stageW = r.width || 300; CROP.stageH = r.height || 225;
+    CROP.nw = img.naturalWidth || 1; CROP.nh = img.naturalHeight || 1;
+    CROP.base = Math.max(CROP.stageW / CROP.nw, CROP.stageH / CROP.nh);
+    img.style.width = (CROP.nw * CROP.base) + 'px';
+    img.style.height = (CROP.nh * CROP.base) + 'px';
+    CROP.z = 1; CROP.x = 0; CROP.y = 0;
+    applyCrop();
+  };
+  img.onerror = () => toast('图片读取失败，换一张试试');
+  img.src = dataUrl;
+}
+function applyCrop() {
+  const img = CROP.img;
+  if (!img || !CROP.nw) return;
+  const w = CROP.nw * CROP.base * CROP.z, h = CROP.nh * CROP.base * CROP.z;
+  const maxX = Math.max(0, (w - CROP.stageW) / 2), maxY = Math.max(0, (h - CROP.stageH) / 2);
+  CROP.x = Math.max(-maxX, Math.min(maxX, CROP.x));
+  CROP.y = Math.max(-maxY, Math.min(maxY, CROP.y));
+  img.style.transform = `translate(calc(-50% + ${CROP.x}px), calc(-50% + ${CROP.y}px)) scale(${CROP.z})`;
+  const zv = $('#crop-zoom-val'); if (zv) zv.textContent = CROP.z.toFixed(1) + '×';
+  const zr = $('#crop-zoom'); if (zr) zr.value = String(Math.round(CROP.z * 100));
+}
+function cropResult() {
+  const img = CROP.img;
+  const make = (S, q) => {
+    const c = document.createElement('canvas');
+    c.width = S; c.height = Math.round(S * 3 / 4);
+    const g = c.getContext('2d');
+    const w = CROP.nw * CROP.base * CROP.z, h = CROP.nh * CROP.base * CROP.z;
+    const k = S / CROP.stageW;
+    const imgLeft = (CROP.stageW - w) / 2 + CROP.x, imgTop = (CROP.stageH - h) / 2 + CROP.y;
+    g.drawImage(img, imgLeft * k, imgTop * k, w * k, h * k);
+    return c.toDataURL('image/jpeg', q);
+  };
+  let url = make(720, 0.82);
+  if (url.length > 160000) url = make(600, 0.75);
+  if (url.length > 120000) url = make(480, 0.7);
+  return url;
+}
+function reopenEditorFromCrop() {
+  const sy = CROP.scrollY || 0;
+  openSheet(ED.id ? '编辑菜品' : '记一道新菜', editorHTML(ED));
+  bindIngSort();
+  requestAnimationFrame(() => { const b = $('.sheet-body', sheetRoot); if (b) b.scrollTop = sy; });
+}
+
+/* 裁剪手势：拖动 / 双指缩放 / 滚轮缩放 */
+document.addEventListener('pointerdown', (e) => {
+  const stage = e.target.closest && e.target.closest('#crop-stage');
+  if (!stage) return;
+  e.preventDefault();
+  CROP.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+  if (CROP.pointers.size === 2) {
+    const p = [...CROP.pointers.values()];
+    CROP.pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+  }
+});
+document.addEventListener('pointermove', (e) => {
+  if (!CROP.pointers.has(e.pointerId)) return;
+  const prev = CROP.pointers.get(e.pointerId);
+  const cur = { x: e.clientX, y: e.clientY };
+  CROP.pointers.set(e.pointerId, cur);
+  if (CROP.pointers.size === 1) {
+    CROP.x += cur.x - prev.x; CROP.y += cur.y - prev.y;
+    applyCrop();
+  } else if (CROP.pointers.size === 2) {
+    const p = [...CROP.pointers.values()];
+    const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    if (CROP.pinch > 0 && d > 0) { CROP.z = Math.max(1, Math.min(3, CROP.z * d / CROP.pinch)); applyCrop(); }
+    CROP.pinch = d;
+  }
+});
+const endCropPointer = (e) => {
+  if (!CROP.pointers.has(e.pointerId)) return;
+  CROP.pointers.delete(e.pointerId);
+  if (CROP.pointers.size < 2) CROP.pinch = 0;
+};
+document.addEventListener('pointerup', endCropPointer);
+document.addEventListener('pointercancel', endCropPointer);
+document.addEventListener('wheel', (e) => {
+  if (!e.target.closest || !e.target.closest('#crop-stage') || !CROP.img) return;
+  e.preventDefault();
+  CROP.z = Math.max(1, Math.min(3, CROP.z + (e.deltaY < 0 ? 0.08 : -0.08)));
+  applyCrop();
+}, { passive: false });
+
 /* 照片上传 */
 document.addEventListener('change', (e) => {
   if (e.target.id === 'f-photo-file') {
     const file = e.target.files[0];
+    e.target.value = '';
     if (!file) return;
+    if (!file.type.startsWith('image/')) return toast('请选择图片文件');
+    if (file.size > 15 * 1024 * 1024) return toast('图片太大，请选 15MB 以内');
     const reader = new FileReader();
-    reader.onload = ev => {
-      ED.coverType = 'photo'; ED.coverValue = ev.target.result;
-      const pv = $('#photo-preview');
-      if (pv) { pv.style.backgroundImage = `url('${ED.coverValue}')`; pv.innerHTML = '<span class="pp-change">点击更换照片</span>'; }
-      updateCoverPreview();
-    };
+    reader.onload = ev => openCoverCrop(ev.target.result);
+    reader.onerror = () => toast('图片读取失败');
     reader.readAsDataURL(file);
   }
   if (e.target.id === 'import-file') {
@@ -3310,24 +3902,60 @@ function doExport() {
 }
 
 /* ---------- 购物清单导出：固定格式文字 / 方眼纸图片 ---------- */
+function fmtAmount(n) {
+  return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
+}
 function shoppingAmt(s) {
   const unit = s.unit || 'g';
   if (unit === '适量') return '适量';
   return s.amount !== '' && s.amount != null ? `${s.amount} ${unit}` : '';
 }
+/* 同名食材合并：多单位时 → 有 g/ml 只按规范单位求和显示「至少 X g/ml」；没有规范单位 → 适量 */
+function shoppingGroups(items) {
+  const map = new Map();
+  items.forEach(it => {
+    const key = String(it.name || '').trim();
+    if (!key) return;
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(it);
+  });
+  return [...map.entries()].map(([name, list]) => {
+    const ids = list.map(x => x.id);
+    const units = new Set(list.map(x => x.unit || 'g'));
+    const checked = list.every(x => x.checked);
+    let label = '';
+    if (units.size <= 1) {
+      label = shoppingAmt(list[0]) || '';
+    } else {
+      const canon = { g: 0, ml: 0 };
+      list.forEach(x => {
+        const u = x.unit || 'g';
+        if (u === 'g' || u === 'ml') {
+          const a = parseFloat(x.amount);
+          if (a > 0) canon[u] += a;
+        }
+      });
+      const parts = [];
+      if (canon.g > 0) parts.push(fmtAmount(canon.g) + ' g');
+      if (canon.ml > 0) parts.push(fmtAmount(canon.ml) + ' ml');
+      label = parts.length ? '至少 ' + parts.join(' + ') : '适量';
+    }
+    return { name, label, ids, checked };
+  });
+}
 function shoppingText() {
   const items = Store.getShopping();
-  const undone = items.filter(s => !s.checked);
-  const done = items.filter(s => s.checked);
+  const undone = shoppingGroups(items.filter(s => !s.checked));
+  const done = shoppingGroups(items.filter(s => s.checked));
   const d = new Date(), m = d.getMonth();
   const date = `${d.getFullYear()}.${String(m + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
-  const line = s => `□ ${s.name}${shoppingAmt(s) ? '　' + shoppingAmt(s) : ''}`;
+  const line = g => `□ ${g.name}${g.label ? '　' + g.label : ''}`;
   return [
     '買い物メモ',
     `旬味 · ${date} ${WAFU_MONTH[m]} · ${solarTerm(d)}`,
     '',
     ...(undone.length ? undone.map(line) : ['（要买的东西都齐了）']),
-    ...(done.length ? ['', '────────', '已买到', ...done.map(s => '✓ ' + s.name + (shoppingAmt(s) ? '　' + shoppingAmt(s) : ''))] : []),
+    ...(done.length ? ['', '────────', '已买到', ...done.map(g => '✓ ' + g.name + (g.label ? '　' + g.label : ''))] : []),
     '',
     '買ってきたら、また一緒に'
   ].join('\n');
@@ -3350,7 +3978,7 @@ async function copyShoppingText() {
 function shoppingImageData() {
   const items = Store.getShopping();
   if (!items.length) { toast('清单还是空的'); return ''; }
-  const undone = items.filter(s => !s.checked), done = items.filter(s => s.checked);
+  const undone = shoppingGroups(items.filter(s => !s.checked)), done = shoppingGroups(items.filter(s => s.checked));
   const d = new Date(), m = d.getMonth();
   const date = `${d.getFullYear()}.${String(m + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
   const cs = getComputedStyle(document.body);
@@ -3386,7 +4014,7 @@ function shoppingImageData() {
     g.fillStyle = off ? muted : ink;
     g.font = '14px "PingFang SC","Microsoft YaHei",sans-serif';
     g.fillText(s.name, pad + 26, y);
-    const amt = shoppingAmt(s);
+    const amt = s.label || '';
     if (amt) {
       g.font = '12px "PingFang SC","Microsoft YaHei",sans-serif';
       g.fillStyle = muted;
@@ -3442,8 +4070,6 @@ async function render() {
       if (un !== UI.noticeUnread) {
         UI.noticeUnread = un;
         renderDrawer();
-        const mb = $('.menu-btn');
-        if (mb) { const dot = $('.dot', mb); if (un > 0 && !dot) mb.insertAdjacentHTML('beforeend', '<span class="dot"></span>'); else if (un === 0 && dot) dot.remove(); }
       }
     }).catch(() => {});
   }
