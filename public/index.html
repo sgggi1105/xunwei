@@ -1364,11 +1364,20 @@ body.is-sorting .sort-ghost * { pointer-events: none; }
 .gt-lead .num { font-family: var(--serif); font-size: 19px; color: var(--shu); line-height: 1; padding: 0 3px; margin: 0 1px; background: linear-gradient(transparent 64%, var(--soft) 64%, var(--soft) 92%, transparent 92%); }
 .gt-timeline { position: relative; padding: 2px 0 0; }
 .gt-timeline::before { content: ''; position: absolute; left: 60px; top: 9px; bottom: 34px; width: 1.5px; border-radius: 2px; background: linear-gradient(180deg, rgba(163, 78, 54, .55), var(--line-2) 22%, var(--line-2) 78%, transparent); }
-.gt-item { display: grid; grid-template-columns: 44px 20px minmax(0, 1fr); column-gap: 7px; align-items: center; margin-bottom: 14px; position: relative; }
-.gt-date { text-align: right; line-height: 1; }
+.gt-year { display: flex; align-items: center; gap: 9px; margin: 20px 0 10px; position: relative; z-index: 2; }
+.gt-year:first-child { margin-top: 4px; }
+.gt-year-tag { display: inline-flex; align-items: baseline; gap: 4px; flex: none; padding: 3px 11px 5px 10px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--shu); border-radius: 4px; box-shadow: var(--shadow-1); transform: rotate(-.6deg); }
+.gt-year-num { font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: .04em; color: var(--shu); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.gt-year-unit { font-family: var(--serif); font-size: 10px; color: var(--shu); opacity: .85; line-height: 1; }
+.gt-year-en { font-size: 7px; letter-spacing: .2em; color: var(--muted); margin-left: 2px; line-height: 1; }
+.gt-year-line { flex: 1; height: 1px; background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px); opacity: .8; }
+.gt-year-count { font-size: 9px; color: var(--muted); letter-spacing: .06em; white-space: nowrap; flex: none; }
+.gt-day { display: grid; grid-template-columns: 44px 20px minmax(0, 1fr); column-gap: 7px; align-items: start; margin-bottom: 14px; position: relative; }
+.gt-date { text-align: right; line-height: 1; padding-top: 16px; }
 .gt-date b { display: block; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.gt-date span { display: block; font-size: 7px; color: var(--muted); letter-spacing: .08em; margin-top: 3px; font-variant-numeric: tabular-nums; }
-.gt-axis { display: flex; justify-content: center; position: relative; z-index: 1; }
+.gt-date span { display: block; font-size: 7px; color: var(--muted); letter-spacing: .08em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.gt-axis { display: flex; justify-content: center; position: relative; z-index: 1; padding-top: 14px; }
+.gt-cards { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .gt-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--card); border: 2px solid var(--sc); display: flex; align-items: center; justify-content: center; font-size: 8px; line-height: 1; box-shadow: 0 0 0 3px var(--paper); }
 .gt-dot.first { background: var(--shu); border-color: var(--shu); color: #FFF7F0; font-family: var(--serif); font-size: 9px; font-weight: 600; }
 .gt-card { display: flex; align-items: center; gap: 9px; background: var(--card); border: 1px solid var(--line); border-left: 2.5px solid var(--sc); border-radius: 5px; padding: 8px 10px 8px 8px; box-shadow: var(--shadow-2); transform: rotate(var(--rot, 0deg)); cursor: pointer; min-width: 0; }
@@ -2651,24 +2660,52 @@ function guideTimeHTML() {
     return `<div class="empty"><div class="e-emoji">⏳</div><div class="e-title">时间轴还是空的</div><div class="e-sub">记下第一道菜，<br>这里就有了起点。</div></div>`;
   }
   const rots = [-0.4, 0.35, -0.35, 0.3, -0.3, 0.4];
-  const items = rows.map(({ r, key }, i) => {
-    const m = GUIDE_SEASON_META[r.season] || { sc: '#A8A79B' };
-    const season = SEASONS.find(s => s.key === r.season);
-    const meta = [season ? season.key : '未标时令', r.category || ''].filter(Boolean).join(' · ');
-    const extra = i === 0 ? ' · 第一道记下的料理' : '';
-    const parts = key.split('-');
-    return `<div class="gt-item">
-      <div class="gt-date"><b>${parts[1]}.${parts[2]}</b><span>${parts[0]}</span></div>
-      <div class="gt-axis"><span class="gt-dot ${i === 0 ? 'first' : ''}" ${i === 0 ? '' : `style="--sc:${m.sc}"`}>${i === 0 ? '初' : ''}</span></div>
-      <div class="gt-card" data-dish="${esc(r.id)}" style="--sc:${m.sc};--rot:${rots[i % rots.length]}deg">
-        <div class="gt-ico ${r.coverType || 'emoji'}" style="${coverStyle(r)}">${coverInnerHTML(r, '')}</div>
-        <div class="gt-main">
-          <div class="gt-name">${esc(r.name || '未命名料理')}</div>
-          <div class="gt-meta"><i></i>${esc(meta + extra)}</div>
-        </div>
-      </div>
-    </div>`;
+  // 按「年份 → 日期」分组：同一天多道菜共用一条时间轴节点，卡片在右侧紧凑堆叠
+  const years = [];
+  rows.forEach(item => {
+    const y = item.key.slice(0, 4);
+    let yg = years[years.length - 1];
+    if (!yg || yg.year !== y) { yg = { year: y, count: 0, days: [] }; years.push(yg); }
+    let dg = yg.days[yg.days.length - 1];
+    if (!dg || dg.key !== item.key) { dg = { key: item.key, items: [] }; yg.days.push(dg); }
+    dg.items.push(item.r);
+    yg.count++;
+  });
+  let cardIdx = 0, firstCard = true;
+  const yearsHTML = years.map(yg => {
+    const daysHTML = yg.days.map(dg => {
+      const parts = dg.key.split('-');
+      const m = GUIDE_SEASON_META[dg.items[0].season] || { sc: '#A8A79B' };
+      const isFirst = firstCard;
+      const cards = dg.items.map(r => {
+        const rm = GUIDE_SEASON_META[r.season] || { sc: '#A8A79B' };
+        const season = SEASONS.find(s => s.key === r.season);
+        const meta = [season ? season.key : '未标时令', r.category || ''].filter(Boolean).join(' · ');
+        const extra = firstCard ? ' · 第一道记下的料理' : '';
+        const rot = rots[cardIdx % rots.length];
+        cardIdx++; firstCard = false;
+        return `<div class="gt-card" data-dish="${esc(r.id)}" style="--sc:${rm.sc};--rot:${rot}deg">
+          <div class="gt-ico ${r.coverType || 'emoji'}" style="${coverStyle(r)}">${coverInnerHTML(r, '')}</div>
+          <div class="gt-main">
+            <div class="gt-name">${esc(r.name || '未命名料理')}</div>
+            <div class="gt-meta"><i></i>${esc(meta + extra)}</div>
+          </div>
+        </div>`;
+      }).join('');
+      const count = dg.items.length > 1 ? `<span>${dg.items.length} 道</span>` : '';
+      return `<div class="gt-day">
+        <div class="gt-date"><b>${parts[1]}.${parts[2]}</b>${count}</div>
+        <div class="gt-axis"><span class="gt-dot ${isFirst ? 'first' : ''}" ${isFirst ? '' : `style="--sc:${m.sc}"`}>${isFirst ? '初' : ''}</span></div>
+        <div class="gt-cards">${cards}</div>
+      </div>`;
+    }).join('');
+    return `<div class="gt-year">
+      <span class="gt-year-tag"><span class="gt-year-num">${yg.year}</span><span class="gt-year-unit">年</span><span class="gt-year-en">YEAR</span></span>
+      <i class="gt-year-line"></i>
+      <span class="gt-year-count">共 ${yg.count} 道</span>
+    </div>${daysHTML}`;
   }).join('');
+  const items = yearsHTML;
   return `<div class="gt-lead"><span class="gt-k">TIME LINE · はじまりから</span><p>从第一道菜开始，<b>${esc(name)}</b>把<span class="num">${rows.length}</span>道料理留在了时间里——</p></div>
     <div class="gt-timeline">${items}
       <div class="gt-end"><div class="gt-end-t"><em>STILL CONTINUING</em>時間は、まだ続いていく——<br>下一道料理，还在等你落笔。</div><span class="stamp">続</span></div>
