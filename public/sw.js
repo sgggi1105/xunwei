@@ -1,5 +1,5 @@
 /* 旬味 · 离线缓存（仅静态资源；/api 串门数据永不被缓存） */
-const CACHE = 'xunwei-full-v2';
+const CACHE = 'xunwei-full-v3';
 const ASSETS = [
   './',
   './index.html',

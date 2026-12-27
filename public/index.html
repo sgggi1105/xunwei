@@ -1197,7 +1197,7 @@ input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     radial-gradient(120% 70% at 16% 0%, rgba(255, 255, 255, .55), transparent 58%),
     repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 26px),
     repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 26px);
-  box-shadow: 0 14px 18px -18px rgba(60, 48, 32, .45);
+  box-shadow: none;
 }
 .home-top .chips { padding-bottom: 10px; }
 .home-top .topbar { padding-top: calc(env(safe-area-inset-top) + 12px); }
@@ -1276,6 +1276,154 @@ body.is-sorting .sort-ghost * { pointer-events: none; }
   .wall.wall-rows { gap: 15px; }
   .wall-rows .wall-row { gap: 13px; }
 }
+
+/* ============================================================
+   24. v12 · 料理图鉴 / 帮助 / 菜谱图片
+   ============================================================ */
+/* ---------- 图鉴 ---------- */
+.guide-page { padding-bottom: 30px; }
+.guide-head { position: relative; padding: 12px 0 0; }
+.guide-head h1 { font-family: var(--serif); font-size: 28px; font-weight: 600; letter-spacing: .1em; line-height: 1.25; color: var(--ink); display: inline-block; margin: 0; }
+.guide-head .g-vert { display: inline-block; writing-mode: vertical-rl; font-family: var(--serif); font-size: 9px; color: var(--muted); letter-spacing: .22em; margin-left: 9px; opacity: .85; vertical-align: bottom; padding-bottom: 2px; line-height: 1; }
+.guide-head .g-seal { position: absolute; right: 2px; bottom: 42px; font-family: var(--serif); font-size: 9px; color: var(--shu); border: 1px solid rgba(163, 78, 54, .55); border-radius: 3px; padding: 3px 4px; letter-spacing: .06em; transform: rotate(-3deg); opacity: .9; }
+.guide-head p { font-size: 11.5px; color: var(--muted); letter-spacing: .1em; margin: 6px 0 0; }
+.guide-tabs { display: flex; gap: 4px; margin: 14px 0 0; padding: 4px; background: rgba(255, 255, 255, .5); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 2px rgba(50, 80, 100, .04); }
+.guide-tab { flex: 1; height: 46px; border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: var(--muted); font-family: var(--sans); }
+.guide-tab b { font-family: var(--serif); font-size: 13.5px; font-weight: 600; letter-spacing: .16em; padding-left: .16em; line-height: 1.25; }
+.guide-tab em { font-style: normal; font-size: 7.5px; letter-spacing: .2em; opacity: .7; line-height: 1; }
+.guide-tab.on { background: var(--ink); color: var(--paper); box-shadow: 0 4px 10px -4px rgba(47, 70, 85, .55); }
+.guide-tab.on em { opacity: .72; }
+
+.guide-summary { margin: 18px 2px 0; font-size: 12px; line-height: 1.7; letter-spacing: .03em; display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px; color: var(--ink); }
+.guide-summary .name { font-family: var(--serif); font-size: 14px; font-weight: 600; letter-spacing: .05em; }
+.guide-summary .num { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--shu); line-height: 1; padding: 0 3px; margin: 0 2px; background: linear-gradient(transparent 64%, var(--soft) 64%, var(--soft) 92%, transparent 92%); }
+.guide-rule { height: 1px; background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px); margin: 12px 2px 0; opacity: .8; }
+.guide-sort { display: flex; align-items: center; gap: 8px; margin: 12px 0 15px; }
+.guide-sort .lab { font-size: 9.5px; color: var(--muted); letter-spacing: .18em; }
+.guide-seg { display: flex; background: rgba(255, 255, 255, .45); border: 1px solid var(--line); border-radius: 99px; padding: 2px; }
+.guide-seg button { font-size: 10.5px; padding: 4px 10px; border-radius: 99px; color: var(--muted); letter-spacing: .03em; line-height: 1.4; }
+.guide-seg button.on { background: var(--soft); color: var(--ink); font-weight: 600; }
+.guide-order { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--ink); border: 1px solid var(--line-2); background: rgba(255, 255, 255, .45); border-radius: 99px; padding: 5px 11px; line-height: 1.4; }
+.guide-order .arr { color: var(--shu); font-size: 11px; font-weight: 700; }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 13px; padding-bottom: 26px; }
+.gcard { position: relative; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow-2); cursor: pointer; transform: rotate(var(--rot, 0deg)); transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
+.gcard:active { transform: scale(.975); }
+@media (hover: hover) { .gcard:hover { transform: rotate(0deg) translateY(-3px); box-shadow: var(--shadow-3); } }
+.g-tape { position: absolute; top: -7px; left: 50%; width: 48px; height: 12px; transform: translateX(-50%) rotate(var(--tr, -2deg)); z-index: 2; clip-path: polygon(0 8%, 4% 0, 96% 4%, 100% 16%, 98% 88%, 100% 100%, 4% 96%, 0 82%); opacity: .9; }
+.g-tape::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .38) 0 3px, transparent 3px 7px); }
+.g-cover { height: 92px; border-radius: 5px 5px 0 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--line); background-color: var(--paper); background-image: repeating-linear-gradient(0deg, transparent 0 11px, var(--grid) 11px 12px), repeating-linear-gradient(90deg, transparent 0 11px, var(--grid) 11px 12px); }
+.g-cover.photo, .g-cover.solid { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.g-cover::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 24% 18%, rgba(255, 255, 255, .5), transparent 56%); pointer-events: none; }
+.g-cover .emoji-big { font-size: 38px; }
+.g-cover .g-season { position: absolute; left: 6px; top: 6px; z-index: 1; font-size: 8px; color: var(--ink); background: rgba(255, 255, 255, .82); border: 1px solid rgba(255, 255, 255, .9); border-radius: 99px; padding: 1px 6px; letter-spacing: .05em; line-height: 1.55; display: flex; align-items: center; gap: 2px; }
+.g-info { padding: 8px 10px 9px; }
+.g-name { font-family: var(--serif); font-size: 14.5px; font-weight: 600; letter-spacing: .02em; line-height: 1.4; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 8.5px; color: var(--muted); letter-spacing: .02em; line-height: 1.4; }
+.g-meta .d { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.g-stars { color: var(--gold); letter-spacing: .5px; flex: none; }
+.gcard:nth-child(4n+1) { --rot: -.55deg; --tr: -2.5deg; }
+.gcard:nth-child(4n+2) { --rot: .6deg; --tr: 2deg; }
+.gcard:nth-child(4n+3) { --rot: .45deg; --tr: 1.5deg; }
+.gcard:nth-child(4n+4) { --rot: -.6deg; --tr: -1.5deg; }
+
+/* 季節 */
+.guide-seasons { padding-top: 14px; padding-bottom: 10px; }
+.g-season { position: relative; padding: 9px 11px 10px; margin-bottom: 9px; border-radius: 8px; overflow: hidden; background: rgba(255, 255, 255, .46); border: 1px solid var(--line); border-left: 3px solid var(--sc); }
+.g-season .s-wm { position: absolute; right: 7px; top: 14px; font-family: var(--serif); font-weight: 700; font-size: 76px; line-height: 1; color: var(--sc); opacity: .085; pointer-events: none; letter-spacing: -.05em; }
+.g-season .s-wm.two { font-size: 43px; top: 20px; letter-spacing: -.08em; }
+.g-season .s-head { display: flex; align-items: center; gap: 7px; position: relative; z-index: 1; }
+.g-season .s-emoji { font-size: 14px; line-height: 1; }
+.g-season .s-name { font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: .1em; color: var(--sc-deep); line-height: 1.3; }
+.g-season .s-en { font-style: normal; font-size: 7px; letter-spacing: .2em; color: var(--muted); opacity: .78; padding-top: 3px; }
+.g-season .s-count { margin-left: auto; font-size: 9px; background: var(--sc-soft); color: var(--sc-deep); padding: 2px 8px; border-radius: 99px; letter-spacing: .06em; line-height: 1.5; white-space: nowrap; }
+.g-season .s-line { font-size: 10.5px; color: var(--muted); margin: 2px 0 7px; letter-spacing: .03em; line-height: 1.5; position: relative; z-index: 1; }
+.g-strip { display: flex; gap: 8px; position: relative; z-index: 1; overflow-x: auto; padding-top: 4px; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.g-strip::-webkit-scrollbar { display: none; }
+.g-mini { flex: 0 0 96px; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 5px 5px 6px; position: relative; transform: rotate(var(--rot, -.5deg)); box-shadow: 0 1px 2px rgba(50, 80, 100, .06), 0 8px 12px -12px rgba(50, 80, 100, .35); cursor: pointer; }
+.g-mini:active { transform: scale(.96); }
+.g-mini .m-cover { height: 40px; border-radius: 3px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 4px; background-color: var(--paper); background-image: repeating-linear-gradient(0deg, transparent 0 9px, var(--grid) 9px 10px), repeating-linear-gradient(90deg, transparent 0 9px, var(--grid) 9px 10px); }
+.g-mini .m-cover.photo, .g-mini .m-cover.solid { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.g-mini .m-cover::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 24% 18%, rgba(255, 255, 255, .55), transparent 60%); pointer-events: none; }
+.g-mini .m-cover .emoji-big { font-size: 21px; }
+.g-mini .m-name { font-family: var(--serif); font-size: 11px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+.g-mini .m-date { font-size: 7.5px; color: var(--muted); letter-spacing: .02em; line-height: 1.5; margin-top: 1px; }
+.g-mini .m-tape { position: absolute; top: -4px; left: 50%; width: 28px; height: 8px; transform: translateX(-50%) rotate(-3deg); clip-path: polygon(0 10%, 5% 0, 95% 5%, 100% 18%, 97% 86%, 100% 100%, 4% 94%, 0 80%); opacity: .85; background: var(--st); }
+.g-season.empty { padding: 9px 12px 10px; background: transparent; border-style: dashed; border-color: var(--line-2); border-left: 3px solid var(--sc); }
+.g-season.empty .s-wm { display: none; }
+.g-season.empty .s-head { gap: 6px; }
+.g-season.empty .s-name { font-size: 14px; opacity: .85; }
+.g-season.empty .s-en { display: none; }
+.g-season.empty .s-line { margin: 2px 0 0; font-size: 9.5px; opacity: .78; font-family: var(--serif); letter-spacing: .06em; }
+
+/* 時間 */
+.guide-time { padding-top: 14px; padding-bottom: 8px; }
+.gt-lead { padding: 0 2px; margin: 0 0 14px; }
+.gt-k { display: block; font-size: 8px; letter-spacing: .22em; color: var(--muted); margin-bottom: 3px; }
+.gt-lead p { font-size: 11.5px; line-height: 1.65; color: var(--ink); letter-spacing: .02em; margin: 0; }
+.gt-lead b { font-family: var(--serif); font-weight: 600; }
+.gt-lead .num { font-family: var(--serif); font-size: 19px; color: var(--shu); line-height: 1; padding: 0 3px; margin: 0 1px; background: linear-gradient(transparent 64%, var(--soft) 64%, var(--soft) 92%, transparent 92%); }
+.gt-timeline { position: relative; padding: 2px 0 0; }
+.gt-timeline::before { content: ''; position: absolute; left: 60px; top: 9px; bottom: 34px; width: 1.5px; border-radius: 2px; background: linear-gradient(180deg, rgba(163, 78, 54, .55), var(--line-2) 22%, var(--line-2) 78%, transparent); }
+.gt-item { display: grid; grid-template-columns: 44px 20px minmax(0, 1fr); column-gap: 7px; align-items: center; margin-bottom: 14px; position: relative; }
+.gt-date { text-align: right; line-height: 1; }
+.gt-date b { display: block; font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.gt-date span { display: block; font-size: 7px; color: var(--muted); letter-spacing: .08em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.gt-axis { display: flex; justify-content: center; position: relative; z-index: 1; }
+.gt-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--card); border: 2px solid var(--sc); display: flex; align-items: center; justify-content: center; font-size: 8px; line-height: 1; box-shadow: 0 0 0 3px var(--paper); }
+.gt-dot.first { background: var(--shu); border-color: var(--shu); color: #FFF7F0; font-family: var(--serif); font-size: 9px; font-weight: 600; }
+.gt-card { display: flex; align-items: center; gap: 9px; background: var(--card); border: 1px solid var(--line); border-left: 2.5px solid var(--sc); border-radius: 5px; padding: 8px 10px 8px 8px; box-shadow: var(--shadow-2); transform: rotate(var(--rot, 0deg)); cursor: pointer; min-width: 0; }
+.gt-card:active { transform: scale(.98); }
+.gt-ico { flex: none; width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 17px; background-color: var(--paper); background-image: repeating-linear-gradient(0deg, transparent 0 8px, var(--grid) 8px 9px), repeating-linear-gradient(90deg, transparent 0 8px, var(--grid) 8px 9px); position: relative; overflow: hidden; }
+.gt-ico.photo, .gt-ico.solid { background-size: cover; background-position: center; background-repeat: no-repeat; }
+.gt-ico::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 25% 20%, rgba(255, 255, 255, .55), transparent 60%); pointer-events: none; }
+.gt-ico .emoji-big { font-size: 17px; position: relative; z-index: 1; }
+.gt-main { min-width: 0; flex: 1; }
+.gt-name { font-family: var(--serif); font-size: 12.5px; font-weight: 600; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+.gt-meta { font-size: 8px; color: var(--muted); letter-spacing: .05em; margin-top: 1px; line-height: 1.5; display: flex; align-items: center; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gt-meta i { width: 4px; height: 4px; border-radius: 50%; background: var(--sc); display: inline-block; flex: none; }
+.gt-end { display: flex; align-items: center; gap: 9px; padding: 16px 2px 0 0; color: var(--muted); }
+.gt-end::before { content: ''; flex: none; width: 20px; margin-left: 44px; height: 1px; background: linear-gradient(90deg, var(--line-2), transparent); }
+.gt-end-t { font-family: var(--serif); font-size: 9.5px; letter-spacing: .1em; line-height: 1.6; }
+.gt-end-t em { font-style: normal; display: block; font-family: var(--serif); font-size: 8px; letter-spacing: .2em; opacity: .7; margin-bottom: 2px; }
+.gt-end .stamp { margin-left: auto; flex: none; width: 24px; height: 24px; font-size: 13px; border-width: 1.4px; box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 2.3px var(--shu); }
+.gt-foot { margin-top: 30px; display: flex; align-items: center; gap: 12px; justify-content: center; font-family: var(--serif); font-size: 8.5px; letter-spacing: .24em; color: var(--muted); opacity: .72; }
+.gt-foot::before, .gt-foot::after { content: ''; width: 34px; height: 1px; background: var(--line-2); }
+
+/* ---------- 帮助 ---------- */
+.help-page { padding-bottom: 30px; }
+.help-hero { position: relative; margin: 16px 0 0; padding: 2px 0 0; }
+.help-k { font-size: 8px; letter-spacing: .24em; color: var(--muted); display: block; margin-bottom: 9px; }
+.help-hero h2 { font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.52; letter-spacing: .04em; color: var(--ink); max-width: 250px; margin: 0; }
+.help-q { position: absolute; right: 6px; top: 6px; font-family: var(--serif); font-size: 62px; line-height: 1; color: rgba(163, 78, 54, .78); transform: rotate(9deg); }
+.help-tips-head { display: flex; align-items: center; gap: 8px; margin: 19px 2px 12px; }
+.help-tips-head .th-line { width: 22px; height: 1px; background: var(--shu); opacity: .55; }
+.help-tips-head .tx { font-family: var(--serif); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; }
+.help-tips-head .th-arrow { font-size: 12px; color: var(--shu); opacity: .8; transform: translateY(2px); }
+.help-tip-list { display: flex; flex-direction: column; gap: 11px; }
+.help-tip { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px 12px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 5px; transform: rotate(var(--tilt, 0deg)); box-shadow: var(--shadow-2); }
+.help-tip::before { content: ''; position: absolute; top: -5px; left: 22px; width: 34px; height: 9px; background: var(--tc, var(--tape)); opacity: .42; transform: rotate(-3deg); clip-path: polygon(0 10%, 5% 0, 95% 5%, 100% 18%, 97% 86%, 100% 100%, 4% 94%, 0 80%); }
+.help-tip .t-ico { flex: none; width: 27px; height: 27px; border-radius: 50%; background: var(--tsoft, var(--soft)); display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; margin-top: 1px; border: 1px solid rgba(255, 255, 255, .7); }
+.help-tip p { font-size: 12px; line-height: 1.72; color: var(--ink); letter-spacing: .025em; flex: 1; padding-top: 2px; margin: 0; }
+.help-tip p b { color: var(--shu); font-weight: 600; letter-spacing: .01em; }
+.help-tip p a.mail { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1.5px solid rgba(163, 78, 54, .45); padding-bottom: 1px; letter-spacing: .02em; }
+.help-kao { margin: 22px 0 0; text-align: center; font-family: "Yu Gothic", "MS Gothic", var(--serif); font-size: 13px; letter-spacing: .08em; color: var(--ink); }
+.help-foot { margin-top: 22px; display: flex; align-items: center; gap: 8px; justify-content: center; font-family: var(--serif); font-size: 9px; color: var(--muted); letter-spacing: .14em; }
+.help-foot .stamp { width: 24px; height: 24px; font-size: 13px; border-width: 1.4px; box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 2.3px var(--shu); transform: rotate(-4deg); }
+
+/* ---------- 详情页：生成图片 ---------- */
+.detail-actions { margin-top: 18px; }
+.detail-actions .like-bar { margin-top: 0; margin-bottom: 8px; }
+.gen-img-btn { width: 100%; font-weight: 500; }
+.gen-img-btn svg { display: block; flex: none; }
+.recipe-shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow-2); background: var(--paper); }
+.recipe-img-note { text-align: center; font-size: 11px; color: var(--muted); letter-spacing: .04em; margin: 10px 0 0; }
+
+@media (max-width: 380px) {
+  .guide-head h1 { font-size: 25px; }
+  .guide-grid { gap: 14px 11px; }
+  .help-hero h2 { font-size: 23px; }
+}
+
 </style>
 <script>(function(){var q=location.search||'';document.querySelectorAll('link[href^="./"]').forEach(function(l){l.href=l.getAttribute('href')+q;});})();</script>
 </head>
@@ -1763,7 +1911,7 @@ const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
 const app = $('#app');
 const sheetRoot = $('#sheet-root');
 
-let UI = { filter: '全部', q: '', noticeUnread: 0 };
+let UI = { filter: '全部', q: '', noticeUnread: 0, guideTab: 'all', guideSort: 'created', guideDir: 'desc' };
 
 /* ---------- Toast ---------- */
 let toastTimer;
@@ -1841,7 +1989,9 @@ function drawerHTML() {
     { k: 'home', no: '一', t: '手账', en: 'TECHO' },
     { k: 'lucky', no: '二', t: '今天吃什么', en: 'OSOKUJI' },
     { k: 'friends', no: '三', t: '串门', en: 'OTAKU' },
-    { k: 'interface', no: '四', t: '界面', en: 'IRO' }
+    { k: 'guide', no: '四', t: '图鉴', en: 'ZUKAN' },
+    { k: 'interface', no: '五', t: '界面', en: 'IRO' },
+    { k: 'help', no: '六', t: '帮助', en: 'HELP' }
   ];
   const m = new Date().getMonth();
   const md = UI.noticeUnread > 0 ? '<span class="dot"></span>' : '';
@@ -2377,6 +2527,190 @@ function pageInterface() {
     </div>`;
 }
 
+
+/* ============================================================
+   页面：料理图鉴（全部 / 季節 / 時間） & 帮助
+   ============================================================ */
+const GUIDE_SEASONS = ['四季', '春', '夏', '秋', '冬'];
+const GUIDE_SEASON_META = {
+  '四季': { emoji: '🌿', en: 'ALL SEASON', sc: '#7F9B74', soft: '#E9F0E4', deep: '#5D7A53', tape: 'rgba(127,155,116,.46)', wm: '四季', wmTwo: true },
+  '春': { emoji: '🌸', en: 'SPRING', sc: '#D29AA7', soft: '#F6E5EA', deep: '#B57686', tape: 'rgba(210,154,167,.46)', wm: '春' },
+  '夏': { emoji: '☀️', en: 'SUMMER', sc: '#71A99C', soft: '#E2F0EC', deep: '#4F8C7F', tape: 'rgba(113,169,156,.46)', wm: '夏' },
+  '秋': { emoji: '🍂', en: 'AUTUMN', sc: '#C3925A', soft: '#F6EADB', deep: '#A4763F', tape: 'rgba(195,146,90,.46)', wm: '秋' },
+  '冬': { emoji: '❄️', en: 'WINTER', sc: '#7C9FB8', soft: '#E4EEF5', deep: '#5A819C', tape: 'rgba(124,159,184,.48)', wm: '冬' }
+};
+const GUIDE_SEASON_PHRASE = { '四季': '四季', '春': '春天', '夏': '夏天', '秋': '秋天', '冬': '冬天' };
+const GUIDE_EMPTY_LINES = {
+  '四季': '四季都还空着——等第一道料理来落笔。',
+  '春': '这个春天还空着——等第一道春料理来落笔。',
+  '夏': '这个夏天还空着——等第一道夏料理来落笔。',
+  '秋': '这个秋天还空着——等第一道秋料理来落笔。',
+  '冬': '这个冬天还空着——等第一道冬料理来落笔。'
+};
+function guideUserName() {
+  return Store.getNickname() || (Store.me && Store.me.nickname) || '我';
+}
+function guideDateKey(r) {
+  const raw = String((r && r.firstDate) || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const d = new Date((r && r.createdAt) || Date.now());
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function guideCardHTML(r) {
+  const season = SEASONS.find(s => s.key === r.season);
+  return `<div class="gcard" data-dish="${esc(r.id)}">
+    <i class="g-tape tape-${Store.tapeTheme(r.id)}"></i>
+    <div class="g-cover ${r.coverType || 'emoji'}" style="${coverStyle(r)}">
+      ${season ? `<span class="g-season">${season.emoji} ${esc(season.key)}</span>` : ''}
+      ${coverInnerHTML(r, '')}
+    </div>
+    <div class="g-info">
+      <div class="g-name">${esc(r.name || '未命名料理')}</div>
+      <div class="g-meta"><span class="d">${esc(r.firstDate || fmtDate(r.createdAt))}</span><span class="g-stars">${'★'.repeat(r.taste || 0)}</span></div>
+    </div>
+  </div>`;
+}
+function guideAllHTML() {
+  const name = guideUserName();
+  const list = Store.getRecipes().slice();
+  const key = UI.guideSort === 'modified' ? 'updatedAt' : 'createdAt';
+  const dir = UI.guideDir === 'asc' ? 1 : -1;
+  list.sort((a, b) => {
+    const va = a[key] || a.createdAt || 0, vb = b[key] || b.createdAt || 0;
+    if (va === vb) return (b.createdAt || 0) - (a.createdAt || 0);
+    return (va - vb) * dir;
+  });
+  const cards = list.length
+    ? `<div class="guide-grid">${list.map(guideCardHTML).join('')}</div>`
+    : `<div class="empty"><div class="e-emoji">📖</div><div class="e-title">图鉴还是空白的</div><div class="e-sub">回去记下一道菜，<br>这里就会多一页料理。</div></div>`;
+  return `<div class="guide-summary"><span class="name">${esc(name)}</span><span>已经总共掌握了</span><span class="num">${list.length}</span><span>道料理</span><span style="color:var(--muted);letter-spacing:-.05em;margin-left:2px">——</span></div>
+    <div class="guide-rule"></div>
+    <div class="guide-sort">
+      <span class="lab">排序</span>
+      <div class="guide-seg">
+        <button class="${UI.guideSort !== 'modified' ? 'on' : ''}" data-guide-sort="created">添加时间</button>
+        <button class="${UI.guideSort === 'modified' ? 'on' : ''}" data-guide-sort="modified">修改时间</button>
+      </div>
+      <button class="guide-order" data-guide-dir><span class="arr">${dir === 1 ? '↑' : '↓'}</span>${dir === 1 ? '正序' : '倒序'}</button>
+    </div>
+    ${cards}`;
+}
+function guideMiniHTML(r, idx) {
+  const rot = [-0.7, 0.6, -0.5, 0.35, -0.4, 0.55][idx % 6];
+  return `<div class="g-mini" data-dish="${esc(r.id)}" style="--rot:${rot}deg">
+    <i class="m-tape"></i>
+    <div class="m-cover ${r.coverType || 'emoji'}" style="${coverStyle(r)}">${coverInnerHTML(r, '')}</div>
+    <div class="m-name">${esc(r.name || '未命名料理')}</div>
+    <div class="m-date">${esc(String(r.firstDate || fmtDate(r.createdAt) || '').replace(/-/g, '.'))}</div>
+  </div>`;
+}
+function guideSeasonHTML() {
+  const name = guideUserName();
+  const buckets = {};
+  GUIDE_SEASONS.forEach(k => { buckets[k] = []; });
+  const unset = [];
+  Store.getRecipes().forEach(r => {
+    if (buckets[r.season]) buckets[r.season].push(r);
+    else unset.push(r);
+  });
+  const sortList = arr => arr.slice().sort((a, b) =>
+    String(guideDateKey(b)).localeCompare(String(guideDateKey(a))) || ((b.createdAt || 0) - (a.createdAt || 0)));
+  const sections = GUIDE_SEASONS.map(k => {
+    const m = GUIDE_SEASON_META[k];
+    const list = sortList(buckets[k]);
+    if (!list.length) {
+      return `<section class="g-season empty" style="--sc:${m.sc};--sc-soft:${m.soft};--sc-deep:${m.deep}">
+        <div class="s-head"><span class="s-emoji">${m.emoji}</span><span class="s-name">${m.wm}</span><span class="s-count" style="opacity:.75">0 道</span></div>
+        <p class="s-line">${GUIDE_EMPTY_LINES[k]}</p>
+      </section>`;
+    }
+    return `<section class="g-season" style="--sc:${m.sc};--sc-soft:${m.soft};--sc-deep:${m.deep};--st:${m.tape}">
+      <span class="s-wm ${m.wmTwo ? 'two' : ''}">${m.wm}</span>
+      <div class="s-head"><span class="s-emoji">${m.emoji}</span><span class="s-name">${k}</span><em class="s-en">${m.en}</em><span class="s-count">${list.length} 道</span></div>
+      <p class="s-line">在${GUIDE_SEASON_PHRASE[k] || k}，${esc(name)}解锁了这些料理——</p>
+      <div class="g-strip">${list.map(guideMiniHTML).join('')}</div>
+    </section>`;
+  });
+  if (unset.length) {
+    const list = sortList(unset);
+    sections.push(`<section class="g-season" style="--sc:#9AA4AB;--sc-soft:#E8ECEF;--sc-deep:#6C7A84;--st:rgba(154,164,171,.45)">
+      <span class="s-wm" style="font-size:54px;top:24px">未</span>
+      <div class="s-head"><span class="s-emoji">🍽️</span><span class="s-name">未标时令</span><em class="s-en">UNSET</em><span class="s-count">${list.length} 道</span></div>
+      <p class="s-line">还有这些料理，还没标上时令——</p>
+      <div class="g-strip">${list.map(guideMiniHTML).join('')}</div>
+    </section>`);
+  }
+  return `<div class="guide-seasons">${sections.join('')}</div>`;
+}
+function guideTimeHTML() {
+  const name = guideUserName();
+  const rows = Store.getRecipes().slice()
+    .map(r => ({ r, key: guideDateKey(r) }))
+    .sort((a, b) => a.key.localeCompare(b.key) || ((a.r.createdAt || 0) - (b.r.createdAt || 0)));
+  if (!rows.length) {
+    return `<div class="empty"><div class="e-emoji">⏳</div><div class="e-title">时间轴还是空的</div><div class="e-sub">记下第一道菜，<br>这里就有了起点。</div></div>`;
+  }
+  const rots = [-0.4, 0.35, -0.35, 0.3, -0.3, 0.4];
+  const items = rows.map(({ r, key }, i) => {
+    const m = GUIDE_SEASON_META[r.season] || { sc: '#A8A79B' };
+    const season = SEASONS.find(s => s.key === r.season);
+    const meta = [season ? season.key : '未标时令', r.category || ''].filter(Boolean).join(' · ');
+    const extra = i === 0 ? ' · 第一道记下的料理' : '';
+    const parts = key.split('-');
+    return `<div class="gt-item">
+      <div class="gt-date"><b>${parts[1]}.${parts[2]}</b><span>${parts[0]}</span></div>
+      <div class="gt-axis"><span class="gt-dot ${i === 0 ? 'first' : ''}" ${i === 0 ? '' : `style="--sc:${m.sc}"`}>${i === 0 ? '初' : ''}</span></div>
+      <div class="gt-card" data-dish="${esc(r.id)}" style="--sc:${m.sc};--rot:${rots[i % rots.length]}deg">
+        <div class="gt-ico ${r.coverType || 'emoji'}" style="${coverStyle(r)}">${coverInnerHTML(r, '')}</div>
+        <div class="gt-main">
+          <div class="gt-name">${esc(r.name || '未命名料理')}</div>
+          <div class="gt-meta"><i></i>${esc(meta + extra)}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  return `<div class="gt-lead"><span class="gt-k">TIME LINE · はじまりから</span><p>从第一道菜开始，<b>${esc(name)}</b>把<span class="num">${rows.length}</span>道料理留在了时间里——</p></div>
+    <div class="gt-timeline">${items}
+      <div class="gt-end"><div class="gt-end-t"><em>STILL CONTINUING</em>時間は、まだ続いていく——<br>下一道料理，还在等你落笔。</div><span class="stamp">続</span></div>
+      <div class="gt-foot">旬味 · 時間図鑑</div>
+    </div>`;
+}
+function pageGuide() {
+  const tab = UI.guideTab || 'all';
+  const tabs = [['all', '全部', 'ALL'], ['season', '季節', 'SEASON'], ['time', '時間', 'TIME']].map(([k, label, en]) =>
+    `<button class="guide-tab ${tab === k ? 'on' : ''}" data-guide-tab="${k}"><b>${label}</b><em>${en}</em></button>`).join('');
+  const body = tab === 'season' ? guideSeasonHTML() : tab === 'time' ? guideTimeHTML() : guideAllHTML();
+  app.innerHTML = `${topbarHTML()}
+    <div class="page pad guide-page">
+      <div class="guide-head">
+        <h1>料理图鉴</h1><span class="g-vert">味の記録</span><span class="g-seal">図鑑</span>
+        <p>把吃过的味道，一道一道收进来</p>
+      </div>
+      <nav class="guide-tabs">${tabs}</nav>
+      <div id="guide-body">${body}</div>
+    </div>`;
+}
+function pageHelp() {
+  app.innerHTML = `${topbarHTML()}
+    <div class="page pad help-page">
+      <div class="guide-head">
+        <h1>帮助</h1><span class="g-vert">おたすけ</span><span class="g-seal">？</span>
+        <p>用着用着，也许会想问点什么</p>
+      </div>
+      <div class="help-hero"><span class="help-k">はじめての方へ</span><h2>好像也没什么<br>能帮上忙的地方…？</h2><span class="help-q">？</span></div>
+      <div class="help-tips-head"><span class="th-line"></span><span class="tx">补充几个小tips吧！</span><span class="th-arrow">↓</span></div>
+      <div class="help-tip-list">
+        <div class="help-tip" style="--tc:#7C9FB8;--tsoft:#E4EEF5;--tilt:-.45deg"><span class="t-ico">☰</span><p>长按主界面分类标签/菜品卡片/食材可以拖拽移动顺序。</p></div>
+        <div class="help-tip" style="--tc:#C89FAD;--tsoft:#F4E2E8;--tilt:.4deg"><span class="t-ico">💌</span><p>便签只有饭友彼此可以看到，放心大胆写吧。</p></div>
+        <div class="help-tip" style="--tc:#8DB39A;--tsoft:#E3EFE6;--tilt:-.35deg"><span class="t-ico">💾</span><p>基于浏览器本地保存，更换设备或浏览器时记得<b>“备份”</b>哦。</p></div>
+        <div class="help-tip" style="--tc:#D0A877;--tsoft:#F6EADB;--tilt:.35deg"><span class="t-ico">🛠️</span><p>使用WorkBuddy辅助制作。</p></div>
+        <div class="help-tip" style="--tc:#9E96B8;--tsoft:#ECE8F3;--tilt:-.3deg"><span class="t-ico">📮</span><p>任何使用问题及反馈请联系<a class="mail" href="mailto:3317105971@qq.com">3317105971@qq.com</a></p></div>
+      </div>
+      <div class="help-kao">-  ヾ(=´･∀･｀=)</div>
+      <div class="help-foot"><span class="stamp">旬</span>旬味 · おたすけ</div>
+    </div>`;
+}
+
 /* ============================================================
    Sheet 弹层框架
    ============================================================ */
@@ -2832,8 +3166,14 @@ function openDetail(id, opts = {}, pageIdx = 0) {
         <button class="like-btn steal" data-visit-steal="${esc(r.id)}">🥄 偷走这道菜</button>
       </div>`;
   } else {
-    extra = `<div class="like-bar">
-      <button class="btn btn-ghost" data-act="edit-this">编辑 ✎</button>
+    extra = `<div class="detail-actions">
+      <div class="like-bar">
+        <button class="btn btn-ghost" data-act="edit-this">编辑 ✎</button>
+      </div>
+      <button class="btn btn-main btn-block gen-img-btn" data-act="gen-image">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.8" width="12" height="10.4" rx="1.4"/><circle cx="5.7" cy="6.2" r="1"/><path d="M2.6 11.5l3.2-2.8 2.2 2 2.2-2.2 3.2 3"/></svg>
+        生成图片
+      </button>
     </div>`;
   }
 
@@ -2904,6 +3244,293 @@ function openDetail(id, opts = {}, pageIdx = 0) {
     $$('.pagebar .pg', sheetRoot).forEach((p, i) => p.classList.toggle('on', i === pageIdx));
   }
   ED = r; // 供编辑/公开/备忘录按钮使用
+}
+
+
+/* ---------- 菜谱图片（Canvas 长图：封面 + 菜名 + 食材&热量 + 制作步骤） ---------- */
+function wrapCanvasLines(g, text, maxW, maxLines = 0) {
+  const paragraphs = String(text == null ? '' : text).split(/\n+/);
+  const out = [];
+  paragraphs.forEach(par => {
+    let line = '';
+    for (const ch of par) {
+      if (line && g.measureText(line + ch).width > maxW) { out.push(line); line = ch; }
+      else line += ch;
+    }
+    if (line) out.push(line);
+  });
+  if (!out.length) out.push('');
+  if (maxLines > 0 && out.length > maxLines) {
+    const kept = out.slice(0, maxLines);
+    let last = kept[maxLines - 1];
+    while (last.length > 1 && g.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+    kept[maxLines - 1] = last + '…';
+    return kept;
+  }
+  return out;
+}
+function fitCanvasText(g, text, maxW) {
+  let t = String(text == null ? '' : text);
+  if (g.measureText(t).width <= maxW) return t;
+  while (t.length > 1 && g.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+function canvasRoundRect(g, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+function loadCanvasImage(src) {
+  return new Promise(resolve => {
+    if (!src) return resolve(null);
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => resolve(null);
+    im.src = src;
+  });
+}
+async function recipeImageData(r) {
+  if (!r) throw new Error('菜谱不存在');
+  const cs = getComputedStyle(document.body);
+  const v = (k, fb) => cs.getPropertyValue(k).trim() || fb;
+  const paper = v('--paper', '#F2EFE8'), card = v('--card', '#FCFBF7'), ink = v('--ink', '#4E4D3E'),
+        muted = v('--muted', '#6B6A5C'), line = v('--line', '#E3DED1'), line2 = v('--line-2', '#CFC9BA'),
+        grid = v('--grid', 'rgba(110,102,84,.06)'), tape = v('--tape', 'rgba(169,167,146,.4)'),
+        shu = v('--shu', '#A34E36'), soft = v('--soft', '#E0DCD0'), gold = v('--gold', '#AD8446');
+  const serif = '"Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif';
+  const sans = '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+  const emojiFont = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+  const isPhoto = r.coverType === 'photo' && r.coverValue;
+  const photo = isPhoto ? await loadCanvasImage(r.coverValue) : null;
+
+  const W = 540, sc = 2, pad = 44, cw = W - pad * 2;
+  const TOP = 44, COVER_H = 286, COVER_GAP = 34, TITLE_LH = 56;
+  const m = document.createElement('canvas').getContext('2d');
+  m.textBaseline = 'top';
+
+  const title = String(r.name || '未命名料理');
+  m.font = `600 42px ${serif}`;
+  const titleLines = wrapCanvasLines(m, title, cw - 64, 2);
+
+  const ings = (r.ingredients || []).filter(it => it && it.name);
+  m.font = `21px ${sans}`;
+  const ingRows = ings.map(it => {
+    const u = it.unit || 'g';
+    const k = lookupKcal(it.name);
+    const amount = parseFloat(it.amount);
+    const grams = unitToGrams(u, amount, it.name);
+    let kc = '';
+    if (u === '适量') kc = '—';
+    else if (k != null && amount > 0 && grams > 0) kc = `${Math.round(k / 100 * grams)} kcal`;
+    const amt = ingText(it);
+    const right = kc ? `${amt} · ${kc}` : amt;
+    return { name: String(it.name), amt, kc, kcGold: !!kc && kc !== '—', rightW: m.measureText(right).width };
+  });
+
+  const steps = (r.steps || []).map(x => String(x == null ? '' : x).trim()).filter(Boolean);
+  const CN_NO = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  m.font = `22px ${sans}`;
+  const stepRows = steps.map((txt, i) => ({
+    no: CN_NO[i] || String(i + 1),
+    lines: wrapCanvasLines(m, txt, cw - 52)
+  }));
+
+  // ---- 高度计算（随食材与步骤自动伸缩）----
+  const ING_ROW_H = 50;
+  const headH = 30;
+  let cur = TOP + COVER_H + COVER_GAP;
+  cur += titleLines.length * TITLE_LH + 14 + 24;      // 标题 + 分隔线 + 间距
+  cur += headH + 8;                                   // 食材标题
+  cur += ingRows.length ? ingRows.length * ING_ROW_H : 38;
+  cur += 26 + headH + 12;                             // 步骤标题
+  if (stepRows.length) stepRows.forEach(st => { cur += Math.max(38, st.lines.length * 36) + 20; });
+  else cur += 38;
+  const H = Math.max(660, Math.ceil(cur + 46));
+
+  const c = document.createElement('canvas');
+  c.width = W * sc; c.height = H * sc;
+  const g = c.getContext('2d');
+  g.scale(sc, sc);
+  g.textBaseline = 'top';
+  g.textAlign = 'left';
+
+  // 纸底 + 柔光 + 方眼
+  g.fillStyle = paper; g.fillRect(0, 0, W, H);
+  const rg = g.createRadialGradient(W * 0.16, 0, 0, W * 0.16, 0, W * 0.95);
+  rg.addColorStop(0, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  g.strokeStyle = grid; g.lineWidth = 1;
+  for (let x = 0; x <= W; x += 26) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, H); g.stroke(); }
+  for (let y = 0; y <= H; y += 26) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
+
+  // 封面
+  const coverY = TOP;
+  g.save();
+  canvasRoundRect(g, pad, coverY, cw, COVER_H, 14); g.clip();
+  const type = r.coverType || 'emoji';
+  if (type === 'photo' && photo) {
+    const ir = photo.width / photo.height, br = cw / COVER_H;
+    let sw, sh, sx, sy;
+    if (ir > br) { sh = photo.height; sw = sh * br; sx = (photo.width - sw) / 2; sy = 0; }
+    else { sw = photo.width; sh = sw / br; sx = 0; sy = (photo.height - sh) / 2; }
+    g.drawImage(photo, sx, sy, sw, sh, pad, coverY, cw, COVER_H);
+  } else if (type === 'solid') {
+    const hex = normalizeHex(r.solidColor);
+    if (hex) g.fillStyle = hex;
+    else {
+      const th = THEMES[r.solidTheme] || THEMES[Store.getTheme()] || THEMES.moon;
+      const lg = g.createLinearGradient(pad, coverY, pad + cw, coverY + COVER_H);
+      lg.addColorStop(0, th.soft); lg.addColorStop(1, th.main);
+      g.fillStyle = lg;
+    }
+    g.fillRect(pad, coverY, cw, COVER_H);
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2;
+    g.strokeRect(pad + 18, coverY + 18, cw - 36, COVER_H - 36);
+  } else if (type === 'photo') {
+    g.fillStyle = paper; g.fillRect(pad, coverY, cw, COVER_H);
+  } else {
+    g.fillStyle = paper; g.fillRect(pad, coverY, cw, COVER_H);
+    g.strokeStyle = grid; g.lineWidth = 1;
+    for (let x = pad; x <= pad + cw; x += 22) { g.beginPath(); g.moveTo(x + .5, coverY); g.lineTo(x + .5, coverY + COVER_H); g.stroke(); }
+    for (let y = coverY; y <= coverY + COVER_H; y += 22) { g.beginPath(); g.moveTo(pad, y + .5); g.lineTo(pad + cw, y + .5); g.stroke(); }
+    g.fillStyle = ink; g.font = `132px ${emojiFont}`;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(r.coverValue || '🍽️', pad + cw / 2, coverY + COVER_H / 2 + 4);
+    g.textAlign = 'left'; g.textBaseline = 'top';
+  }
+  // 封面柔光与底部压暗
+  const cg = g.createLinearGradient(0, coverY, 0, coverY + COVER_H);
+  cg.addColorStop(0, 'rgba(255,255,255,.22)'); cg.addColorStop(.42, 'rgba(255,255,255,0)'); cg.addColorStop(1, 'rgba(56,44,28,.08)');
+  g.fillStyle = cg; g.fillRect(pad, coverY, cw, COVER_H);
+  g.restore();
+  g.strokeStyle = line; g.lineWidth = 2;
+  canvasRoundRect(g, pad, coverY, cw, COVER_H, 14); g.stroke();
+
+  // 顶部和纸胶带
+  g.save();
+  g.translate(W / 2, coverY - 6); g.rotate(-0.035);
+  g.fillStyle = tape; g.fillRect(-72, 0, 144, 30);
+  g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3;
+  for (let i = -62; i <= 62; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 10, 30); g.stroke(); }
+  g.restore();
+
+  // 菜名 + 朱印 + 虚线
+  let y = TOP + COVER_H + COVER_GAP;
+  g.fillStyle = ink; g.font = `600 42px ${serif}`;
+  titleLines.forEach((ln, i) => g.fillText(ln, pad, y + i * TITLE_LH));
+  const seal = 44, sealX = pad + cw - seal, sealY = y + 4;
+  g.save();
+  g.translate(sealX + seal / 2, sealY + seal / 2); g.rotate(0.08);
+  g.strokeStyle = shu; g.lineWidth = 2.4; canvasRoundRect(g, -seal / 2, -seal / 2, seal, seal, 5); g.stroke();
+  g.lineWidth = 1; canvasRoundRect(g, -seal / 2 + 5, -seal / 2 + 5, seal - 10, seal - 10, 3); g.stroke();
+  g.fillStyle = shu; g.font = `600 23px ${serif}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('旬', 0, 1);
+  g.restore();
+  g.textAlign = 'left'; g.textBaseline = 'top';
+  const ruleY = y + titleLines.length * TITLE_LH + 14;
+  g.strokeStyle = line2; g.lineWidth = 1.4; g.setLineDash([7, 6]);
+  g.beginPath(); g.moveTo(pad, ruleY); g.lineTo(pad + cw, ruleY); g.stroke();
+  g.setLineDash([]);
+
+  // 小节标题
+  const drawHead = (label, top) => {
+    g.save();
+    g.translate(pad + 5, top + 15); g.rotate(Math.PI / 4);
+    g.globalAlpha = .6; g.fillStyle = shu; g.fillRect(-2.6, -2.6, 5.2, 5.2);
+    g.restore();
+    g.fillStyle = ink; g.font = `600 23px ${serif}`;
+    g.fillText(label, pad + 18, top + 2);
+    const tw = g.measureText(label).width;
+    g.strokeStyle = line2; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(pad + 18 + tw + 12, top + 17); g.lineTo(pad + cw, top + 17); g.stroke();
+  };
+
+  // 食材 & 热量
+  let headTop = ruleY + 24;
+  drawHead('食材 & 热量', headTop);
+  let ry = headTop + headH + 8;
+  if (ingRows.length) {
+    ingRows.forEach(it => {
+      g.font = `21px ${sans}`;
+      const leftMax = Math.max(90, cw - it.rightW - 26);
+      g.fillStyle = ink;
+      g.fillText(fitCanvasText(g, it.name, leftMax), pad, ry + 13);
+      let rx = pad + cw - it.rightW;
+      if (it.kc) {
+        g.fillStyle = muted; g.fillText(it.amt + ' · ', rx, ry + 13);
+        const amtW = g.measureText(it.amt + ' · ').width;
+        g.fillStyle = it.kcGold ? gold : muted;
+        g.fillText(it.kc, rx + amtW, ry + 13);
+      } else {
+        g.fillStyle = muted; g.fillText(it.amt, rx, ry + 13);
+      }
+      g.strokeStyle = line; g.lineWidth = 1; g.setLineDash([5, 5]);
+      g.beginPath(); g.moveTo(pad, ry + ING_ROW_H); g.lineTo(pad + cw, ry + ING_ROW_H); g.stroke();
+      g.setLineDash([]);
+      ry += ING_ROW_H;
+    });
+  } else {
+    g.fillStyle = muted; g.font = `20px ${sans}`;
+    g.fillText('还没有填写食材～', pad, ry + 6);
+    ry += 38;
+  }
+
+  // 制作步骤
+  let stTop = ry + 26;
+  drawHead('制作步骤', stTop);
+  let sy = stTop + headH + 12;
+  if (stepRows.length) {
+    stepRows.forEach(st => {
+      const blockH = Math.max(38, st.lines.length * 36) + 20;
+      const cx = pad + 17, cy = sy + 19;
+      g.beginPath(); g.arc(cx, cy, 17, 0, Math.PI * 2);
+      g.fillStyle = card; g.fill();
+      g.strokeStyle = line2; g.lineWidth = 1.3; g.stroke();
+      g.fillStyle = ink; g.font = `600 16px ${serif}`;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(st.no, cx, cy + 1);
+      g.textAlign = 'left'; g.textBaseline = 'top';
+      g.fillStyle = ink; g.font = `22px ${sans}`;
+      st.lines.forEach((ln, j) => g.fillText(ln, pad + 50, sy + 2 + j * 36));
+      sy += blockH;
+    });
+  } else {
+    g.fillStyle = muted; g.font = `20px ${sans}`;
+    g.fillText('还没有写制作步骤～', pad, sy + 6);
+  }
+  return c.toDataURL('image/png');
+}
+async function openRecipeImage(id) {
+  const r = Store.getRecipe(id);
+  if (!r) return toast('找不到这道菜');
+  openSheet('菜谱图片', `<div id="recipe-img-wrap"><div class="empty"><div class="e-emoji">🖼️</div><div class="e-title">正在生成菜谱图片…</div><div class="e-sub">步骤越多，图片会自动加长</div></div></div>`);
+  try {
+    const url = await recipeImageData(r);
+    window.__xunweiRecipeImg = url;
+    window.__xunweiRecipeImgName = `${String(r.name || '旬味').replace(/[\\/:*?"<>|]/g, '')}-旬味菜谱.png`;
+    const wrap = $('#recipe-img-wrap');
+    if (!wrap) return;
+    wrap.innerHTML = `<div class="memo-img-wrap"><img class="recipe-shot" src="${url}" alt="菜谱图片"></div>
+      <p class="recipe-img-note">可长按图片保存，或点下方按钮下载</p>
+      <div class="field-row mt16"><button class="btn btn-main btn-block" data-act="recipe-image-save">保存 PNG 图片</button></div>`;
+  } catch (e) {
+    const wrap = $('#recipe-img-wrap');
+    if (wrap) wrap.innerHTML = `<div class="empty"><div class="e-emoji">😵</div><div class="e-title">图片生成失败</div><div class="e-sub">请稍后再试一次</div></div>`;
+  }
+}
+function saveRecipeImage() {
+  const url = window.__xunweiRecipeImg;
+  if (!url) return;
+  const a = document.createElement('a');
+  a.href = url; a.download = window.__xunweiRecipeImgName || '旬味菜谱.png';
+  a.click();
+  toast('菜谱图片已导出 🖼️');
 }
 
 /* ---------- 饭友便签 ---------- */
@@ -3248,6 +3875,13 @@ document.addEventListener('click', async (e) => {
   const chip = t.closest('[data-filter]');
   if (chip) { UI.filter = chip.dataset.filter; render(); return; }
 
+  // 图鉴：顶部三个按键 / 排序切换
+  const gtab = t.closest('[data-guide-tab]');
+  if (gtab) { UI.guideTab = gtab.dataset.guideTab; pageGuide(); window.scrollTo(0, 0); return; }
+  const gsort = t.closest('[data-guide-sort]');
+  if (gsort) { UI.guideSort = gsort.dataset.guideSort; pageGuide(); return; }
+  if (t.closest('[data-guide-dir]')) { UI.guideDir = UI.guideDir === 'asc' ? 'desc' : 'asc'; pageGuide(); return; }
+
   // 打开菜品详情
   const dish = t.closest('[data-dish]');
   if (dish && !t.closest('[data-act]')) { openDetail(dish.dataset.dish); return; }
@@ -3472,6 +4106,8 @@ document.addEventListener('click', async (e) => {
 
   // 详情里的操作
   if (t.closest('[data-act="edit-this"]')) { openEditor(ED.id); return; }
+  if (t.closest('[data-act="gen-image"]')) { if (ED && ED.id) openRecipeImage(ED.id); return; }
+  if (t.closest('[data-act="recipe-image-save"]')) { saveRecipeImage(); return; }
   if (t.closest('[data-act="add-to-shopping"]')) {
     Store.addShopping((ED.ingredients||[]).map(x=>({name:x.name, amount:x.amount, unit:x.unit || 'g'})));
     toast('已加入购物清单 🛒'); return;
@@ -4058,6 +4694,8 @@ async function render() {
   const tab = Store.local.tab || 'home';
   if (tab === 'lucky') pageLucky();
   else if (tab === 'friends') await pageFriends();
+  else if (tab === 'guide') pageGuide();
+  else if (tab === 'help') pageHelp();
   else if (tab === 'interface') pageInterface();
   else pageHome();
   renderDrawer();
